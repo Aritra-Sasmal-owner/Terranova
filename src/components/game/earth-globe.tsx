@@ -34,6 +34,12 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
       if (happiness < 30) return 'hsl(0, 72%, 51%)'; // Angry Red
       return 'hsl(30, 5%, 75%)'; // Neutral Grey
   }, [happiness]);
+  
+  const EmotionIcon = useMemo(() => {
+    if (happiness > 70) return Smile;
+    if (happiness < 30) return Frown;
+    return null;
+  }, [happiness]);
 
   const populationDots = useMemo(() => {
     const dots = [];
@@ -81,7 +87,18 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
             {/* Population centers */}
             <g>
                 {populationDots.map((dot, i) => (
-                    <circle key={i} cx={dot.x} cy={dot.y} r="1.5" fill={cityColor} stroke="#000" strokeWidth="0.5" />
+                   <g key={i} transform={`translate(${dot.x - 2}, ${dot.y - 2})`}>
+                     <Building2 width="4" height="4" fill={cityColor} stroke="#000" strokeWidth="0.5" />
+                     {EmotionIcon && (
+                        <EmotionIcon 
+                            width="3" 
+                            height="3" 
+                            transform="translate(2, -3)" 
+                            color={happiness > 70 ? 'yellow' : 'red'}
+                            strokeWidth="1.5"
+                        />
+                     )}
+                   </g>
                 ))}
             </g>
             
