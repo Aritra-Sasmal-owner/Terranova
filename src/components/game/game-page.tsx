@@ -131,7 +131,7 @@ export default function GamePage() {
                  <Card className="bg-card/80 w-full">
                   <CardContent className="p-6 md:p-8">
                       <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
-                        <EarthGlobe health={earthHealth} />
+                        <EarthGlobe health={earthHealth} pollution={metrics.pollution} />
                       </div>
                   </CardContent>
                 </Card>

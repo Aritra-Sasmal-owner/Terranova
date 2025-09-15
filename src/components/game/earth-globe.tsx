@@ -6,9 +6,10 @@ import { cn } from '@/lib/utils';
 
 interface EarthGlobeProps {
   health: number; // 0-100
+  pollution: number; // 0-100
 }
 
-const EarthGlobe: React.FC<EarthGlobeProps> = ({ health }) => {
+const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution }) => {
   const getHealthColor = useMemo(() => {
     const blue = Math.round(150 + (health / 100) * 105);
     const green = Math.round(100 + (health / 100) * 50);
@@ -20,6 +21,10 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health }) => {
     const brown = Math.round(100 - (health / 100) * 50);
     return `rgb(${brown}, ${green}, 50)`;
   }, [health]);
+
+  const pollutionOpacity = useMemo(() => {
+    return Math.min(pollution / 100, 0.6); // Cap at 60% opacity
+  }, [pollution]);
 
   return (
     <div className="w-full h-full flex items-center justify-center">
@@ -45,6 +50,12 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health }) => {
                   fill={landColor} opacity="0.8"/>
             <path d="M -20,45 C -15,40 -5,40 0,45 C 10,50 15,60 15,70 C 15,80 10,90 0,95 C -5,97 -10,95 -15,90 L -20,85 Z" 
                   fill={landColor} opacity="0.8"/>
+             {/* Pollution Swirls */}
+             <g opacity={pollutionOpacity} fill="rgb(139, 115, 85)">
+                <path d="M 50,10 C 60,10 70,20 70,30 C 70,40 60,50 50,50 C 40,50 30,40 30,30 C 30,20 40,10 50,10 Z" transform="rotate(15 50 50)" opacity="0.5" />
+                <path d="M 25,60 C 35,55 45,55 55,60 C 65,65 70,75 65,85 C 60,95 50,95 40,90 C 30,85 20,75 25,60 Z" transform="rotate(-30 50 50)" opacity="0.6" />
+                <path d="M 80,70 C 90,75 95,85 90,95 C 85,105 75,105 65,100 C 55,95 50,85 55,75 C 60,65 70,65 80,70 Z" transform="rotate(45 50 50)" opacity="0.4" />
+            </g>
           </g>
         </g>
         
