@@ -5,11 +5,12 @@ import Image from 'next/image';
 import {
   INITIAL_METRICS,
   ROLES,
-  GAME_ACTIONS,
+  STORIES,
   ENDGAME_ROLE,
   type CityMetrics,
   type Role,
-  type GameAction,
+  type Choice,
+  type StoryPhase,
 } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/header';
@@ -27,15 +28,19 @@ export default function GamePage() {
   const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
+  const [currentPhaseKey, setCurrentPhaseKey] = useState<string>('start');
 
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
     setPlayerName(name);
+    setMetrics(INITIAL_METRICS);
+    setCurrentPhaseKey(STORIES[selectedRole.name].initialPhase);
     setRoleDialogOpen(false);
   };
 
-  const handleAction = (action: GameAction) => {
-    setMetrics((prevMetrics) => action.apply(prevMetrics));
+  const handleAction = (choice: Choice) => {
+    setMetrics((prevMetrics) => choice.apply(prevMetrics));
+    setCurrentPhaseKey(choice.nextPhase);
   };
 
   const handleChangeRole = () => {
@@ -55,10 +60,11 @@ export default function GamePage() {
     return PlaceHolderImages.find((img) => img.id === imageName);
   }, [earthHealth]);
 
-  const availableActions = useMemo(() => {
-    if (!role) return [];
-    return GAME_ACTIONS.filter((action) => action.role === role.name);
-  }, [role]);
+  const currentPhase: StoryPhase | null = useMemo(() => {
+    if (!role) return null;
+    const roleStory = STORIES[role.name];
+    return roleStory.phases[currentPhaseKey] || null;
+  }, [role, currentPhaseKey]);
 
   useEffect(() => {
     if (earthHealth >= 90 || earthHealth <= 10) {
@@ -77,10 +83,14 @@ export default function GamePage() {
       <Header />
       <main className="flex-1 p-4 md:p-8">
         <div className="container mx-auto">
-          {role ? (
+          {role && currentPhase ? (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               <div className="lg:col-span-1 space-y-6">
-                <ActionPanel actions={availableActions} onAction={handleAction} onChangeRole={handleChangeRole} />
+                <ActionPanel
+                  storyPhase={currentPhase}
+                  onAction={handleAction}
+                  onChangeRole={handleChangeRole}
+                />
                 <MetricsGrid metrics={metrics} />
               </div>
 

@@ -15,6 +15,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Role } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { STORIES } from '@/lib/definitions';
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
@@ -47,6 +48,17 @@ export default function RoleSelectionDialog({
     }
   }
 
+  const getRoleDescription = (role: Role) => {
+    const roleStory = STORIES[role.name];
+    if (roleStory) {
+      const initialPhase = roleStory.phases[roleStory.initialPhase];
+      if (initialPhase) {
+        return initialPhase.story;
+      }
+    }
+    return 'A new story awaits...';
+  }
+
   return (
     <Dialog open={isOpen}>
       <DialogContent className="max-w-4xl">
@@ -73,7 +85,7 @@ export default function RoleSelectionDialog({
             )}
             <div className="text-center">
               <h3 className="font-headline text-2xl">{selectedRole.name}</h3>
-              <p className="text-muted-foreground">{selectedRole.description}</p>
+              <p className="text-muted-foreground max-w-2xl">{getRoleDescription(selectedRole)}</p>
             </div>
             <div className="w-full max-w-sm space-y-2">
               <Label htmlFor="playerName" className="text-lg">Enter Your Name</Label>
@@ -113,7 +125,7 @@ export default function RoleSelectionDialog({
                   </div>
                 </CardHeader>
                 <CardContent className="flex-grow flex flex-col justify-between">
-                  <p className="text-muted-foreground text-sm mb-4">{role.description}</p>
+                  <p className="text-muted-foreground text-sm mb-4 line-clamp-4">{getRoleDescription(role)}</p>
                   <Button onClick={() => handleSelectClick(role)} className="w-full mt-auto">
                     Select {role.name}
                   </Button>
