@@ -36,7 +36,8 @@ export default function GamePage() {
     setPlayerName(name);
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
-    setCurrentPhaseKey(STORIES[selectedRole.name].initialPhase);
+    const roleStory = STORIES[selectedRole.name];
+    setCurrentPhaseKey(roleStory ? roleStory.initialPhase : 'start');
     setRoleDialogOpen(false);
   };
 
@@ -66,6 +67,7 @@ export default function GamePage() {
   const currentPhase: StoryPhase | null = useMemo(() => {
     if (!role) return null;
     const roleStory = STORIES[role.name];
+    if (!roleStory) return null;
     return roleStory.phases[currentPhaseKey] || null;
   }, [role, currentPhaseKey]);
 
@@ -88,7 +90,7 @@ export default function GamePage() {
         <div className="h-full">
           {role && currentPhase ? (
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-0 min-h-[calc(100vh-65px)]">
-              <div className="xl:col-span-2 bg-card flex flex-col justify-center p-6 sm:p-8 md:p-12">
+              <div className="xl:col-span-2 bg-card/40 flex flex-col justify-center p-6 sm:p-8 md:p-12">
                 <ActionPanel
                   storyPhase={currentPhase}
                   onAction={handleAction}
@@ -96,12 +98,12 @@ export default function GamePage() {
                 />
               </div>
 
-              <div className="xl:col-span-1 space-y-8 bg-background/50 p-6 sm:p-8">
+              <div className="xl:col-span-1 space-y-8 bg-background/80 p-6 sm:p-8">
                 <Card className="bg-card/80">
                   <CardContent className="p-6 md:p-8">
                     <EarthHealthDisplay health={earthHealth} />
                     {earthImage && (
-                      <div className="mt-6 aspect-video relative">
+                      <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
                         <Image
                           src={earthImage.imageUrl}
                           alt={earthImage.description}
@@ -118,18 +120,17 @@ export default function GamePage() {
               </div>
             </div>
           ) : (
-            <div className="text-center py-20">
-              <h2 className="text-2xl font-bold">Loading Game...</h2>
+            <div className="w-full h-full flex items-center justify-center">
+               <RoleSelectionDialog
+                isOpen={isRoleDialogOpen}
+                roles={ROLES}
+                onRoleSelect={handleRoleSelect}
+              />
             </div>
           )}
         </div>
       </main>
 
-      <RoleSelectionDialog
-        isOpen={isRoleDialogOpen}
-        roles={ROLES}
-        onRoleSelect={handleRoleSelect}
-      />
       {role && <EndGameDialog
         isOpen={isEndGame}
         onClose={() => setIsEndGame(false)}

@@ -70,14 +70,14 @@ export default function RoleSelectionDialog({
 
   const renderNameInput = () => (
     <div className="flex flex-col items-center gap-6 py-8">
-       {getAvatar(selectedRole!) && (
+       {selectedRole && getAvatar(selectedRole) && (
         <Image
-          src={getAvatar(selectedRole!)!.imageUrl}
-          alt={`${selectedRole!.name} avatar`}
+          src={getAvatar(selectedRole)!.imageUrl}
+          alt={`${selectedRole.name} avatar`}
           width={128}
           height={128}
           className="rounded-full ring-4 ring-primary shadow-lg"
-          data-ai-hint={getAvatar(selectedRole!)!.imageHint}
+          data-ai-hint={getAvatar(selectedRole)!.imageHint}
         />
       )}
       <div className="text-center">
@@ -107,14 +107,14 @@ export default function RoleSelectionDialog({
         <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole!.name}.</p>
       </div>
       <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
-        {getAvatar(selectedRole!) && (
+        {selectedRole && getAvatar(selectedRole) && (
           <Image
-            src={getAvatar(selectedRole!)!.imageUrl}
-            alt={`${selectedRole!.name} avatar`}
+            src={getAvatar(selectedRole)!.imageUrl}
+            alt={`${selectedRole.name} avatar`}
             width={128}
             height={128}
             className="rounded-full ring-4 ring-primary shadow-lg flex-shrink-0"
-            data-ai-hint={getAvatar(selectedRole!)!.imageHint}
+            data-ai-hint={getAvatar(selectedRole)!.imageHint}
           />
         )}
         <p className="text-muted-foreground text-xl leading-relaxed border-t-2 md:border-t-0 md:border-l-2 border-border pt-6 md:pt-0 md:pl-8">
@@ -129,7 +129,7 @@ export default function RoleSelectionDialog({
   );
   
   const renderRoleSelection = () => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4 md:p-6 max-h-[80vh] overflow-y-auto">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 md:p-6 w-full max-w-6xl">
       {roles.map((role) => (
         <Card
           key={role.name}
@@ -159,7 +159,7 @@ export default function RoleSelectionDialog({
 
   return (
     <Dialog open={isOpen}>
-      <DialogContent className="max-w-7xl w-full h-full max-h-screen sm:max-h-[calc(100%-4rem)] flex flex-col">
+      <DialogContent className="max-w-7xl w-full h-full sm:h-auto sm:max-h-[90vh] flex flex-col">
         <DialogHeader className="p-6">
           <DialogTitle className="font-headline text-4xl text-center">
             {!selectedRole ? 'Choose Your Role in TerraNova' : `Becoming the ${selectedRole.name}`}
@@ -169,7 +169,7 @@ export default function RoleSelectionDialog({
           </DialogDescription>}
         </DialogHeader>
         
-        <div className="flex-1 flex items-center justify-center">
+        <div className="flex-1 flex items-center justify-center overflow-y-auto">
           {!selectedRole 
             ? renderRoleSelection() 
             : (showIntro ? renderIntro() : renderNameInput())

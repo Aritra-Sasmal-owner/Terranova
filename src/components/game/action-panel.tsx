@@ -43,9 +43,9 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
             </div>
           </div>
         )}
-        <Card className="w-full bg-transparent border-0 shadow-none">
-          <CardContent className="text-left p-0">
-            <p className="text-xl md:text-2xl leading-relaxed text-foreground/90">
+        <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
+          <CardContent className="text-left p-6">
+            <p className="text-lg md:text-xl leading-relaxed text-foreground/90">
              {storyPhase.story}
             </p>
           </CardContent>
@@ -79,7 +79,7 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
         )}
       </div>
 
-      <div className="mt-8">
+      <div className="mt-4">
         <Button variant="ghost" className="text-muted-foreground" onClick={onChangeRole}>
           <RefreshCw className="mr-2 h-4 w-4" />
           Change Role
