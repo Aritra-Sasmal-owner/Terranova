@@ -84,8 +84,8 @@ export default function GamePage() {
       <main className="flex-1">
         <div className="h-full">
           {role && currentPhase ? (
-            <div className="grid grid-cols-1 xl:grid-cols-4 gap-0 min-h-[calc(100vh-65px)]">
-              <div className="xl:col-span-3 bg-card flex flex-col justify-center p-6 sm:p-8 md:p-12">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-0 min-h-[calc(100vh-65px)]">
+              <div className="xl:col-span-2 bg-card flex flex-col justify-center p-6 sm:p-8 md:p-12">
                 <ActionPanel
                   storyPhase={currentPhase}
                   onAction={handleAction}
@@ -93,12 +93,12 @@ export default function GamePage() {
                 />
               </div>
 
-              <div className="xl:col-span-1 space-y-6 bg-background/50 p-6 sm:p-8">
-                <Card>
-                  <CardContent className="p-4 md:p-6">
+              <div className="xl:col-span-1 space-y-8 bg-background/50 p-6 sm:p-8">
+                <Card className="bg-card/80">
+                  <CardContent className="p-6 md:p-8">
                     <EarthHealthDisplay health={earthHealth} />
                     {earthImage && (
-                      <div className="mt-4 aspect-square relative">
+                      <div className="mt-6 aspect-video relative">
                         <Image
                           src={earthImage.imageUrl}
                           alt={earthImage.description}

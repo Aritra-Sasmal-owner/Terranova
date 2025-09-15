@@ -15,11 +15,11 @@ export default function EarthHealthDisplay({ health }: EarthHealthDisplayProps) 
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-2">
-        <h3 className="font-headline text-2xl">Earth Health Index</h3>
-        <span className="text-2xl font-bold">{health.toFixed(0)}%</span>
+      <div className="flex justify-between items-center mb-4">
+        <h3 className="font-headline text-3xl md:text-4xl">Earth Health Index</h3>
+        <span className="text-3xl md:text-4xl font-bold">{health.toFixed(0)}%</span>
       </div>
-      <Progress value={health} indicatorClassName={getHealthColor()} />
+      <Progress value={health} indicatorClassName={getHealthColor()} className="h-6" />
     </div>
   );
 }
