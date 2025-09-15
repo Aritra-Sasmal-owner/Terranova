@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
-import Image from 'next/image';
 import {
   INITIAL_METRICS,
   ROLES,
@@ -13,7 +12,6 @@ import {
   type Choice,
   type StoryPhase,
 } from '@/lib/definitions';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
 import MetricsGrid from '@/components/game/metrics-grid';
@@ -22,6 +20,7 @@ import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
 import { Card, CardContent } from '@/components/ui/card';
 import EndGameDialog from './end-game-dialog';
 import { useGameState } from './game-state-provider';
+import EarthGlobe from './earth-globe';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
@@ -83,11 +82,6 @@ export default function GamePage() {
     return Math.max(0, Math.min(100, 50 + healthScore)); // Base 50, scale, clamp 0-100
   }, [metrics]);
 
-  const earthImage = useMemo(() => {
-    const imageName = earthHealth > 40 ? 'earth-healthy' : 'earth-polluted';
-    return PlaceHolderImages.find((img) => img.id === imageName);
-  }, [earthHealth]);
-
   const currentPhase: StoryPhase | null = useMemo(() => {
     if (!role) return null;
     const roleStory = STORIES[role.name];
@@ -136,17 +130,9 @@ export default function GamePage() {
               <div className="hidden xl:flex xl:col-span-1 bg-background/80 p-6 sm:p-8 items-center justify-center">
                  <Card className="bg-card/80 w-full">
                   <CardContent className="p-6 md:p-8">
-                    {earthImage && (
                       <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
-                        <Image
-                          src={earthImage.imageUrl}
-                          alt={earthImage.description}
-                          fill
-                          className="rounded-lg object-cover shadow-lg"
-                          data-ai-hint={earthImage.imageHint}
-                        />
+                        <EarthGlobe health={earthHealth} />
                       </div>
-                    )}
                   </CardContent>
                 </Card>
               </div>

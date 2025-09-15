@@ -1,17 +1,6 @@
+
 {
   "placeholderImages": [
-    {
-      "id": "earth-healthy",
-      "description": "A vibrant, healthy Earth with lush green continents and clear blue oceans.",
-      "imageUrl": "https://picsum.photos/seed/earth1/300/300",
-      "imageHint": "healthy earth"
-    },
-    {
-      "id": "earth-polluted",
-      "description": "A polluted Earth with brown, smoggy continents and murky oceans.",
-      "imageUrl": "https://picsum.photos/seed/earth2/300/300",
-      "imageHint": "polluted earth"
-    },
     {
       "id": "citizen-avatar",
       "description": "Avatar for the Citizen role, a person with a determined look.",
