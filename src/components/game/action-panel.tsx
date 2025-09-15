@@ -37,6 +37,10 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
       startTransition(async () => {
         setAudioData(null);
         setIsPlaying(false);
+        if (audioElement) {
+          audioElement.pause();
+          setAudioElement(null);
+        }
         const result = await getNarratedStory(storyPhase.story);
         if (result.success && result.data) {
           setAudioData(result.data.audio);
@@ -51,7 +55,8 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
     };
 
     fetchNarration();
-  }, [storyPhase.story, toast, isMuted]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [storyPhase.story, isMuted]);
 
   useEffect(() => {
     if (audioData && !isMuted) {
