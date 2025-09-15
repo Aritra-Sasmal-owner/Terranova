@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useTransition } from 'react';
@@ -15,14 +16,16 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getNarratedStory } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { Skeleton } from '../ui/skeleton';
+import EarthHealthDisplay from './earth-health-display';
 
 interface ActionPanelProps {
   storyPhase: StoryPhase;
   onAction: (choice: Choice) => void;
   onChangeRole: () => void;
+  earthHealth: number;
 }
 
-export default function ActionPanel({ storyPhase, onAction, onChangeRole }: ActionPanelProps) {
+export default function ActionPanel({ storyPhase, onAction, onChangeRole, earthHealth }: ActionPanelProps) {
   const { role, playerName, isMuted } = useGameState();
   const [isPending, startTransition] = useTransition();
   const [audioData, setAudioData] = useState<string | null>(null);
@@ -94,6 +97,10 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
 
   return (
     <div className="flex flex-col items-center gap-8 max-w-4xl mx-auto w-full">
+      <div className="w-full max-w-3xl">
+          <EarthHealthDisplay health={earthHealth} />
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-[128px_1fr] items-start gap-8 w-full">
         {avatar && (
           <div className="relative mx-auto md:mx-0">

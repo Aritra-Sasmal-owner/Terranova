@@ -17,7 +17,6 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
 import MetricsGrid from '@/components/game/metrics-grid';
-import EarthHealthDisplay from '@/components/game/earth-health-display';
 import ActionPanel from '@/components/game/action-panel';
 import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
 import { Card, CardContent } from '@/components/ui/card';
@@ -60,9 +59,12 @@ export default function GamePage() {
     if (choice.newRole) {
       const newRole = ROLES.find(r => r.name === choice.newRole) ?? (choice.newRole === ENDGAME_ROLE.name ? ENDGAME_ROLE : null);
       if (newRole) {
-        setRole(newRole);
-        // Reset to the start of the new role's story
-        resetGameState(newRole);
+        if(newRole.name === ENDGAME_ROLE.name) {
+            setIsEndGame(true);
+        } else {
+            setRole(newRole);
+            resetGameState(newRole);
+        }
       }
     } else {
       setCurrentPhaseKey(choice.nextPhase);
@@ -97,9 +99,7 @@ export default function GamePage() {
     if (currentPhaseKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
       const win = earthHealth >= 90;
       if (win) {
-        // Automatically transition to the leader role on win
-        setRole(ENDGAME_ROLE);
-        resetGameState(ENDGAME_ROLE);
+        setIsEndGame(true);
       } else {
         setIsEndGame(true);
       }
@@ -115,9 +115,13 @@ export default function GamePage() {
   },[role]);
 
   const handleEndGameClose = () => {
+    const win = earthHealth >= 90;
     setIsEndGame(false);
-    // If the game ended in a loss, reset to role selection
-    if (earthHealth <= 10) {
+    if(win && role?.name !== ENDGAME_ROLE.name){
+        setRole(ENDGAME_ROLE);
+        resetGameState(ENDGAME_ROLE);
+    }
+    else if (earthHealth <= 10) {
         handleChangeRole();
     }
   }
@@ -134,13 +138,13 @@ export default function GamePage() {
                   storyPhase={currentPhase}
                   onAction={handleAction}
                   onChangeRole={handleChangeRole}
+                  earthHealth={earthHealth}
                 />
               </div>
 
               <div className="xl:col-span-1 space-y-8 bg-background/80 p-6 sm:p-8">
                 <Card className="bg-card/80">
                   <CardContent className="p-6 md:p-8">
-                    <EarthHealthDisplay health={earthHealth} />
                     {earthImage && (
                       <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
                         <Image
