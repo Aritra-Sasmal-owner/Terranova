@@ -50,25 +50,25 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">Policy Advisor</CardTitle>
-        <CardDescription>
-          Get an AI-powered policy suggestion based on your current city metrics.
+        <CardTitle className="font-headline text-lg">Policy Advisor</CardTitle>
+        <CardDescription className="text-xs">
+          Get an AI-powered policy suggestion.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Button onClick={handleSuggestPolicy} disabled={isPending} className="w-full">
+        <Button onClick={handleSuggestPolicy} disabled={isPending} className="w-full" size="sm">
           {isPending ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
             <Lightbulb className="mr-2 h-4 w-4" />
           )}
-          Suggest a New Policy
+          Suggest Policy
         </Button>
 
-        <div className="mt-6">
+        <div className="mt-4">
           {isPending && (
-             <div className="space-y-4">
-                <Skeleton className="h-6 w-1/3" />
+             <div className="space-y-2">
+                <Skeleton className="h-5 w-1/3" />
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-3/4" />
              </div>
@@ -76,8 +76,8 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
           {suggestion && (
             <Alert>
               <Lightbulb className="h-4 w-4" />
-              <AlertTitle className="font-headline text-lg">{suggestion.policySuggestion}</AlertTitle>
-              <AlertDescription className="mt-2">
+              <AlertTitle className="font-headline text-base">{suggestion.policySuggestion}</AlertTitle>
+              <AlertDescription className="mt-1 text-xs">
                 <strong>Likely Effects:</strong> {suggestion.likelyEffects}
               </AlertDescription>
             </Alert>

@@ -74,87 +74,83 @@ export default function RoleSelectionDialog({
         <Image
           src={getAvatar(selectedRole!)!.imageUrl}
           alt={`${selectedRole!.name} avatar`}
-          width={96}
-          height={96}
-          className="rounded-full ring-4 ring-primary"
+          width={128}
+          height={128}
+          className="rounded-full ring-4 ring-primary shadow-lg"
           data-ai-hint={getAvatar(selectedRole!)!.imageHint}
         />
       )}
       <div className="text-center">
-        <h3 className="font-headline text-2xl">{selectedRole!.name}</h3>
+        <h3 className="font-headline text-3xl">{selectedRole!.name}</h3>
       </div>
-      <div className="w-full max-w-sm space-y-2">
-        <Label htmlFor="playerName" className="text-lg">Enter Your Name</Label>
+      <div className="w-full max-w-sm space-y-2 text-center">
+        <Label htmlFor="playerName" className="text-lg">What is your name?</Label>
         <Input
           id="playerName"
           placeholder="E.g., Alex"
           value={playerName}
           onChange={(e) => setPlayerName(e.target.value)}
-          className="text-center text-lg h-12"
+          className="text-center text-2xl h-14"
         />
       </div>
       <div className="flex gap-4 mt-4">
         <Button variant="outline" onClick={() => setSelectedRole(null)}>Back to Roles</Button>
-        <Button onClick={handleNameConfirm} disabled={!playerName.trim()}>Confirm Name</Button>
+        <Button size="lg" onClick={handleNameConfirm} disabled={!playerName.trim()}>Confirm Name</Button>
       </div>
     </div>
   );
 
   const renderIntro = () => (
-    <div className="flex flex-col items-center gap-6 py-8">
+    <div className="flex flex-col items-center gap-8 py-8">
       <div className="text-center">
-        <h3 className="font-headline text-2xl">Welcome, {playerName}</h3>
-        <p className="text-muted-foreground">You have chosen the path of the {selectedRole!.name}.</p>
+        <h3 className="font-headline text-4xl">Welcome, {playerName}</h3>
+        <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole!.name}.</p>
       </div>
-      <div className="flex gap-4 items-start max-w-2xl">
+      <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
         {getAvatar(selectedRole!) && (
           <Image
             src={getAvatar(selectedRole!)!.imageUrl}
             alt={`${selectedRole!.name} avatar`}
-            width={80}
-            height={80}
-            className="rounded-full ring-4 ring-primary mt-1"
+            width={128}
+            height={128}
+            className="rounded-full ring-4 ring-primary shadow-lg flex-shrink-0"
             data-ai-hint={getAvatar(selectedRole!)!.imageHint}
           />
         )}
-        <p className="text-muted-foreground border-l-2 border-border pl-4">
+        <p className="text-muted-foreground text-xl leading-relaxed border-t-2 md:border-t-0 md:border-l-2 border-border pt-6 md:pt-0 md:pl-8">
           {getRoleStory(selectedRole!)}
         </p>
       </div>
-      <div className="flex gap-4 mt-4">
+      <div className="flex gap-4 mt-6">
         <Button variant="outline" onClick={() => setShowIntro(false)}>Back</Button>
-        <Button onClick={handleStartGame}>Start Your Story</Button>
+        <Button size="lg" onClick={handleStartGame}>Start Your Story</Button>
       </div>
     </div>
   );
   
   const renderRoleSelection = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 py-4 max-h-[70vh] overflow-y-auto">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4 md:p-6 max-h-[80vh] overflow-y-auto">
       {roles.map((role) => (
         <Card
           key={role.name}
-          className="flex flex-col hover:bg-secondary/50 hover:shadow-lg transition-all"
+          className="flex flex-col hover:bg-secondary/50 hover:shadow-lg transition-all cursor-pointer text-center group"
+          onClick={() => handleSelectClick(role)}
         >
-          <CardHeader className="flex flex-row items-center gap-4 pb-4">
-            {getAvatar(role) && (
+          <CardContent className="flex-grow flex flex-col justify-center items-center p-6 gap-4">
+             {getAvatar(role) && (
                 <Image
                     src={getAvatar(role)!.imageUrl}
                     alt={`${role.name} avatar`}
-                    width={48}
-                    height={48}
-                    className="rounded-full"
+                    width={96}
+                    height={96}
+                    className="rounded-full group-hover:ring-4 ring-primary transition-all duration-300"
                     data-ai-hint={getAvatar(role)!.imageHint}
                 />
             )}
-            <div>
-              <CardTitle className="font-headline text-xl">{role.name}</CardTitle>
+            <div className="flex-grow">
+              <CardTitle className="font-headline text-2xl">{role.name}</CardTitle>
+              <p className="text-muted-foreground text-sm mt-2 line-clamp-3">{role.description}</p>
             </div>
-          </CardHeader>
-          <CardContent className="flex-grow flex flex-col justify-between pt-0">
-            <p className="text-muted-foreground text-sm mb-4 line-clamp-3">{role.description}</p>
-            <Button onClick={() => handleSelectClick(role)} className="w-full mt-auto" size="sm">
-              Select {role.name}
-            </Button>
           </CardContent>
         </Card>
       ))}
@@ -163,20 +159,22 @@ export default function RoleSelectionDialog({
 
   return (
     <Dialog open={isOpen}>
-      <DialogContent className="max-w-3xl">
-        <DialogHeader>
-          <DialogTitle className="font-headline text-3xl text-center">
-            Choose Your Role in TerraNova
+      <DialogContent className="max-w-7xl w-full h-full max-h-screen sm:max-h-[calc(100%-4rem)] flex flex-col">
+        <DialogHeader className="p-6">
+          <DialogTitle className="font-headline text-4xl text-center">
+            {!selectedRole ? 'Choose Your Role in TerraNova' : `Becoming the ${selectedRole.name}`}
           </DialogTitle>
-          <DialogDescription className="text-center">
-            Your choice will determine your abilities and influence on the world.
-          </DialogDescription>
+          {!selectedRole && <DialogDescription className="text-center text-lg">
+            Your choice will determine your perspective and influence on the world.
+          </DialogDescription>}
         </DialogHeader>
         
-        {!selectedRole 
-          ? renderRoleSelection() 
-          : (showIntro ? renderIntro() : renderNameInput())
-        }
+        <div className="flex-1 flex items-center justify-center">
+          {!selectedRole 
+            ? renderRoleSelection() 
+            : (showIntro ? renderIntro() : renderNameInput())
+          }
+        </div>
 
       </DialogContent>
     </Dialog>

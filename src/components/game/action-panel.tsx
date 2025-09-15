@@ -1,18 +1,16 @@
 "use client";
 
+import Image from 'next/image';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { StoryPhase, Choice } from '@/lib/definitions';
 import { RefreshCw } from 'lucide-react';
 import { useGameState } from './game-state-provider';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface ActionPanelProps {
   storyPhase: StoryPhase;
@@ -21,22 +19,38 @@ interface ActionPanelProps {
 }
 
 export default function ActionPanel({ storyPhase, onAction, onChangeRole }: ActionPanelProps) {
-  const { role } = useGameState();
+  const { role, playerName } = useGameState();
 
   if (!role) return null;
+  
+  const avatar = PlaceHolderImages.find((img) => img.id === role.avatar);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl flex items-center gap-3">
-          <role.Icon className="w-6 h-6 text-primary" />
-          {role.name}'s Story
-        </CardTitle>
-        <CardDescription>
-          {storyPhase.story}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
+    <div className="flex flex-col items-center gap-8 max-w-4xl mx-auto">
+      {avatar && (
+        <div className="relative">
+          <Image
+            src={avatar.imageUrl}
+            alt={`${role.name} avatar`}
+            width={128}
+            height={128}
+            className="rounded-full ring-4 ring-primary shadow-lg"
+            data-ai-hint={avatar.imageHint}
+          />
+           <div className="absolute bottom-0 right-0 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-md">
+            {playerName}
+          </div>
+        </div>
+      )}
+      <Card className="w-full bg-transparent border-0 shadow-none">
+        <CardContent className="text-center p-0">
+          <p className="text-xl md:text-2xl leading-relaxed text-foreground/90">
+           {storyPhase.story}
+          </p>
+        </CardContent>
+      </Card>
+      
+      <div className="w-full space-y-3 max-w-lg">
         {storyPhase.choices.length > 0 ? (
           storyPhase.choices.map((choice) => (
             <TooltipProvider key={choice.text} delayDuration={100}>
@@ -44,13 +58,13 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
                 <TooltipTrigger asChild>
                   <Button
                     variant="outline"
-                    className="w-full justify-start text-left h-auto py-2"
+                    className="w-full justify-center text-center h-auto py-3 text-base"
                     onClick={() => onAction(choice)}
                   >
                     {choice.text}
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent>
+                <TooltipContent side="bottom" className="max-w-xs text-center">
                   <p>{choice.consequence}</p>
                 </TooltipContent>
               </Tooltip>
@@ -61,13 +75,14 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
             The story continues...
           </p>
         )}
-      </CardContent>
-      <CardFooter>
-        <Button variant="secondary" className="w-full" onClick={onChangeRole}>
+      </div>
+
+      <div className="mt-8">
+        <Button variant="ghost" className="text-muted-foreground" onClick={onChangeRole}>
           <RefreshCw className="mr-2 h-4 w-4" />
           Change Role
         </Button>
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

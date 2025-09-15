@@ -81,25 +81,24 @@ export default function GamePage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 p-4 md:p-8">
-        <div className="container mx-auto">
+      <main className="flex-1">
+        <div className="h-full">
           {role && currentPhase ? (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-              <div className="lg:col-span-2 space-y-6">
+            <div className="grid grid-cols-1 xl:grid-cols-4 gap-0 min-h-[calc(100vh-65px)]">
+              <div className="xl:col-span-3 bg-card flex flex-col justify-center p-6 sm:p-8 md:p-12">
                 <ActionPanel
                   storyPhase={currentPhase}
                   onAction={handleAction}
                   onChangeRole={handleChangeRole}
                 />
-                <PolicySuggestionTool metrics={metrics} />
               </div>
 
-              <div className="lg:col-span-1 space-y-6">
+              <div className="xl:col-span-1 space-y-6 bg-background/50 p-6 sm:p-8">
                 <Card>
                   <CardContent className="p-4 md:p-6">
                     <EarthHealthDisplay health={earthHealth} />
                     {earthImage && (
-                      <div className="mt-4 aspect-video relative">
+                      <div className="mt-4 aspect-square relative">
                         <Image
                           src={earthImage.imageUrl}
                           alt={earthImage.description}
@@ -112,6 +111,7 @@ export default function GamePage() {
                   </CardContent>
                 </Card>
                 <MetricsGrid metrics={metrics} />
+                 <PolicySuggestionTool metrics={metrics} />
               </div>
             </div>
           ) : (

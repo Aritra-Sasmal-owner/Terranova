@@ -3,64 +3,62 @@
     {
       "id": "earth-healthy",
       "description": "A vibrant, healthy Earth with lush green continents and clear blue oceans.",
-      "imageUrl": "https://picsum.photos/seed/earth1/1200/1200",
+      "imageUrl": "https://picsum.photos/seed/earth1/600/600",
       "imageHint": "healthy earth"
     },
     {
       "id": "earth-polluted",
       "description": "A polluted Earth with brown, smoggy continents and murky oceans.",
-      "imageUrl": "https://picsum.photos/seed/earth2/1200/1200",
+      "imageUrl": "https://picsum.photos/seed/earth2/600/600",
       "imageHint": "polluted earth"
     },
     {
       "id": "citizen-avatar",
-      "description": "Avatar for the Citizen role.",
-      "imageUrl": "https://picsum.photos/seed/citizen/200/200",
-      "imageHint": "person portrait"
+      "description": "Avatar for the Citizen role, a person with a determined look.",
+      "imageUrl": "https://picsum.photos/seed/citizen1/200/200",
+      "imageHint": "cute character portrait"
     },
     {
       "id": "student-avatar",
-      "description": "Avatar for the Student role.",
-      "imageUrl": "https://picsum.photos/seed/student/200/200",
-      "imageHint": "student portrait"
+      "description": "Avatar for the Student role, a young person with bright, curious eyes.",
+      "imageUrl": "https://picsum.photos/seed/student1/200/200",
+      "imageHint": "cute student character"
     },
     {
       "id": "mayor-avatar",
-      "description": "Avatar for the Mayor role.",
-      "imageUrl": "https://picsum.photos/seed/mayor/200/200",
-      "imageHint": "professional portrait"
+      "description": "Avatar for the Mayor role, a person with a confident and thoughtful expression.",
+      "imageUrl": "https://picsum.photos/seed/mayor1/200/200",
+      "imageHint": "cute mayor character"
     },
     {
       "id": "environmentalist-avatar",
-      "description": "Avatar for the Environmentalist role.",
-      "imageUrl": "https://picsum.photos/seed/environment/200/200",
-      "imageHint": "nature portrait"
+      "description": "Avatar for the Environmentalist role, a person with a passionate and kind face.",
+      "imageUrl": "https://picsum.photos/seed/environment1/200/200",
+      "imageHint": "cute environmentalist"
     },
     {
       "id": "industrialist-avatar",
-      "description": "Avatar for the Industrialist role.",
-      "imageUrl": "https://picsum.photos/seed/industrial/200/200",
-      "imageHint": "business portrait"
+      "description": "Avatar for the Industrialist role, a character looking sharp and ambitious.",
+      "imageUrl": "https://picsum.photos/seed/industrial1/200/200",
+      "imageHint": "cute industrialist"
     },
     {
       "id": "farmer-avatar",
-      "description": "Avatar for the Farmer role.",
-      "imageUrl": "https://picsum.photos/seed/farmer/200/200",
-      "imageHint": "farmer portrait"
+      "description": "Avatar for the Farmer role, a character with a warm, earthy look.",
+      "imageUrl": "https://picsum.photos/seed/farmer1/200/200",
+      "imageHint": "cute farmer character"
     },
     {
       "id": "scientist-avatar",
-      "description": "Avatar for the Scientist role.",
-      "imageUrl": "https://picsum.photos/seed/scientist/200/200",
-      "imageHint": "scientist portrait"
+      "description": "Avatar for the Scientist role, a character looking intelligent and focused.",
+      "imageUrl": "https://picsum.photos/seed/scientist1/200/200",
+      "imageHint": "cute scientist character"
     },
     {
       "id": "leader-avatar",
-      "description": "Avatar for the National / Global Leader role.",
-      "imageUrl": "https://picsum.photos/seed/leader/200/200",
-      "imageHint": "world leader"
+      "description": "Avatar for the National / Global Leader role, a character with a commanding presence.",
+      "imageUrl": "https://picsum.photos/seed/leader1/200/200",
+      "imageHint": "cute world leader"
     }
   ]
 }
-
-    
