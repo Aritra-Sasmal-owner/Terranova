@@ -163,7 +163,7 @@ export default function RoleSelectionDialog({
       <DialogContent className="max-w-7xl w-full h-full sm:h-auto sm:max-h-[90vh] flex flex-col">
         <DialogHeader className="p-6">
           <DialogTitle className="font-headline text-4xl text-center">
-            {!selectedRole ? 'Choose Your Role in TerraNova' : `Becoming the ${selectedRole.name}`}
+            {!selectedRole ? 'Your Journey Begins: Who Will You Become?' : `Becoming the ${selectedRole.name}`}
           </DialogTitle>
           {!selectedRole && <DialogDescription className="text-center text-lg">
             Your choice will determine your perspective and influence on the world.
