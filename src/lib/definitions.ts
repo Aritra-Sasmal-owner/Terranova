@@ -21,11 +21,11 @@ import {
 export type RoleName =
   | 'Citizen'
   | 'Student'
-  | 'Mayor'
-  | 'Environmentalist'
-  | 'Industrialist'
   | 'Farmer'
+  | 'Industrialist'
+  | 'Mayor'
   | 'Scientist'
+  | 'Environmentalist'
   | 'National / Global Leader';
 
 export type Role = {
@@ -151,38 +151,40 @@ export const STORIES: RoleStories = {
   'Student': {
     initialPhase: 'start',
     phases: {
-        'start': {
-            story: "You're in your second year of computer science, the first in your family to attend college. Back home, your parents, both farmers, are struggling with unpredictable monsoons. One summer, a flash flood destroys their entire harvest. You feel a painful disconnect between the abstract coding assignments on your screen and the visceral reality of your family's struggle. In the university cafeteria, you watch mountains of food being thrown away daily, and the injustice of it all makes your stomach clench.",
-            choices: [
-                { text: 'Start a "zero food waste" movement on campus.', consequence: 'You can inspire your peers and make a real dent in the university\'s waste problem, but it will take time away from your studies.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 2), happiness: m.happiness + 4, resources: m.resources + 1 }), nextPhase: 'wasteMovement' },
-                { text: 'Develop a low-cost weather prediction app for farmers.', consequence: 'You can use your skills to directly help your family and community. But the long hours of coding will put your grades and scholarship at risk.', apply: m => ({ ...m, resources: m.resources + 3, happiness: m.happiness + 1, climateStability: m.climateStability + 2 }), nextPhase: 'appDevelopment' },
-                { text: 'Focus on your studies to land a high-paying job.', consequence: 'This is the safest path to securing your future and helping your family financially in the long run. But you live with the guilt of inaction.', apply: m => ({ ...m, happiness: m.happiness - 3 }), nextPhase: 'ignoreAndStudy' },
-            ]
-        },
-        'wasteMovement': {
-            story: "The zero-waste initiative is a bigger hit than you imagined! The cafeteria is composting, and you're redirecting surplus food to local shelters. Your success catches the eye of Carlos Mendes, a well-known environmentalist. He wants you to organize a state-wide student strike for climate action. This is a massive leap, from campus activism to a political movement, and your final exams are just weeks away.",
-            choices: [
-                { text: 'Lead the strike and become a youth icon.', consequence: 'You become a prominent youth activist, influencing policy, but you fail a crucial exam, jeopardizing your scholarship.', apply: m => ({ ...m, happiness: m.happiness + 8, pollution: m.pollution - 4, climateStability: m.climateStability + 3 }), nextPhase: 'end' },
-                { text: 'Decline leadership but help organize from the background.', consequence: 'The strike is less impactful without your leadership, but you manage to pass your exams. You feel a mix of relief and regret.', apply: m => ({ ...m, happiness: m.happiness + 2, pollution: m.pollution - 2 }), nextPhase: 'end' },
-            ]
-        },
-        'appDevelopment': {
-            story: "Your app, 'CropGuard', is a success in your village. But it gets noticed by Dr. Meera Rao, a top scientist. Her lab has developed advanced AI for predicting crop diseases, but they can't make it user-friendly. She offers you a partnership: integrate her AI into your app. This project would require you to take a semester off college, a huge risk for your family's hopes.",
-            choices: [
-                { text: 'Accept the collaboration and take a year off college.', consequence: 'You create a revolutionary tool for farmers worldwide, boosting global food security. But you fall behind in your studies and your parents are deeply worried.', apply: m => ({ ...m, resources: m.resources + 20, climateStability: m.climateStability + 10, biodiversity: m.biodiversity + 5 }), nextPhase: 'end' },
-                { text: 'Try to do it part-time, without taking a break.', consequence: 'The project moves slowly, and the resulting app is buggy. It\'s a noble effort, but the impact is limited. Your health suffers from the burnout.', apply: m => ({ ...m, resources: m.resources + 5, happiness: m.happiness - 4, healthcareCost: m.healthcareCost + 3 }), nextPhase: 'end' },
-            ]
-        },
-        'ignoreAndStudy': {
-            story: "Ten years later... You are a senior manager at a top tech firm owned by the industrialist, Mr. Kapoor. Your salary has lifted your family out of poverty. They are safe. But your latest project is to develop AI that optimizes resource extraction for Kapoor's most polluting factories. Your job is to make destruction more efficient. Looking out your high-rise window at the smog-choked city, you feel a familiar, sickening guilt.",
-            choices: [
-                { text: 'Do the job and accept the promotion.', consequence: 'You secure your family\'s future for generations. But you are actively accelerating the planet\'s decline.', apply: m => ({ ...m, resources: m.resources + 10, pollution: m.pollution + 15, happiness: m.happiness - 5 }), nextPhase: 'end' },
-                { text: 'Sabotage the project from the inside.', consequence: 'You secretly leak information to an Environmentalist NGO, slowing the project down. It\'s a high-risk game; if you\'re caught, you\'ll lose everything.', apply: m => ({ ...m, pollution: m.pollution - 5, resources: m.resources - 3 }), nextPhase: 'end' },
-                { text: 'Resign in protest, blowing the whistle publicly.', consequence: 'You take a moral stand, but you are now unemployed, with a black mark on your resume and a powerful enemy. Your family is back to square one.', apply: m => ({ ...m, happiness: m.happiness - 8, resources: m.resources - 5 }), nextPhase: 'end' },
-            ]
-        },
+      'start': {
+        story: "You are a 20-year-old university student. You spend your mornings in lectures and evenings scrolling social media. But outside the college walls, the world is changing fast: crops are failing in your hometown, summers are hotter, and the city air smells of smoke. One night, in the library, you overhear two professors: “If the youth don’t step up, who will?” For the first time, you feel the world’s problems sitting directly on your shoulders.",
+        choices: [
+          { text: 'Launch an online campaign about food waste in the campus cafeteria.', consequence: 'The campaign spreads fast, but cafeteria staff complain it slows down service.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 2), resources: m.resources + 2, happiness: m.happiness + 1 }), nextPhase: 'scalingUp' },
+          { text: 'Join a local tree-planting group, sacrificing study time.', consequence: 'It’s exhausting and friends tease you, but a quiet pride grows as you see saplings rise.', apply: m => ({ ...m, biodiversity: m.biodiversity + 3, happiness: m.happiness + 2, resources: m.resources - 1 }), nextPhase: 'scalingUp' },
+          { text: 'Convince classmates to hold a campus debate on climate change.', consequence: 'The debate is fiery, sparking conversation but also revealing deep divisions.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextPhase: 'scalingUp' },
+        ]
+      },
+      'scalingUp': {
+        story: "Months pass. The city faces a drought, and news spreads about rising farmer suicides. You visit your parents and find your father pale and weak, unable to grow enough crops. He whispers, “Books won’t save us, son. What will you do with your knowledge?” You return to the city more determined than ever. Small actions are good, but larger change is needed.",
+        choices: [
+          { text: 'Create an app to connect restaurants with shelters for leftover food.', consequence: 'The app gains attention, but the project drains your savings.', apply: m => ({ ...m, resources: m.resources + 5, happiness: m.happiness + 4 }), nextPhase: 'facingOpposition' },
+          { text: 'Organize climate-awareness workshops in schools.', consequence: 'You inspire kids to start eco-projects, but your grades drop from the travel and time commitment.', apply: m => ({ ...m, happiness: m.happiness + 3, climateStability: m.climateStability + 2 }), nextPhase: 'facingOpposition' },
+          { text: 'Join a nationwide student protest for renewable energy.', consequence: 'The protest fills the streets, but many students are arrested. You narrowly avoid expulsion.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 4), happiness: m.happiness - 2, climateStability: m.climateStability + 3 }), nextPhase: 'facingOpposition' },
+        ]
+      },
+      'facingOpposition': {
+        story: "A year later, your choices have shaped your reputation. You are now seen as an “activist,” “innovator,” or “troublemaker.” Climate disasters worsen. You are invited to a TV debate against an industrialist who argues, “Students should study, not interfere in national policy.”",
+        choices: [
+          { text: 'Confront the industrialist directly with data and emotion.', consequence: 'The debate goes viral. Some call you a hero, others arrogant. Policymakers ignore you, but the youth rally behind you.', apply: m => ({ ...m, happiness: m.happiness + 5, pollution: Math.max(0, m.pollution - 2) }), nextPhase: 'legacyChoice' },
+          { text: 'Try to find common ground and push for green innovation.', consequence: 'You surprise everyone by arguing for profitable sustainability. Investors reach out to you.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextPhase: 'legacyChoice' },
+          { text: 'Rally the audience with personal stories instead of facts.', consequence: 'Your story of your father’s farm brings tears to the audience. Critics accuse you of being “too emotional.”', apply: m => ({ ...m, happiness: m.happiness + 6 }), nextPhase: 'legacyChoice' },
+        ]
+      },
+      'legacyChoice': {
+        story: "You are no longer just a student; you're a leader of your generation. Staring at the smog-choked skyline, you realize you must make one final choice—not for yourself, but for the future. What kind of change will you dedicate your life to?",
+        choices: [
+          { text: 'Become a community leader, working at the grassroots level.', consequence: 'You build a network of resilient eco-villages. Your impact is local but deeply human.', apply: m => ({ ...m, happiness: m.happiness + 10, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5 }), nextPhase: 'end' },
+          { text: 'Pursue science to invent breakthrough green technologies.', consequence: 'Years later, your team invents affordable solar tiles. Cities transform, but corporations try to steal your patents.', apply: m => ({ ...m, climateStability: m.climateStability + 15, resources: m.resources + 5, pollution: Math.max(0, m.pollution - 10) }), nextPhase: 'end' },
+          { text: 'Enter politics to push for national laws and reforms.', consequence: 'You become a minister. Progress is slow, and compromises are constant, but the world slowly shifts under your guidance.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7, happiness: m.happiness + 3 }), nextPhase: 'end' },
+        ]
+      },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "Years later, you watch the world your generation helped shape. You know your choices mattered—not because you changed everything, but because you started something bigger than yourself. The fight continues, but you've played your part.",
         choices: []
       }
     }
