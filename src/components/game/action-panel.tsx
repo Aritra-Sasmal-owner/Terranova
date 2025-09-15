@@ -26,29 +26,31 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
   const avatar = PlaceHolderImages.find((img) => img.id === role.avatar);
 
   return (
-    <div className="flex flex-col items-center gap-8 max-w-4xl mx-auto">
-      {avatar && (
-        <div className="relative">
-          <Image
-            src={avatar.imageUrl}
-            alt={`${role.name} avatar`}
-            width={128}
-            height={128}
-            className="rounded-full ring-4 ring-primary shadow-lg"
-            data-ai-hint={avatar.imageHint}
-          />
-           <div className="absolute bottom-0 right-0 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-md">
-            {playerName}
+    <div className="flex flex-col items-center gap-8 max-w-4xl mx-auto w-full">
+      <div className="grid grid-cols-1 md:grid-cols-[128px_1fr] items-start gap-8 w-full">
+        {avatar && (
+          <div className="relative mx-auto md:mx-0">
+            <Image
+              src={avatar.imageUrl}
+              alt={`${role.name} avatar`}
+              width={128}
+              height={128}
+              className="rounded-full ring-4 ring-primary shadow-lg"
+              data-ai-hint={avatar.imageHint}
+            />
+             <div className="absolute bottom-0 right-0 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-md">
+              {playerName}
+            </div>
           </div>
-        </div>
-      )}
-      <Card className="w-full bg-transparent border-0 shadow-none">
-        <CardContent className="text-center p-0">
-          <p className="text-xl md:text-2xl leading-relaxed text-foreground/90">
-           {storyPhase.story}
-          </p>
-        </CardContent>
-      </Card>
+        )}
+        <Card className="w-full bg-transparent border-0 shadow-none">
+          <CardContent className="text-left p-0">
+            <p className="text-xl md:text-2xl leading-relaxed text-foreground/90">
+             {storyPhase.story}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
       
       <div className="w-full space-y-3 max-w-lg">
         {storyPhase.choices.length > 0 ? (
