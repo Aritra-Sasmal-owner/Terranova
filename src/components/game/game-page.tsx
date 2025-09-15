@@ -27,6 +27,7 @@ import { useGameState } from './game-state-provider';
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [previousMetrics, setPreviousMetrics] = useState<CityMetrics>(INITIAL_METRICS);
+  const [initialMetrics, setInitialMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
@@ -37,6 +38,7 @@ export default function GamePage() {
     setPlayerName(name);
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
+    setInitialMetrics(INITIAL_METRICS);
     const roleStory = STORIES[selectedRole.name];
     setCurrentPhaseKey(roleStory ? roleStory.initialPhase : 'start');
     setRoleDialogOpen(false);
@@ -89,10 +91,10 @@ export default function GamePage() {
   }, [role, currentPhaseKey]);
 
   useEffect(() => {
-    if (earthHealth >= 90 || earthHealth <= 10) {
+    if (earthHealth >= 90 || earthHealth <= 10 || currentPhaseKey === 'end') {
       setIsEndGame(true);
     }
-  }, [earthHealth]);
+  }, [earthHealth, currentPhaseKey]);
   
   useEffect(() => {
     if (!role) {
@@ -153,6 +155,8 @@ export default function GamePage() {
         onClose={() => setIsEndGame(false)}
         isWin={earthHealth >= 90}
         role={ENDGAME_ROLE}
+        initialMetrics={initialMetrics}
+        finalMetrics={metrics}
       />}
     </div>
   );
