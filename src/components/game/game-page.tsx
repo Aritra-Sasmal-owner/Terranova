@@ -35,6 +35,11 @@ export default function GamePage() {
   const handleAction = (action: GameAction) => {
     setMetrics((prevMetrics) => action.apply(prevMetrics));
   };
+
+  const handleChangeRole = () => {
+    setSelectedRole(null);
+    setRoleDialogOpen(true);
+  };
   
   const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
@@ -66,7 +71,7 @@ export default function GamePage() {
           {selectedRole ? (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               <div className="lg:col-span-1 space-y-6">
-                <ActionPanel role={selectedRole} actions={availableActions} onAction={handleAction} />
+                <ActionPanel role={selectedRole} actions={availableActions} onAction={handleAction} onChangeRole={handleChangeRole} />
                 <MetricsGrid metrics={metrics} />
               </div>
 
@@ -112,5 +117,3 @@ export default function GamePage() {
     </div>
   );
 }
-
-    

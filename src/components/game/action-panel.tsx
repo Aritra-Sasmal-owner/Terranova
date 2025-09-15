@@ -6,18 +6,21 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Role, GameAction } from '@/lib/definitions';
+import { RefreshCw } from 'lucide-react';
 
 interface ActionPanelProps {
   role: Role;
   actions: GameAction[];
   onAction: (action: GameAction) => void;
+  onChangeRole: () => void;
 }
 
-export default function ActionPanel({ role, actions, onAction }: ActionPanelProps) {
+export default function ActionPanel({ role, actions, onAction, onChangeRole }: ActionPanelProps) {
   return (
     <Card>
       <CardHeader>
@@ -55,6 +58,12 @@ export default function ActionPanel({ role, actions, onAction }: ActionPanelProp
           </p>
         )}
       </CardContent>
+      <CardFooter>
+        <Button variant="secondary" className="w-full" onClick={onChangeRole}>
+          <RefreshCw className="mr-2 h-4 w-4" />
+          Change Role
+        </Button>
+      </CardFooter>
     </Card>
   );
 }
