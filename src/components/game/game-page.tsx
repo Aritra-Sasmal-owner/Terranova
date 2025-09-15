@@ -36,13 +36,18 @@ export default function GamePage() {
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
     setPlayerName(name);
+    resetGameState(selectedRole);
+    setRoleDialogOpen(false);
+  };
+
+  const resetGameState = (newRole: Role) => {
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
     setInitialMetrics(INITIAL_METRICS);
-    const roleStory = STORIES[selectedRole.name];
+    const roleStory = STORIES[newRole.name];
     setCurrentPhaseKey(roleStory ? roleStory.initialPhase : 'start');
-    setRoleDialogOpen(false);
-  };
+    setIsEndGame(false);
+  }
 
   const handleAction = (choice: Choice) => {
     // Play sound effect
@@ -53,13 +58,11 @@ export default function GamePage() {
     setMetrics((prevMetrics) => choice.apply(prevMetrics));
     
     if (choice.newRole) {
-      const newRole = ROLES.find(r => r.name === choice.newRole);
+      const newRole = ROLES.find(r => r.name === choice.newRole) ?? (choice.newRole === ENDGAME_ROLE.name ? ENDGAME_ROLE : null);
       if (newRole) {
         setRole(newRole);
         // Reset to the start of the new role's story
-        const newRoleStory = STORIES[newRole.name];
-        setCurrentPhaseKey(newRoleStory.initialPhase);
-        // We can add a transition screen or dialog here later
+        resetGameState(newRole);
       }
     } else {
       setCurrentPhaseKey(choice.nextPhase);
@@ -91,16 +94,33 @@ export default function GamePage() {
   }, [role, currentPhaseKey]);
 
   useEffect(() => {
-    if (earthHealth >= 90 || earthHealth <= 10 || currentPhaseKey === 'end') {
+    if (currentPhaseKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
+      const win = earthHealth >= 90;
+      if (win) {
+        // Automatically transition to the leader role on win
+        setRole(ENDGAME_ROLE);
+        resetGameState(ENDGAME_ROLE);
+      } else {
+        setIsEndGame(true);
+      }
+    } else if (earthHealth <= 10) {
       setIsEndGame(true);
     }
-  }, [earthHealth, currentPhaseKey]);
+  }, [earthHealth, currentPhaseKey, role?.name]);
   
   useEffect(() => {
     if (!role) {
       setRoleDialogOpen(true);
     }
   },[role]);
+
+  const handleEndGameClose = () => {
+    setIsEndGame(false);
+    // If the game ended in a loss, reset to role selection
+    if (earthHealth <= 10) {
+        handleChangeRole();
+    }
+  }
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -152,11 +172,11 @@ export default function GamePage() {
 
       {role && <EndGameDialog
         isOpen={isEndGame}
-        onClose={() => setIsEndGame(false)}
+        onClose={handleEndGameClose}
         isWin={earthHealth >= 90}
-        role={ENDGAME_ROLE}
-        initialMetrics={initialMetrics}
         finalMetrics={metrics}
+        initialMetrics={initialMetrics}
+        currentRole={role}
       />}
     </div>
   );

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from 'next/image';
@@ -13,12 +14,13 @@ import { Button } from '@/components/ui/button';
 import type { Role, CityMetrics } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import SummaryChart from './summary-chart';
+import { ENDGAME_ROLE } from '@/lib/definitions';
 
 interface EndGameDialogProps {
   isOpen: boolean;
   onClose: () => void;
   isWin: boolean;
-  role: Role;
+  currentRole: Role;
   initialMetrics: CityMetrics;
   finalMetrics: CityMetrics;
 }
@@ -27,7 +29,7 @@ export default function EndGameDialog({
   isOpen,
   onClose,
   isWin,
-  role,
+  currentRole,
   initialMetrics,
   finalMetrics,
 }: EndGameDialogProps) {
@@ -36,10 +38,10 @@ export default function EndGameDialog({
     return PlaceHolderImages.find((img) => img.id === role.avatar);
   };
 
-  const title = isWin ? "Congratulations! You've saved the world!" : "The world has collapsed...";
+  const title = isWin ? "Congratulations! A New Challenge Awaits." : "The world has collapsed...";
   const description = isWin
-    ? "Your wise decisions have led to a sustainable future. You can now take on a new role."
-    : "The world couldn't recover. You can try again to save it.";
+    ? `Your wise decisions as ${currentRole.name} have led to a sustainable future. But the world needs more. You must now take on the role of a Global Leader.`
+    : "The world couldn't recover from the choices made. You can try again to save it.";
 
 
   return (
@@ -61,22 +63,22 @@ export default function EndGameDialog({
               className="flex flex-col hover:bg-secondary hover:shadow-lg transition-all"
             >
               <CardHeader className="flex flex-row items-center gap-4">
-                  {getAvatar(role) && (
+                  {getAvatar(ENDGAME_ROLE) && (
                     <Image
-                        src={getAvatar(role)!.imageUrl}
-                        alt={`${role.name} avatar`}
+                        src={getAvatar(ENDGAME_ROLE)!.imageUrl}
+                        alt={`${ENDGAME_ROLE.name} avatar`}
                         width={64}
                         height={64}
                         className="rounded-full"
-                        data-ai-hint={getAvatar(role)!.imageHint}
+                        data-ai-hint={getAvatar(ENDGAME_ROLE)!.imageHint}
                     />
                 )}
                 <div>
-                  <CardTitle className="font-headline text-xl">New Role: {role.name}</CardTitle>
+                  <CardTitle className="font-headline text-xl">{isWin ? `New Role: ${ENDGAME_ROLE.name}` : "Game Over"}</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow flex flex-col justify-between">
-                <p className="text-muted-foreground text-sm mb-4">{role.description}</p>
+                <p className="text-muted-foreground text-sm mb-4">{isWin ? ENDGAME_ROLE.description : "Your journey has ended, but the world's story is not over."}</p>
                 <Button onClick={onClose} className="w-full mt-auto">
                   {isWin ? "Accept New Role" : "Try Again"}
                 </Button>
