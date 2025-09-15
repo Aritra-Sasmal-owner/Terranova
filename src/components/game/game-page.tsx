@@ -25,6 +25,7 @@ import { useGameState } from './game-state-provider';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
+  const [previousMetrics, setPreviousMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
@@ -34,11 +35,13 @@ export default function GamePage() {
     setRole(selectedRole);
     setPlayerName(name);
     setMetrics(INITIAL_METRICS);
+    setPreviousMetrics(INITIAL_METRICS);
     setCurrentPhaseKey(STORIES[selectedRole.name].initialPhase);
     setRoleDialogOpen(false);
   };
 
   const handleAction = (choice: Choice) => {
+    setPreviousMetrics(metrics);
     setMetrics((prevMetrics) => choice.apply(prevMetrics));
     setCurrentPhaseKey(choice.nextPhase);
   };
@@ -110,7 +113,7 @@ export default function GamePage() {
                     )}
                   </CardContent>
                 </Card>
-                <MetricsGrid metrics={metrics} />
+                <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
                  <PolicySuggestionTool metrics={metrics} />
               </div>
             </div>
