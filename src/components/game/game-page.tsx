@@ -132,18 +132,9 @@ export default function GamePage() {
       <main className="flex-1">
         <div className="h-full">
           {role && currentPhase ? (
-            <div className="grid grid-cols-1 xl:grid-cols-3 gap-0 min-h-[calc(100vh-65px)]">
-              <div className="xl:col-span-2 bg-card/40 flex flex-col justify-center p-6 sm:p-8 md:p-12">
-                <ActionPanel
-                  storyPhase={currentPhase}
-                  onAction={handleAction}
-                  onChangeRole={handleChangeRole}
-                  earthHealth={earthHealth}
-                />
-              </div>
-
-              <div className="xl:col-span-1 space-y-8 bg-background/80 p-6 sm:p-8">
-                <Card className="bg-card/80">
+            <div className="grid grid-cols-1 xl:grid-cols-4 gap-0 min-h-[calc(100vh-65px)]">
+              <div className="hidden xl:flex xl:col-span-1 bg-background/80 p-6 sm:p-8 items-center justify-center">
+                 <Card className="bg-card/80 w-full">
                   <CardContent className="p-6 md:p-8">
                     {earthImage && (
                       <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
@@ -158,6 +149,18 @@ export default function GamePage() {
                     )}
                   </CardContent>
                 </Card>
+              </div>
+
+              <div className="xl:col-span-2 bg-card/40 flex flex-col justify-center p-6 sm:p-8 md:p-12">
+                <ActionPanel
+                  storyPhase={currentPhase}
+                  onAction={handleAction}
+                  onChangeRole={handleChangeRole}
+                  earthHealth={earthHealth}
+                />
+              </div>
+
+              <div className="xl:col-span-1 space-y-8 bg-background/80 p-6 sm:p-8">
                 <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
                  <PolicySuggestionTool metrics={metrics} />
               </div>
