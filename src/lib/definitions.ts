@@ -1,4 +1,5 @@
 
+
 import type { LucideIcon } from 'lucide-react';
 import {
   Users,
@@ -126,7 +127,7 @@ export const STORIES: RoleStories = {
         ]
       },
       'end': {
-        story: "Years later, you sit watching the world you helped shape. You know your choices mattered—not because you changed everything, but because you started something bigger than yourself. The fight for a better world is never truly over, but you have played your part. The rest is up to the next generation. What will they choose?",
+        story: "You look back at the path you’ve walked. Your choices created ripples you never expected. The fight for a better world is never truly over, but you have played your part. Now, a question remains: Where does real change begin—with one person's courage, or with the system they are forced to confront?",
         choices: []
       }
     }
@@ -205,7 +206,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "The dust has settled, and your farm—or the memory of it—is a testament to your choices. Looking at the horizon, you ponder a difficult truth: Is it better to adapt to a broken world to survive, or to fight for the world that should be, even if it costs you everything?",
         choices: []
       }
     }
@@ -243,7 +244,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "Your empire stands as a monument to your ambition. As you look out from your penthouse, you are left with a question that defines your legacy: Is 'progress' truly progress if it leaves a fractured world in its wake? What is the true cost of the future you have built?",
         choices: []
       }
     }
@@ -288,7 +289,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "Years of balancing interests have left their mark on you and the city. As you look over the skyline—a patchwork of smokestacks and green roofs—you must ask yourself: Is leadership the art of compromise, or is compromise just a slower way to fail?",
         choices: []
       }
     }
@@ -326,7 +327,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "Your discovery has changed the world, for better or for worse. Now, you must reflect on a fundamental question: Does a brilliant idea belong to its creator, or does it belong to the world it has the power to save?",
         choices: []
       }
     }
@@ -364,7 +365,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "The forest is saved—or half of it is. Your hands are not entirely clean; they are stained with compromise or shadowed by risks taken. This leaves you with a heavy question: To save a world in crisis, is it more important to have pure hands, or a result you can live with?",
         choices: []
       }
     }
@@ -402,7 +403,7 @@ export const STORIES: RoleStories = {
           ]
       },
       'end': {
-        story: "You've made your choice. The path you've taken has shaped your future, and influenced the world around you in small, but significant ways. The story continues...",
+        story: "You have wielded immense power, and the world is now a reflection of your choices. The history books will remember your name, but what will they write? As you reflect, consider this: When faced with a global crisis, does a leader’s primary duty lie with their own people, or with humanity as a whole?",
         choices: []
       }
     }
