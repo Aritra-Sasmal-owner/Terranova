@@ -410,13 +410,13 @@ export const STORIES: RoleStories = {
 };
 
 
-export const METRIC_DETAILS = {
-  population: { Icon: Users, label: 'Population' },
-  pollution: { Icon: CloudFog, label: 'Pollution' },
-  resources: { Icon: Package, label: 'Resources' },
-  happiness: { Icon: Smile, label: 'Happiness' },
-  biodiversity: { Icon: Leaf, label: 'Biodiversity' },
-  waterSupply: { Icon: Droplets, label: 'Water Supply' },
-  climateStability: { Icon: Thermometer, label: 'Climate Stability' },
-  healthcareCost: { Icon: HeartPulse, label: 'Healthcare Cost' },
+export const METRIC_DETAILS: Record<keyof CityMetrics, { Icon: LucideIcon; label: string; range: [number, number]; higherIsBetter: boolean }> = {
+  population: { Icon: Users, label: 'Population', range: [0, 10000], higherIsBetter: true },
+  pollution: { Icon: CloudFog, label: 'Pollution', range: [0, 100], higherIsBetter: false },
+  resources: { Icon: Package, label: 'Resources', range: [0, 100], higherIsBetter: true },
+  happiness: { Icon: Smile, label: 'Happiness', range: [0, 100], higherIsBetter: true },
+  biodiversity: { Icon: Leaf, label: 'Biodiversity', range: [0, 100], higherIsBetter: true },
+  waterSupply: { Icon: Droplets, label: 'Water Supply', range: [0, 100], higherIsBetter: true },
+  climateStability: { Icon: Thermometer, label: 'Climate Stability', range: [0, 100], higherIsBetter: true },
+  healthcareCost: { Icon: HeartPulse, label: 'Healthcare Cost', range: [0, 100], higherIsBetter: false },
 };

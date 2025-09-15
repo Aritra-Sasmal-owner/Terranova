@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type CityMetrics, METRIC_DETAILS } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
 import { ArrowUp, ArrowDown } from 'lucide-react';
+import { MetricBar } from './metric-bar';
 
 interface MetricsGridProps {
   metrics: CityMetrics;
@@ -36,39 +37,41 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
         <CardTitle className="font-headline text-2xl">City Metrics</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-6">
           {Object.entries(metrics).map(([key, value]) => {
             const details = METRIC_DETAILS[key as keyof CityMetrics];
             if (!details) return null;
-            const { Icon, label } = details;
+            const { Icon, label, range, higherIsBetter } = details;
 
             const change = changedMetrics.get(key);
             const isChanged = change !== undefined;
+            const percentage = ((value - range[0]) / (range[1] - range[0])) * 100;
 
             return (
-              <Card key={key} className={cn("p-4 transition-all duration-300", isChanged && "shadow-lg ring-2 ring-primary/80")}>
-                <div className="flex items-center gap-3">
-                  <Icon className="w-6 h-6 text-accent" />
-                  <div>
-                    <p className="text-sm text-muted-foreground">{label}</p>
+              <div key={key} className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                        <Icon className="w-5 h-5 text-accent" />
+                        <p className="text-sm font-medium text-foreground/90">{label}</p>
+                    </div>
                     <div className="flex items-baseline gap-2">
-                       <p className="text-xl font-bold">
+                       <p className="text-lg font-bold">
                         {value.toLocaleString()}
                       </p>
                       {isChanged && (
                         <span key={Math.random()} className={cn(
-                          "flex items-center text-sm font-bold animate-in fade-in slide-in-from-bottom-2 duration-500",
+                          "flex items-center text-xs font-bold animate-in fade-in slide-in-from-bottom-2 duration-500",
                           change > 0 && "text-green-500",
                           change < 0 && "text-red-500",
                         )}>
-                          {change > 0 ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+                          {change > 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
                           {Math.abs(change)}
                         </span>
                       )}
                     </div>
-                  </div>
                 </div>
-              </Card>
+                <MetricBar value={percentage} higherIsBetter={higherIsBetter} />
+              </div>
             );
           })}
         </div>
