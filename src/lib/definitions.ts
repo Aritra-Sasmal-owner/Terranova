@@ -103,8 +103,8 @@ export const STORIES: RoleStories = {
         story: "The community cleanup was a huge success, bringing neighbors together and making the streets visibly cleaner. But a week later, the trash starts piling up again. You realize the problem isn't just about cleaning; it's about where the waste comes from. A local factory is known for its careless disposal practices, and its trucks are the main culprits. The initial energy from the cleanup is fading, and people are looking to you for what's next.",
         choices: [
           { text: 'Organize a peaceful protest at the factory gates', consequence: 'The protest gains media attention, pressuring the industrialist and mayor, but you are branded a troublemaker by some.', apply: m => ({...m, happiness: m.happiness + 5, pollution: m.pollution - 3 }), nextPhase: 'protestTwist'},
-          { text: 'Start a social media campaign to expose the factory', consequence: 'The campaign goes viral, creating public pressure. However, the factory owner launches a counter-campaign, accusing you of spreading misinformation.', apply: m => ({...m, happiness: m.happiness + 3, pollution: m.pollution - 2 }), nextPhase: 'end' },
-          { text: 'Lobby the Mayor for stricter waste regulations', consequence: 'It\'s a slow, bureaucratic process, but if successful, it could create lasting change. However, the factory has powerful political connections.', apply: m => ({...m, resources: m.resources - 1 }), nextPhase: 'end'}
+          { text: 'Start a social media campaign to expose the factory', consequence: 'The campaign goes viral, creating public pressure. However, the factory owner launches a counter-campaign, accusing you of spreading misinformation.', apply: m => ({...m, happiness: m.happiness + 3, pollution: m.pollution - 2 }), nextPhase: 'socialMediaWar' },
+          { text: 'Lobby the Mayor for stricter waste regulations', consequence: 'It\'s a slow, bureaucratic process, but if successful, it could create lasting change. However, the factory has powerful political connections.', apply: m => ({...m, resources: m.resources - 1 }), nextPhase: 'lobbyMayor'}
         ]
       },
        'protestTwist': {
@@ -112,6 +112,20 @@ export const STORIES: RoleStories = {
         choices: [
           { text: 'Accept the deal and take the park', consequence: 'The community gets a beautiful park, but the factory\'s pollution continues, just more discreetly. You lose credibility with the more radical activists.', apply: m => ({ ...m, happiness: m.happiness + 10, pollution: m.pollution + 2, biodiversity: m.biodiversity + 5 }), nextPhase: 'end' },
           { text: 'Reject the deal and continue protesting', consequence: 'Your integrity is maintained, and the pressure on the factory increases. But you make a powerful enemy, and the community loses out on the park.', apply: m => ({ ...m, happiness: m.happiness - 3, pollution: Math.max(0, m.pollution - 5) }), nextPhase: 'end' },
+        ]
+      },
+      'socialMediaWar': {
+        story: "Your social media campaign gains traction, but the factory owner is a powerful Industrialist who retaliates with a smear campaign against you. Fake news stories circulate, claiming you're funded by foreign competitors. Some of your neighbors start to doubt you. The online battle is taking a toll on your mental health.",
+        choices: [
+          { text: 'Double down with evidence and data', consequence: 'You partner with a student journalist to publish a well-researched exposé with leaked documents. It\'s risky but could vindicate you.', apply: m => ({...m, happiness: m.happiness - 2, pollution: Math.max(0, m.pollution-4)}), nextPhase: 'end'},
+          { text: 'Retreat from social media and focus on grassroots organizing', consequence: 'You log off, deciding to build trust door-to-door. It\'s slower, but more personal and less toxic.', apply: m => ({...m, happiness: m.happiness + 2, pollution: Math.max(0, m.pollution - 2)}), nextPhase: 'end'}
+        ]
+      },
+      'lobbyMayor': {
+        story: "You spend weeks navigating bureaucracy, finally getting a hearing with a junior aide to the Mayor. The aide is sympathetic but explains the city's budget is tied up. However, she mentions a new 'Green City' grant from a national Environmentalist group that the city could apply for, but it would require significant community participation to even be considered.",
+        choices: [
+          { text: 'Lead the effort to win the grant', consequence: 'This is a huge undertaking, requiring you to become an expert on grant writing and community mobilization. It’s a full-time unpaid job.', apply: m => ({...m, resources: m.resources + 5, happiness: m.happiness + 5}), nextPhase: 'end'},
+          { text: 'Decide it is too much and give up', consequence: 'You feel defeated by the scale of the problem and the bureaucratic hurdles. The grant opportunity passes, and the pollution continues.', apply: m => ({...m, happiness: m.happiness - 5}), nextPhase: 'end'}
         ]
       },
       'meetingOutcome': {
