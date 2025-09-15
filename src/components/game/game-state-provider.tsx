@@ -8,6 +8,8 @@ interface GameState {
   setPlayerName: (name: string) => void;
   role: Role | null;
   setRole: (role: Role | null) => void;
+  isMuted: boolean;
+  toggleMute: () => void;
 }
 
 const GameStateContext = createContext<GameState | undefined>(undefined);
@@ -15,12 +17,19 @@ const GameStateContext = createContext<GameState | undefined>(undefined);
 export function GameStateProvider({ children }: { children: ReactNode }) {
   const [playerName, setPlayerName] = useState('');
   const [role, setRole] = useState<Role | null>(null);
+  const [isMuted, setIsMuted] = useState(false);
+
+  const toggleMute = () => {
+    setIsMuted(prev => !prev);
+  };
 
   const value = {
     playerName,
     setPlayerName,
     role,
     setRole,
+    isMuted,
+    toggleMute,
   };
 
   return (

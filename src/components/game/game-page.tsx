@@ -43,6 +43,10 @@ export default function GamePage() {
   };
 
   const handleAction = (choice: Choice) => {
+    // Play sound effect
+    const audio = new Audio('/sounds/action-confirm.mp3');
+    audio.play();
+
     setPreviousMetrics(metrics);
     setMetrics((prevMetrics) => choice.apply(prevMetrics));
     

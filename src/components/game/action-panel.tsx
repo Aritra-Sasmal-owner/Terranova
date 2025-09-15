@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect, useTransition } from 'react';
 import Image from 'next/image';
 import {
   Card,
@@ -8,9 +9,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { StoryPhase, Choice } from '@/lib/definitions';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Loader2, Play, Pause } from 'lucide-react';
 import { useGameState } from './game-state-provider';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { getNarratedStory } from '@/app/actions';
+import { useToast } from '@/hooks/use-toast';
+import { Skeleton } from '../ui/skeleton';
 
 interface ActionPanelProps {
   storyPhase: StoryPhase;
@@ -19,7 +23,65 @@ interface ActionPanelProps {
 }
 
 export default function ActionPanel({ storyPhase, onAction, onChangeRole }: ActionPanelProps) {
-  const { role, playerName } = useGameState();
+  const { role, playerName, isMuted } = useGameState();
+  const [isPending, startTransition] = useTransition();
+  const [audioData, setAudioData] = useState<string | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [audioElement, setAudioElement] = useState<HTMLAudioElement | null>(null);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (!storyPhase.story || isMuted) return;
+
+    const fetchNarration = () => {
+      startTransition(async () => {
+        setAudioData(null);
+        setIsPlaying(false);
+        const result = await getNarratedStory(storyPhase.story);
+        if (result.success && result.data) {
+          setAudioData(result.data.audio);
+        } else {
+          toast({
+            variant: 'destructive',
+            title: 'Narration Error',
+            description: result.error || 'Could not fetch story narration.',
+          });
+        }
+      });
+    };
+
+    fetchNarration();
+  }, [storyPhase.story, toast, isMuted]);
+
+  useEffect(() => {
+    if (audioData && !isMuted) {
+      const audio = new Audio(audioData);
+      setAudioElement(audio);
+      audio.play();
+      setIsPlaying(true);
+      audio.onended = () => setIsPlaying(false);
+    }
+
+    return () => {
+      if (audioElement) {
+        audioElement.pause();
+        setAudioElement(null);
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioData, isMuted]);
+
+  const handleTogglePlay = () => {
+    if (audioElement) {
+      if (isPlaying) {
+        audioElement.pause();
+        setIsPlaying(false);
+      } else {
+        audioElement.play();
+        setIsPlaying(true);
+      }
+    }
+  };
 
   if (!role) return null;
   
@@ -45,9 +107,27 @@ export default function ActionPanel({ storyPhase, onAction, onChangeRole }: Acti
         )}
         <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
           <CardContent className="text-left p-6">
-            <p className="text-lg md:text-xl leading-relaxed text-foreground/90">
-             {storyPhase.story}
-            </p>
+            <div className="flex items-start gap-4">
+              <p className="text-lg md:text-xl leading-relaxed text-foreground/90 flex-1">
+                {storyPhase.story}
+              </p>
+              {!isMuted && (
+                <div className="mt-1">
+                  {isPending ? (
+                    <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                  ) : audioData ? (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={handleTogglePlay}
+                      className="h-8 w-8"
+                    >
+                      {isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
+                    </Button>
+                  ) : <Skeleton className="h-8 w-8 rounded-full" />}
+                </div>
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>
