@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -44,7 +45,19 @@ export default function GamePage() {
   const handleAction = (choice: Choice) => {
     setPreviousMetrics(metrics);
     setMetrics((prevMetrics) => choice.apply(prevMetrics));
-    setCurrentPhaseKey(choice.nextPhase);
+    
+    if (choice.newRole) {
+      const newRole = ROLES.find(r => r.name === choice.newRole);
+      if (newRole) {
+        setRole(newRole);
+        // Reset to the start of the new role's story
+        const newRoleStory = STORIES[newRole.name];
+        setCurrentPhaseKey(newRoleStory.initialPhase);
+        // We can add a transition screen or dialog here later
+      }
+    } else {
+      setCurrentPhaseKey(choice.nextPhase);
+    }
   };
 
   const handleChangeRole = () => {

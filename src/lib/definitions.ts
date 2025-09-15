@@ -52,6 +52,7 @@ export type Choice = {
   consequence: string;
   apply: (metrics: CityMetrics) => CityMetrics;
   nextPhase: string; // Key for the next story phase
+  newRole?: RoleName;
 };
 
 export type StoryPhase = {
@@ -158,11 +159,11 @@ export const STORIES: RoleStories = {
         ]
       },
       'legacyChoice': {
-        story: "By now, Ravi is no longer just a student. He’s seen as a leader of his generation. Yet he still feels small compared to the scale of the climate crisis. One evening, staring at the city skyline choked in smog, he realizes he must make one final choice — not for himself, but for the future. Ravi must decide what kind of change he wants to dedicate his life to.",
+        story: "Years later... you are no longer just a student. You’re seen as a leader of your generation. Yet you still feel small compared to the scale of the climate crisis. One evening, staring at the city skyline choked in smog, you realize you must make one final choice — not for yourself, but for the future. What kind of change do you want to dedicate your life to?",
         choices: [
-          { text: 'Become a community leader, working at the grassroots with farmers and citizens.', consequence: 'He builds a network of eco-villages. They survive better than cities during disasters. His impact is local but deeply human.', apply: m => ({ ...m, happiness: m.happiness + 10, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5, population: m.population + 200 }), nextPhase: 'end' },
-          { text: 'Pursue science, dedicating his career to inventing breakthrough green technologies.', consequence: 'Years later, his team invents affordable solar tiles. Cities transform, but corporations try to steal his patents. He realizes science is powerful, but politics is just as important.', apply: m => ({ ...m, climateStability: m.climateStability + 15, resources: m.resources + 5, pollution: Math.max(0, m.pollution - 10) }), nextPhase: 'end' },
-          { text: 'Enter politics, using power to push national laws and reforms.', consequence: 'He becomes a minister, pushing bold climate laws. Progress is slow, and compromises are constant, but the world slowly shifts. He pays the price of sleepless nights and endless criticism.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7, happiness: m.happiness + 3 }), nextPhase: 'end' },
+          { text: 'Become a community leader, working at the grassroots.', consequence: 'You build a network of eco-villages. Your impact is local but deeply human.', apply: m => ({ ...m, happiness: m.happiness + 10, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5 }), nextPhase: 'start', newRole: 'Environmentalist' },
+          { text: 'Pursue science, to invent breakthrough green technologies.', consequence: 'Years later, your team invents affordable solar tiles. Cities transform, but corporations try to steal your patents.', apply: m => ({ ...m, climateStability: m.climateStability + 15, resources: m.resources + 5, pollution: Math.max(0, m.pollution - 10) }), nextPhase: 'start', newRole: 'Scientist' },
+          { text: 'Enter politics, using power to push national laws and reforms.', consequence: 'You become a minister. Progress is slow, and compromises are constant, but the world slowly shifts.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7, happiness: m.happiness + 3 }), nextPhase: 'start', newRole: 'Mayor' },
         ]
       },
       'end': {
@@ -419,5 +420,3 @@ export const METRIC_DETAILS = {
   climateStability: { Icon: Thermometer, label: 'Climate Stability' },
   healthcareCost: { Icon: HeartPulse, label: 'Healthcare Cost' },
 };
-
-    
