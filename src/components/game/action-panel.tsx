@@ -12,15 +12,19 @@ import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Role, GameAction } from '@/lib/definitions';
 import { RefreshCw } from 'lucide-react';
+import { useGameState } from './game-state-provider';
 
 interface ActionPanelProps {
-  role: Role;
   actions: GameAction[];
   onAction: (action: GameAction) => void;
   onChangeRole: () => void;
 }
 
-export default function ActionPanel({ role, actions, onAction, onChangeRole }: ActionPanelProps) {
+export default function ActionPanel({ actions, onAction, onChangeRole }: ActionPanelProps) {
+  const { role } = useGameState();
+
+  if (!role) return null;
+
   return (
     <Card>
       <CardHeader>

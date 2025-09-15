@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { GameStateProvider } from '@/components/game/game-state-provider';
 
 export const metadata: Metadata = {
   title: 'TerraNova',
@@ -33,7 +34,9 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased'
         )}
       >
-        {children}
+        <GameStateProvider>
+          {children}
+        </GameStateProvider>
         <Toaster />
       </body>
     </html>

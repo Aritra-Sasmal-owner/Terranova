@@ -20,15 +20,17 @@ import ActionPanel from '@/components/game/action-panel';
 import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
 import { Card, CardContent } from '@/components/ui/card';
 import EndGameDialog from './end-game-dialog';
+import { useGameState } from './game-state-provider';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
-  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+  const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
 
-  const handleRoleSelect = (role: Role) => {
-    setSelectedRole(role);
+  const handleRoleSelect = (selectedRole: Role, name: string) => {
+    setRole(selectedRole);
+    setPlayerName(name);
     setRoleDialogOpen(false);
   };
 
@@ -37,7 +39,8 @@ export default function GamePage() {
   };
 
   const handleChangeRole = () => {
-    setSelectedRole(null);
+    setRole(null);
+    setPlayerName('');
     setRoleDialogOpen(true);
   };
   
@@ -53,25 +56,31 @@ export default function GamePage() {
   }, [earthHealth]);
 
   const availableActions = useMemo(() => {
-    if (!selectedRole) return [];
-    return GAME_ACTIONS.filter((action) => action.role === selectedRole.name);
-  }, [selectedRole]);
+    if (!role) return [];
+    return GAME_ACTIONS.filter((action) => action.role === role.name);
+  }, [role]);
 
   useEffect(() => {
     if (earthHealth >= 90 || earthHealth <= 10) {
       setIsEndGame(true);
     }
   }, [earthHealth]);
+  
+  useEffect(() => {
+    if (!role) {
+      setRoleDialogOpen(true);
+    }
+  },[role]);
 
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1 p-4 md:p-8">
         <div className="container mx-auto">
-          {selectedRole ? (
+          {role ? (
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
               <div className="lg:col-span-1 space-y-6">
-                <ActionPanel role={selectedRole} actions={availableActions} onAction={handleAction} onChangeRole={handleChangeRole} />
+                <ActionPanel actions={availableActions} onAction={handleAction} onChangeRole={handleChangeRole} />
                 <MetricsGrid metrics={metrics} />
               </div>
 
@@ -108,12 +117,12 @@ export default function GamePage() {
         roles={ROLES}
         onRoleSelect={handleRoleSelect}
       />
-      <EndGameDialog
+      {role && <EndGameDialog
         isOpen={isEndGame}
         onClose={() => setIsEndGame(false)}
         isWin={earthHealth >= 90}
         role={ENDGAME_ROLE}
-      />
+      />}
     </div>
   );
 }
