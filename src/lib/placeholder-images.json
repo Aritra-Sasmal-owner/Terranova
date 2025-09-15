@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "earth-healthy",
+      "description": "A vibrant, healthy Earth with lush green continents and clear blue oceans.",
+      "imageUrl": "https://picsum.photos/seed/earth1/1200/1200",
+      "imageHint": "healthy earth"
+    },
+    {
+      "id": "earth-polluted",
+      "description": "A polluted Earth with brown, smoggy continents and murky oceans.",
+      "imageUrl": "https://picsum.photos/seed/earth2/1200/1200",
+      "imageHint": "polluted earth"
+    },
+    {
+      "id": "citizen-avatar",
+      "description": "Avatar for the Citizen role.",
+      "imageUrl": "https://picsum.photos/seed/citizen/200/200",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "student-avatar",
+      "description": "Avatar for the Student role.",
+      "imageUrl": "https://picsum.photos/seed/student/200/200",
+      "imageHint": "student portrait"
+    },
+    {
+      "id": "mayor-avatar",
+      "description": "Avatar for the Mayor role.",
+      "imageUrl": "https://picsum.photos/seed/mayor/200/200",
+      "imageHint": "professional portrait"
+    },
+    {
+      "id": "environmentalist-avatar",
+      "description": "Avatar for the Environmentalist role.",
+      "imageUrl": "https://picsum.photos/seed/environment/200/200",
+      "imageHint": "nature portrait"
+    },
+    {
+      "id": "industrialist-avatar",
+      "description": "Avatar for the Industrialist role.",
+      "imageUrl": "https://picsum.photos/seed/industrial/200/200",
+      "imageHint": "business portrait"
+    },
+    {
+      "id": "farmer-avatar",
+      "description": "Avatar for the Farmer role.",
+      "imageUrl": "https://picsum.photos/seed/farmer/200/200",
+      "imageHint": "farmer portrait"
+    },
+    {
+      "id": "scientist-avatar",
+      "description": "Avatar for the Scientist role.",
+      "imageUrl": "https://picsum.photos/seed/scientist/200/200",
+      "imageHint": "scientist portrait"
+    }
+  ]
 }

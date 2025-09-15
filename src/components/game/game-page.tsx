@@ -1,0 +1,99 @@
+"use client";
+
+import { useState, useMemo } from 'react';
+import Image from 'next/image';
+import {
+  INITIAL_METRICS,
+  ROLES,
+  GAME_ACTIONS,
+  type CityMetrics,
+  type Role,
+  type GameAction,
+} from '@/lib/definitions';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Header from '@/components/layout/header';
+import RoleSelectionDialog from '@/components/game/role-selection-dialog';
+import MetricsGrid from '@/components/game/metrics-grid';
+import EarthHealthDisplay from '@/components/game/earth-health-display';
+import ActionPanel from '@/components/game/action-panel';
+import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
+import { Card, CardContent } from '@/components/ui/card';
+
+export default function GamePage() {
+  const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
+  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+  const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
+
+  const handleRoleSelect = (role: Role) => {
+    setSelectedRole(role);
+    setRoleDialogOpen(false);
+  };
+
+  const handleAction = (action: GameAction) => {
+    setMetrics((prevMetrics) => action.apply(prevMetrics));
+  };
+  
+  const earthHealth = useMemo(() => {
+    const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
+    const healthScore = (happiness + biodiversity + climateStability - pollution - healthcareCost) / 4;
+    return Math.max(0, Math.min(100, 50 + healthScore)); // Base 50, scale, clamp 0-100
+  }, [metrics]);
+
+  const earthImage = useMemo(() => {
+    const imageName = earthHealth > 40 ? 'earth-healthy' : 'earth-polluted';
+    return PlaceHolderImages.find((img) => img.id === imageName);
+  }, [earthHealth]);
+
+  const availableActions = useMemo(() => {
+    if (!selectedRole) return [];
+    return GAME_ACTIONS.filter((action) => action.role === selectedRole.name);
+  }, [selectedRole]);
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-1 p-4 md:p-8">
+        <div className="container mx-auto">
+          {selectedRole ? (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+              <div className="lg:col-span-1 space-y-6">
+                <ActionPanel role={selectedRole} actions={availableActions} onAction={handleAction} />
+                <MetricsGrid metrics={metrics} />
+              </div>
+
+              <div className="lg:col-span-2 space-y-6">
+                <Card>
+                  <CardContent className="p-4 md:p-6">
+                    <EarthHealthDisplay health={earthHealth} />
+                    {earthImage && (
+                      <div className="mt-4 aspect-square relative">
+                        <Image
+                          src={earthImage.imageUrl}
+                          alt={earthImage.description}
+                          fill
+                          className="rounded-lg object-cover shadow-lg"
+                          data-ai-hint={earthImage.imageHint}
+                        />
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+                <PolicySuggestionTool metrics={metrics} />
+              </div>
+            </div>
+          ) : (
+            <div className="text-center py-20">
+              <h2 className="text-2xl font-bold">Loading Game...</h2>
+            </div>
+          )}
+        </div>
+      </main>
+
+      <RoleSelectionDialog
+        isOpen={isRoleDialogOpen}
+        roles={ROLES}
+        onRoleSelect={handleRoleSelect}
+      />
+    </div>
+  );
+}
