@@ -53,6 +53,14 @@
       "description": "Avatar for the Scientist role.",
       "imageUrl": "https://picsum.photos/seed/scientist/200/200",
       "imageHint": "scientist portrait"
+    },
+    {
+      "id": "leader-avatar",
+      "description": "Avatar for the National / Global Leader role.",
+      "imageUrl": "https://picsum.photos/seed/leader/200/200",
+      "imageHint": "world leader"
     }
   ]
 }
+
+    

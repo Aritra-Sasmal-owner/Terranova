@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
 import {
   INITIAL_METRICS,
   ROLES,
   GAME_ACTIONS,
+  ENDGAME_ROLE,
   type CityMetrics,
   type Role,
   type GameAction,
@@ -18,11 +19,13 @@ import EarthHealthDisplay from '@/components/game/earth-health-display';
 import ActionPanel from '@/components/game/action-panel';
 import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
 import { Card, CardContent } from '@/components/ui/card';
+import EndGameDialog from './end-game-dialog';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
+  const [isEndGame, setIsEndGame] = useState(false);
 
   const handleRoleSelect = (role: Role) => {
     setSelectedRole(role);
@@ -48,6 +51,12 @@ export default function GamePage() {
     if (!selectedRole) return [];
     return GAME_ACTIONS.filter((action) => action.role === selectedRole.name);
   }, [selectedRole]);
+
+  useEffect(() => {
+    if (earthHealth >= 90 || earthHealth <= 10) {
+      setIsEndGame(true);
+    }
+  }, [earthHealth]);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -94,6 +103,14 @@ export default function GamePage() {
         roles={ROLES}
         onRoleSelect={handleRoleSelect}
       />
+      <EndGameDialog
+        isOpen={isEndGame}
+        onClose={() => setIsEndGame(false)}
+        isWin={earthHealth >= 90}
+        role={ENDGAME_ROLE}
+      />
     </div>
   );
 }
+
+    
