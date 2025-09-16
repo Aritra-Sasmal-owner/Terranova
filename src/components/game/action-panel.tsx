@@ -9,7 +9,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Chapter, Choice } from '@/lib/definitions';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Trash2 } from 'lucide-react';
 import { useGameState } from './game-state-provider';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
@@ -17,9 +17,10 @@ interface ActionPanelProps {
   chapter: Chapter;
   onAction: (choice: Choice) => void;
   onChangeRole: () => void;
+  onResetProgress: () => void;
 }
 
-export default function ActionPanel({ chapter, onAction, onChangeRole }: ActionPanelProps) {
+export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress }: ActionPanelProps) {
   const { role, playerName } = useGameState();
   
   if (!role) return null;
@@ -87,12 +88,18 @@ export default function ActionPanel({ chapter, onAction, onChangeRole }: ActionP
          )}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex gap-4">
         <Button variant="ghost" className="text-muted-foreground" onClick={onChangeRole}>
           <RefreshCw className="mr-2 h-4 w-4" />
           Change Role
+        </Button>
+        <Button variant="ghost" className="text-destructive/80 hover:text-destructive" onClick={onResetProgress}>
+            <Trash2 className="mr-2 h-4 w-4" />
+            Reset Progress
         </Button>
       </div>
     </div>
   );
 }
+
+    

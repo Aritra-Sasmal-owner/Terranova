@@ -37,21 +37,53 @@ import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
 
+interface GameSaveState {
+  metrics: CityMetrics;
+  previousMetrics: CityMetrics;
+  initialMetrics: CityMetrics;
+  currentChapterKey: string;
+  roleName: string;
+  playerName: string;
+}
+
 function MainContent() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [previousMetrics, setPreviousMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [initialMetrics, setInitialMetrics] = useState<CityMetrics>(INITIAL_METRICS);
-  const { role, setRole, setPlayerName } = useGameState();
+  const { role, setRole, playerName, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
   const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
   const [isCriticalState, setIsCriticalState] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   
   const sidebar = useSidebar();
 
   useEffect(() => {
+    const savedState = localStorage.getItem('terranova-save');
+    if (savedState) {
+      try {
+        const data: GameSaveState = JSON.parse(savedState);
+        const savedRole = ROLES.find(r => r.name === data.roleName) ?? (data.roleName === ENDGAME_ROLE.name ? ENDGAME_ROLE : null);
+
+        if (savedRole) {
+            setMetrics(data.metrics);
+            setPreviousMetrics(data.previousMetrics);
+            setInitialMetrics(data.initialMetrics);
+            setCurrentChapterKey(data.currentChapterKey);
+            setRole(savedRole);
+            setPlayerName(data.playerName);
+            setRoleDialogOpen(false);
+        }
+      } catch (error) {
+        console.error("Failed to parse saved state:", error);
+        localStorage.removeItem('terranova-save');
+      }
+    }
+    setIsLoaded(true);
+
     const lastVisit = localStorage.getItem('lastTerraNovaVisit');
     const today = new Date().toDateString();
     if (lastVisit !== today) {
@@ -60,6 +92,20 @@ function MainContent() {
     }
   }, []);
 
+  useEffect(() => {
+    if (isLoaded && role) {
+      const saveState: GameSaveState = {
+        metrics,
+        previousMetrics,
+        initialMetrics,
+        currentChapterKey,
+        roleName: role.name,
+        playerName,
+      };
+      localStorage.setItem('terranova-save', JSON.stringify(saveState));
+    }
+  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded]);
+
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
     setPlayerName(name);
@@ -67,14 +113,18 @@ function MainContent() {
     setRoleDialogOpen(false);
   };
 
-  const resetGameState = useCallback((newRole: Role) => {
+  const resetGameState = useCallback((newRole?: Role) => {
+    localStorage.removeItem('terranova-save');
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
     setInitialMetrics(INITIAL_METRICS);
     setCurrentChapterKey('chapter1');
     setIsEndGame(false);
     setIsCriticalState(false);
-  }, []);
+    if(newRole) {
+      setRole(newRole);
+    }
+  }, [setRole]);
 
   const handleAction = (choice: Choice) => {
     setPreviousMetrics(metrics);
@@ -98,6 +148,7 @@ function MainContent() {
   const handleChangeRole = () => {
     setRole(null);
     setPlayerName('');
+    localStorage.removeItem('terranova-save');
     setRoleDialogOpen(true);
   };
   
@@ -130,6 +181,8 @@ function MainContent() {
   useEffect(() => {
     if (earthHealth < 20) {
       setIsCriticalState(true);
+    } else {
+      setIsCriticalState(false);
     }
 
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
@@ -141,10 +194,10 @@ function MainContent() {
   }, [earthHealth, currentChapterKey, role?.name]);
   
   useEffect(() => {
-    if (!role) {
+    if (isLoaded && !role) {
       setRoleDialogOpen(true);
     }
-  },[role]);
+  }, [isLoaded, role]);
 
   const handleEndGameClose = () => {
     const win = earthHealth >= 90;
@@ -168,7 +221,7 @@ function MainContent() {
       .sort((a, b) => a.chapter - b.chapter);
   }, [role]);
 
-  if (!role || !currentChapter) {
+  if (!isLoaded || (!role || !currentChapter)) {
     return (
       <div className="w-full h-full flex items-center justify-center">
         <RoleSelectionDialog
@@ -206,7 +259,7 @@ function MainContent() {
           {(!sidebar.open || sidebar.isMobile) && (
             <div className="flex items-center mb-4">
               <SidebarTrigger asChild>
-                <Button variant="outline" size="sm">
+                 <Button variant="outline" size="sm">
                   <PanelLeft className="mr-2" /> Show Vitals
                 </Button>
               </SidebarTrigger>
@@ -224,6 +277,12 @@ function MainContent() {
                 chapter={currentChapter}
                 onAction={handleAction}
                 onChangeRole={handleChangeRole}
+                onResetProgress={() => {
+                  resetGameState();
+                  setRole(null);
+                  setPlayerName('');
+                  setRoleDialogOpen(true);
+                }}
               />
             </div>
           </div>
