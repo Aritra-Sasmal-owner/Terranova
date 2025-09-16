@@ -64,9 +64,6 @@ function MainContent() {
   }, []);
 
   const handleAction = (choice: Choice) => {
-    const audio = new Audio('/sounds/action-confirm.mp3');
-    audio.play();
-
     setPreviousMetrics(metrics);
     setMetrics((prevMetrics) => choice.apply(prevMetrics));
     
@@ -191,7 +188,7 @@ function MainContent() {
             <div className="flex items-center mb-4">
               <SidebarTrigger asChild>
                 <Button variant="outline" size="sm">
-                  <PanelLeft /> Show Vitals
+                  <PanelLeft className="mr-2" /> Show Vitals
                 </Button>
               </SidebarTrigger>
             </div>
