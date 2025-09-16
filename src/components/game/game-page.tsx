@@ -25,6 +25,7 @@ import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset,
 import { Button } from '../ui/button';
 import { PanelLeft } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
+import ChapterTimelineDialog from './chapter-timeline-dialog';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
@@ -35,6 +36,7 @@ export default function GamePage() {
   const [isEndGame, setIsEndGame] = useState(false);
   const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
+  const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
 
   useEffect(() => {
     const lastVisit = localStorage.getItem('lastTerraNovaVisit');
@@ -141,6 +143,16 @@ export default function GamePage() {
     }
   }
 
+  const roleChapters = useMemo(() => {
+    if (!role) return [];
+    const roleStory = STORIES[role.name];
+    if (!roleStory) return [];
+    
+    return Object.values(roleStory.chapters)
+      .filter(c => c.chapter > 0 && c.chapter < 100) // Filter out special chapters
+      .sort((a, b) => a.chapter - b.chapter);
+  }, [role]);
+
   return (
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
@@ -165,7 +177,7 @@ export default function GamePage() {
                <SidebarInset className="p-4 md:p-6 lg:p-8 flex items-center justify-center">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full h-full">
                   <div className="flex flex-col items-center justify-center gap-4">
-                     <ChapterDisplay chapter={currentChapter}/>
+                     <ChapterDisplay chapter={currentChapter} onViewStory={() => setChapterTimelineOpen(true)} />
                      <div className="w-full max-w-sm aspect-square relative">
                        <EarthGlobe health={earthHealth} pollution={metrics.pollution} population={metrics.population} happiness={metrics.happiness} />
                      </div>
@@ -192,6 +204,16 @@ export default function GamePage() {
         </main>
 
         <DailyFactDialog isOpen={isFactDialogOpen} onClose={() => setFactDialogOpen(false)} />
+        
+        {role && currentChapter && (
+            <ChapterTimelineDialog 
+                isOpen={isChapterTimelineOpen}
+                onClose={() => setChapterTimelineOpen(false)}
+                chapters={roleChapters}
+                currentChapter={currentChapter.chapter}
+                roleName={role.name}
+            />
+        )}
 
         {role && <EndGameDialog
           isOpen={isEndGame}
