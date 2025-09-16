@@ -20,7 +20,6 @@ import {
   type Role,
   type Choice,
   type Chapter,
-  type Badge,
   BADGES,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
@@ -98,7 +97,7 @@ function MainContent() {
       setFactDialogOpen(true);
       localStorage.setItem('lastTerraNovaVisit', today);
     }
-  }, []);
+  }, [setPlayerName, setRole]);
 
   useEffect(() => {
     if (isLoaded && role) {

@@ -197,7 +197,7 @@ export const STORIES: RoleStories = {
         situation: "The world's problems feel distant until a conversation in the library makes you realize your generation must act.",
         story: "You spend your days in lectures and your evenings online, while the world outside is changing fast. One night, you overhear professors discussing a water crisis: 'If the youth don’t step up, who will?' For the first time, the world’s problems feel like your own.",
         choices: [
-          { text: 'Launch a campus campaign against food waste.', consequence: 'Your campaign goes viral, reducing waste but slowing down cafeteria service.', apply: m => ({ ...m, resources: m.resources + 2, happiness: m.happiness + 1 }), nextChapter: 'chapter2' },
+          { text: 'Launch a campus campaign against food waste.', consequence: 'Your campaign goes viral, reducing waste but slowing down cafeteria service.', apply: m => ({ ...m, resources: m.resources + 2, happiness: m.happiness + 1 }), nextChapter: 'chapter2', badge: 'waste-warrior' },
           { text: 'Join a local tree-planting group.', consequence: 'You spend weekends planting saplings. It’s tiring, but a quiet pride grows in you.', apply: m => ({ ...m, biodiversity: m.biodiversity + 3, happiness: m.happiness + 2 }), nextChapter: 'chapter2' },
           { text: 'Organize a campus debate on climate change.', consequence: 'The debate is fiery, sparking conversation but also revealing deep divisions.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter2' },
         ]
