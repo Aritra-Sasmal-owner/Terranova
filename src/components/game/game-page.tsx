@@ -180,7 +180,7 @@ function MainContent() {
   
   const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
-    const healthScore = (happiness + biodiversity + climateStability - pollution - healthcareCost) / 4;
+    const healthScore = (happiness + biodiversity + climateStability - pollution - healthcareCost) / 5;
     return Math.max(0, Math.min(100, 50 + healthScore)); // Base 50, scale, clamp 0-100
   }, [metrics]);
 
@@ -210,9 +210,9 @@ function MainContent() {
     }
 
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
-      const win = earthHealth >= 90;
+      const win = earthHealth >= 80;
       setIsEndGame(true);
-    } else if (earthHealth <= 10) {
+    } else if (earthHealth <= 5) {
       setIsEndGame(true);
     }
   }, [earthHealth, currentChapterKey, role?.name]);
@@ -224,7 +224,7 @@ function MainContent() {
   }, [isLoaded, role]);
 
   const handleEndGameClose = () => {
-    const win = earthHealth >= 90;
+    const win = earthHealth >= 80;
     setIsEndGame(false);
     if(win && role?.name !== ENDGAME_ROLE.name){
         setRole(ENDGAME_ROLE);
@@ -250,7 +250,10 @@ function MainContent() {
       <div className="w-full h-full flex items-center justify-center">
         <RoleSelectionDialog
           isOpen={isRoleDialogOpen}
-          onClose={() => setRoleDialogOpen(false)}
+          onClose={() => {
+            // Prevent closing if no role is selected, unless it's the very first load
+            if (role) setRoleDialogOpen(false);
+          }}
           roles={ROLES}
           onRoleSelect={handleRoleSelect}
         />
@@ -331,7 +334,7 @@ function MainContent() {
       {role && <EndGameDialog
         isOpen={isEndGame}
         onClose={handleEndGameClose}
-        isWin={earthHealth >= 90}
+        isWin={earthHealth >= 80}
         finalMetrics={metrics}
         initialMetrics={initialMetrics}
         currentRole={role}
@@ -374,3 +377,5 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+
+    
