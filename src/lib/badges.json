@@ -1,0 +1,29 @@
+
+{
+    "badges": [
+        {
+            "id": "community-organizer",
+            "title": "Community Organizer",
+            "description": "Awarded for successfully organizing a community-led initiative.",
+            "icon": "Award"
+        },
+        {
+            "id": "citizen-scientist",
+            "title": "Citizen Scientist",
+            "description": "Awarded for collecting and submitting data to help environmental causes.",
+            "icon": "Sprout"
+        },
+        {
+            "id": "green-innovator",
+            "title": "Green Innovator",
+            "description": "Awarded for proposing or implementing a novel green business idea.",
+            "icon": "Lightbulb"
+        },
+        {
+            "id": "waste-warrior",
+            "title": "Waste Warrior",
+            "description": "Awarded for making a significant impact on reducing waste.",
+            "icon": "Recycle"
+        }
+    ]
+}

@@ -18,7 +18,12 @@ import {
   Tractor,
   FlaskConical,
   Globe,
+  Award,
+  Sprout,
+  Recycle,
+  Lightbulb,
 } from 'lucide-react';
+import badgesData from './badges.json';
 
 export type RoleName =
   | 'Citizen'
@@ -59,6 +64,7 @@ export type Choice = {
   isAvailable?: boolean; // Processed in component
   lockedText?: string;
   unlockHint?: string;
+  badge?: string;
 };
 
 export type Chapter = {
@@ -74,6 +80,22 @@ export type RoleStory = {
 };
 
 export type RoleStories = Record<RoleName, RoleStory>;
+
+export type Badge = {
+    id: string;
+    title: string;
+    description: string;
+    icon: 'Award' | 'Sprout' | 'Recycle' | 'Lightbulb';
+};
+
+export const BADGE_ICONS: Record<string, LucideIcon> = {
+    Award,
+    Sprout,
+    Recycle,
+    Lightbulb,
+};
+
+export const BADGES: Badge[] = badgesData.badges;
 
 
 export const ROLES: Role[] = [
@@ -120,7 +142,7 @@ export const STORIES: RoleStories = {
         situation: "The city air is thick with smog, and your daughter's persistent cough is a constant reminder of the growing pollution.",
         story: "You return from a long day to find your daughter coughing again, the city's hazy smog obscuring the stars she longs to see. Her innocent question, 'Why can’t we see the stars anymore?', strikes a chord. You realize that a healthy environment is not a luxury, but a basic right. You must act. But how does one person change a city?",
         choices: [
-          { text: 'Organize a community cleanup drive.', consequence: 'This fosters community spirit and demonstrates public will. Visible improvements, even small ones, can build momentum for larger policy changes.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 5), happiness: m.happiness + 3, resources: m.resources - 1 }), nextChapter: 'chapter2' },
+          { text: 'Organize a community cleanup drive.', consequence: 'This fosters community spirit and demonstrates public will. Visible improvements, even small ones, can build momentum for larger policy changes.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 5), happiness: m.happiness + 3, resources: m.resources - 1 }), nextChapter: 'chapter2', badge: 'community-organizer' },
           { text: 'Attend local council meetings to voice concerns.', consequence: 'Engaging with civic processes is slow but fundamental to democracy. Your persistence can put pollution on the official agenda.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter2' },
           { text: 'Invest in an expensive home air purifier.', consequence: 'This addresses the immediate symptom for your family but ignores the root cause, an example of how individual, market-based solutions can sometimes delay collective action.', apply: m => ({ ...m, pollution: m.pollution + 3, happiness: m.happiness - 2, resources: m.resources - 2 }), nextChapter: 'chapter2' },
         ]
@@ -133,7 +155,7 @@ export const STORIES: RoleStories = {
         choices: [
           { text: 'Organize a protest at the water department.', consequence: 'Public demonstrations can attract media attention, creating political pressure that can be more effective than quiet lobbying.', apply: m => ({ ...m, waterSupply: m.waterSupply + 5, happiness: m.happiness + 2 }), nextChapter: 'chapter3' },
           { text: 'Start a fundraiser for water filters for the community.', consequence: 'This is a form of mutual aid. It provides immediate relief but can also show that community-led solutions are viable and necessary.', apply: m => ({ ...m, waterSupply: m.waterSupply + 2, happiness: m.happiness + 4, resources: m.resources - 2 }), nextChapter: 'chapter3' },
-          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report (Requires low pollution)', unlockCondition: m => m.pollution < 35, consequence: 'Citizen science is a powerful tool. Your data provides crucial evidence but gets buried in bureaucracy, showing how systemic inertia can resist change.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3' },
+          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report (Requires low pollution)', unlockCondition: m => m.pollution < 35, consequence: 'Citizen science is a powerful tool. Your data provides crucial evidence but gets buried in bureaucracy, showing how systemic inertia can resist change.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3', badge: 'citizen-scientist' },
         ]
       },
       'chapter3': {
@@ -143,7 +165,7 @@ export const STORIES: RoleStories = {
         story: "A year later, you're a recognized activist. As climate disasters worsen, your influence grows. You're invited to a town hall to debate the city's future against a powerful industrialist who argues, 'Progress requires sacrifice.' This is a classic 'jobs vs. environment' debate, often a false dichotomy.",
         choices: [
           { text: 'Confront the industrialist with scientific data.', consequence: 'Using evidence-based arguments can sway public opinion and reframe the debate from one of opinion to one of fact.', apply: m => ({ ...m, happiness: m.happiness + 5, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter4' },
-          { text: 'Propose a “Green Business” incentive plan.', consequence: 'This shifts the narrative to one of economic opportunity, arguing that sustainability can be profitable and create new kinds of jobs.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextChapter: 'chapter4' },
+          { text: 'Propose a “Green Business” incentive plan.', consequence: 'This shifts the narrative to one of economic opportunity, arguing that sustainability can be profitable and create new kinds of jobs.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextChapter: 'chapter4', badge: 'green-innovator' },
           { text: 'Rally the audience with personal stories of suffering.', consequence: 'Emotional narratives are powerful tools for social change, as they make abstract issues personal and relatable.', apply: m => ({ ...m, happiness: m.happiness + 6 }), nextChapter: 'chapter4' },
         ]
       },

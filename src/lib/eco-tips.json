@@ -1,0 +1,35 @@
+
+[
+    {
+        "title": "Reduce, Reuse, Recycle",
+        "description": "Focus on reducing consumption first. Reuse items whenever possible before recycling. Proper recycling reduces landfill waste and saves energy."
+    },
+    {
+        "title": "Conserve Water",
+        "description": "Take shorter showers, fix leaks, and only run full loads of laundry or dishes. Water is a finite resource, and simple habits can save hundreds of gallons."
+    },
+    {
+        "title": "Switch to Energy-Efficient Appliances",
+        "description": "Use LED light bulbs and look for the Energy Star label when buying new appliances. This reduces your carbon footprint and your electricity bill."
+    },
+    {
+        "title": "Support Sustainable Food Systems",
+        "description": "Eat local, seasonal produce to reduce food miles. Reduce meat consumption, as livestock farming has a high environmental impact. Compost food scraps to reduce methane emissions from landfills."
+    },
+    {
+        "title": "Rethink Your Transportation",
+        "description": "Walk, bike, or use public transport when possible. If you need a car, consider electric or hybrid options. Reducing car use cuts down on air pollution and greenhouse gas emissions."
+    },
+    {
+        "title": "Advocate for Change",
+        "description": "Use your voice. Contact your local representatives, support businesses with sustainable practices, and talk to your friends and family about environmental issues. Collective action drives systemic change."
+    },
+    {
+        "title": "Plant Native Species",
+        "description": "Planting native trees, flowers, and shrubs in your yard or community provides food and shelter for local wildlife, supporting biodiversity."
+    },
+    {
+        "title": "Avoid Single-Use Plastics",
+        "description": "Use reusable bags, water bottles, and coffee cups. Opt for products with minimal or no plastic packaging. Plastic pollution is a major threat to our oceans and wildlife."
+    }
+]

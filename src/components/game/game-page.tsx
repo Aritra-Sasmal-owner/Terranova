@@ -20,6 +20,8 @@ import {
   type Role,
   type Choice,
   type Chapter,
+  type Badge,
+  BADGES,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
@@ -30,12 +32,14 @@ import EndGameDialog from './end-game-dialog';
 import { useGameState } from './game-state-provider';
 import EarthGlobe from './earth-globe';
 import DailyFactDialog from './daily-fact-dialog';
-import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar, SidebarRail } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar, SidebarRail, SidebarSeparator } from '@/components/ui/sidebar';
 import { Button } from '../ui/button';
 import { PanelLeft, AlertTriangle } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
+import { useToast } from '@/hooks/use-toast';
+import BadgesDisplay from './badges-display';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -44,6 +48,7 @@ interface GameSaveState {
   currentChapterKey: string;
   roleName: string;
   playerName: string;
+  earnedBadges: string[];
 }
 
 function MainContent() {
@@ -58,7 +63,9 @@ function MainContent() {
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
   const [isCriticalState, setIsCriticalState] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
-  
+  const [earnedBadges, setEarnedBadges] = useState<string[]>([]);
+
+  const { toast } = useToast();
   const sidebar = useSidebar();
 
   useEffect(() => {
@@ -75,6 +82,7 @@ function MainContent() {
             setCurrentChapterKey(data.currentChapterKey);
             setRole(savedRole);
             setPlayerName(data.playerName);
+            setEarnedBadges(data.earnedBadges || []);
             setRoleDialogOpen(false);
         }
       } catch (error) {
@@ -101,19 +109,20 @@ function MainContent() {
         currentChapterKey,
         roleName: role.name,
         playerName,
+        earnedBadges,
       };
       localStorage.setItem('terranova-save', JSON.stringify(saveState));
     }
-  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded]);
+  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded, earnedBadges]);
 
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
     setPlayerName(name);
-    resetGameState(selectedRole);
+    resetGameState(selectedRole, true);
     setRoleDialogOpen(false);
   };
 
-  const resetGameState = useCallback((newRole?: Role) => {
+  const resetGameState = useCallback((newRole?: Role, fullReset: boolean = false) => {
     localStorage.removeItem('terranova-save');
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
@@ -121,6 +130,9 @@ function MainContent() {
     setCurrentChapterKey('chapter1');
     setIsEndGame(false);
     setIsCriticalState(false);
+    if (fullReset) {
+      setEarnedBadges([]);
+    }
     if(newRole) {
       setRole(newRole);
     }
@@ -128,7 +140,20 @@ function MainContent() {
 
   const handleAction = (choice: Choice) => {
     setPreviousMetrics(metrics);
-    setMetrics((prevMetrics) => choice.apply(prevMetrics));
+    
+    const newMetrics = choice.apply(metrics);
+    setMetrics(newMetrics);
+
+    if (choice.badge) {
+      const badge = BADGES.find(b => b.id === choice.badge);
+      if (badge && !earnedBadges.includes(badge.id)) {
+        setEarnedBadges(prev => [...prev, badge.id]);
+        toast({
+          title: "Achievement Unlocked!",
+          description: `You earned the "${badge.title}" badge.`,
+        });
+      }
+    }
     
     if (choice.newRole) {
       const newRole = ROLES.find(r => r.name === choice.newRole) ?? (choice.newRole === ENDGAME_ROLE.name ? ENDGAME_ROLE : null);
@@ -148,6 +173,7 @@ function MainContent() {
   const handleChangeRole = () => {
     setRole(null);
     setPlayerName('');
+    setEarnedBadges([]);
     localStorage.removeItem('terranova-save');
     setRoleDialogOpen(true);
   };
@@ -249,6 +275,8 @@ function MainContent() {
             <div className="p-2 space-y-4">
               <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
               <PolicySuggestionTool metrics={metrics} />
+              <SidebarSeparator />
+              <BadgesDisplay earnedBadges={earnedBadges} />
             </div>
           </SidebarContent>
           <SidebarRail />
@@ -277,7 +305,7 @@ function MainContent() {
                 onAction={handleAction}
                 onChangeRole={handleChangeRole}
                 onResetProgress={() => {
-                  resetGameState();
+                  resetGameState(undefined, true);
                   setRole(null);
                   setPlayerName('');
                   setRoleDialogOpen(true);
