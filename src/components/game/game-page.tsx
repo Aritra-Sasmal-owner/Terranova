@@ -21,13 +21,13 @@ import EndGameDialog from './end-game-dialog';
 import { useGameState } from './game-state-provider';
 import EarthGlobe from './earth-globe';
 import DailyFactDialog from './daily-fact-dialog';
-import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar } from '@/components/ui/sidebar';
 import { Button } from '../ui/button';
 import { PanelLeft } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 
-export default function GamePage() {
+function MainContent() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [previousMetrics, setPreviousMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [initialMetrics, setInitialMetrics] = useState<CityMetrics>(INITIAL_METRICS);
@@ -37,6 +37,7 @@ export default function GamePage() {
   const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
+  const sidebar = useSidebar();
 
   useEffect(() => {
     const lastVisit = localStorage.getItem('lastTerraNovaVisit');
@@ -153,76 +154,99 @@ export default function GamePage() {
       .sort((a, b) => a.chapter - b.chapter);
   }, [role]);
 
+  if (!role || !currentChapter) {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        <RoleSelectionDialog
+          isOpen={isRoleDialogOpen}
+          roles={ROLES}
+          onRoleSelect={handleRoleSelect}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex h-[calc(100vh-65px)]">
+        <Sidebar>
+          <SidebarHeader>
+            <div className="flex justify-between items-center">
+              <h2 className="font-headline text-2xl">Vitals</h2>
+              <SidebarTrigger asChild>
+                <Button variant="ghost" size="icon"><PanelLeft /></Button>
+              </SidebarTrigger>
+            </div>
+          </SidebarHeader>
+          <SidebarContent>
+            <div className="p-2 space-y-4">
+              <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
+              <PolicySuggestionTool metrics={metrics} />
+            </div>
+          </SidebarContent>
+        </Sidebar>
+
+        <SidebarInset className="p-4 md:p-6 lg:p-8 flex flex-col">
+          {(!sidebar.open || sidebar.isMobile) && (
+            <div className="flex items-center mb-4">
+              <SidebarTrigger asChild>
+                <Button variant="outline" size="sm">
+                  <PanelLeft /> Show Vitals
+                </Button>
+              </SidebarTrigger>
+            </div>
+          )}
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 w-full h-full items-center">
+            <div className="flex flex-col items-center justify-center gap-4">
+              <ChapterDisplay chapter={currentChapter} onViewStory={() => setChapterTimelineOpen(true)} />
+              <div className="w-full max-w-sm aspect-square relative">
+                <EarthGlobe health={earthHealth} pollution={metrics.pollution} population={metrics.population} happiness={metrics.happiness} />
+              </div>
+            </div>
+            <div className="flex items-center justify-center">
+              <ActionPanel
+                chapter={currentChapter}
+                onAction={handleAction}
+                onChangeRole={handleChangeRole}
+              />
+            </div>
+          </div>
+        </SidebarInset>
+      </div>
+
+      <DailyFactDialog isOpen={isFactDialogOpen} onClose={() => setFactDialogOpen(false)} />
+        
+      {role && currentChapter && (
+          <ChapterTimelineDialog 
+              isOpen={isChapterTimelineOpen}
+              onClose={() => setChapterTimelineOpen(false)}
+              chapters={roleChapters}
+              currentChapter={currentChapter.chapter}
+              roleName={role.name}
+          />
+      )}
+
+      {role && <EndGameDialog
+        isOpen={isEndGame}
+        onClose={handleEndGameClose}
+        isWin={earthHealth >= 90}
+        finalMetrics={metrics}
+        initialMetrics={initialMetrics}
+        currentRole={role}
+      />}
+    </>
+  );
+}
+
+
+export default function GamePage() {
   return (
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
         <main className="flex-1">
-          {role && currentChapter ? (
-            <div className="flex h-[calc(100vh-65px)]">
-               <Sidebar>
-                  <SidebarHeader>
-                    <div className="flex justify-between items-center">
-                       <h2 className="font-headline text-2xl">Vitals</h2>
-                       <SidebarTrigger asChild><Button variant="ghost" size="icon"><PanelLeft /></Button></SidebarTrigger>
-                    </div>
-                  </SidebarHeader>
-                  <SidebarContent>
-                    <div className="p-2 space-y-4">
-                      <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
-                      <PolicySuggestionTool metrics={metrics} />
-                    </div>
-                  </SidebarContent>
-              </Sidebar>
-               <SidebarInset className="p-4 md:p-6 lg:p-8 flex items-center justify-center">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full h-full">
-                  <div className="flex flex-col items-center justify-center gap-4">
-                     <ChapterDisplay chapter={currentChapter} onViewStory={() => setChapterTimelineOpen(true)} />
-                     <div className="w-full max-w-sm aspect-square relative">
-                       <EarthGlobe health={earthHealth} pollution={metrics.pollution} population={metrics.population} happiness={metrics.happiness} />
-                     </div>
-                  </div>
-                  <div className="flex items-center justify-center">
-                    <ActionPanel
-                      chapter={currentChapter}
-                      onAction={handleAction}
-                      onChangeRole={handleChangeRole}
-                    />
-                  </div>
-                </div>
-              </SidebarInset>
-            </div>
-          ) : (
-            <div className="w-full h-full flex items-center justify-center">
-              <RoleSelectionDialog
-                isOpen={isRoleDialogOpen}
-                roles={ROLES}
-                onRoleSelect={handleRoleSelect}
-              />
-            </div>
-          )}
+          <MainContent />
         </main>
-
-        <DailyFactDialog isOpen={isFactDialogOpen} onClose={() => setFactDialogOpen(false)} />
-        
-        {role && currentChapter && (
-            <ChapterTimelineDialog 
-                isOpen={isChapterTimelineOpen}
-                onClose={() => setChapterTimelineOpen(false)}
-                chapters={roleChapters}
-                currentChapter={currentChapter.chapter}
-                roleName={role.name}
-            />
-        )}
-
-        {role && <EndGameDialog
-          isOpen={isEndGame}
-          onClose={handleEndGameClose}
-          isWin={earthHealth >= 90}
-          finalMetrics={metrics}
-          initialMetrics={initialMetrics}
-          currentRole={role}
-        />}
       </div>
     </SidebarProvider>
   );
