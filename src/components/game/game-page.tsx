@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   INITIAL_METRICS,
   ROLES,
@@ -10,17 +10,21 @@ import {
   type CityMetrics,
   type Role,
   type Choice,
-  type StoryPhase,
+  type Chapter,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
 import MetricsGrid from '@/components/game/metrics-grid';
 import ActionPanel from '@/components/game/action-panel';
 import PolicySuggestionTool from '@/components/game/policy-suggestion-tool';
-import { Card, CardContent } from '@/components/ui/card';
 import EndGameDialog from './end-game-dialog';
 import { useGameState } from './game-state-provider';
 import EarthGlobe from './earth-globe';
+import DailyFactDialog from './daily-fact-dialog';
+import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader } from '@/components/ui/sidebar';
+import { Button } from '../ui/button';
+import { PanelLeft } from 'lucide-react';
+import ChapterDisplay from './chapter-display';
 
 export default function GamePage() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
@@ -29,7 +33,17 @@ export default function GamePage() {
   const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
-  const [currentPhaseKey, setCurrentPhaseKey] = useState<string>('start');
+  const [currentChapterKey, setCurrentChapterKey] = useState<string>('chapter1');
+  const [isFactDialogOpen, setFactDialogOpen] = useState(false);
+
+  useEffect(() => {
+    const lastVisit = localStorage.getItem('lastTerraNovaVisit');
+    const today = new Date().toDateString();
+    if (lastVisit !== today) {
+      setFactDialogOpen(true);
+      localStorage.setItem('lastTerraNovaVisit', today);
+    }
+  }, []);
 
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
@@ -38,17 +52,16 @@ export default function GamePage() {
     setRoleDialogOpen(false);
   };
 
-  const resetGameState = (newRole: Role) => {
+  const resetGameState = useCallback((newRole: Role) => {
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
     setInitialMetrics(INITIAL_METRICS);
     const roleStory = STORIES[newRole.name];
-    setCurrentPhaseKey(roleStory ? roleStory.initialPhase : 'start');
+    setCurrentChapterKey(roleStory ? 'chapter1' : 'start');
     setIsEndGame(false);
-  }
+  }, []);
 
   const handleAction = (choice: Choice) => {
-    // Play sound effect
     const audio = new Audio('/sounds/action-confirm.mp3');
     audio.play();
 
@@ -66,7 +79,7 @@ export default function GamePage() {
         }
       }
     } else {
-      setCurrentPhaseKey(choice.nextPhase);
+      setCurrentChapterKey(choice.nextChapter);
     }
   };
 
@@ -82,31 +95,37 @@ export default function GamePage() {
     return Math.max(0, Math.min(100, 50 + healthScore)); // Base 50, scale, clamp 0-100
   }, [metrics]);
 
-  const currentPhase: StoryPhase | null = useMemo(() => {
+ const currentChapter: Chapter | null = useMemo(() => {
     if (!role) return null;
     const roleStory = STORIES[role.name];
     if (!roleStory) return null;
-    return roleStory.phases[currentPhaseKey] || null;
-  }, [role, currentPhaseKey]);
+    const chapter = roleStory.chapters[currentChapterKey];
+    if (!chapter) return null;
+
+    // Check unlock conditions for choices
+    const processedChoices = chapter.choices.map(choice => {
+      const isAvailable = choice.unlockCondition ? choice.unlockCondition(metrics) : true;
+      return { ...choice, isAvailable };
+    });
+
+    return { ...chapter, choices: processedChoices };
+  }, [role, currentChapterKey, metrics]);
+
 
   useEffect(() => {
-    if (currentPhaseKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
+    if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
       const win = earthHealth >= 90;
-      if (win) {
-        setIsEndGame(true);
-      } else {
-        setIsEndGame(true);
-      }
+      setIsEndGame(true);
     } else if (earthHealth <= 10) {
       setIsEndGame(true);
     }
-  }, [earthHealth, currentPhaseKey, role?.name]);
+  }, [earthHealth, currentChapterKey, role?.name]);
   
   useEffect(() => {
     if (!role) {
       setRoleDialogOpen(true);
     }
-  },[role]);
+  },[role, resetGameState]);
 
   const handleEndGameClose = () => {
     const win = earthHealth >= 90;
@@ -115,62 +134,72 @@ export default function GamePage() {
         setRole(ENDGAME_ROLE);
         resetGameState(ENDGAME_ROLE);
     }
-    else if (earthHealth <= 10) {
+    else {
         handleChangeRole();
     }
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
-      <Header />
-      <main className="flex-1">
-        <div className="h-full">
-          {role && currentPhase ? (
-            <div className="grid grid-cols-1 xl:grid-cols-4 gap-0 min-h-[calc(100vh-65px)]">
-              <div className="hidden xl:flex xl:col-span-1 bg-background/80 p-6 sm:p-8 items-center justify-center">
-                 <Card className="bg-card/80 w-full">
-                  <CardContent className="p-6 md:p-8">
-                      <div className="mt-6 aspect-square relative max-w-[300px] mx-auto">
-                        <EarthGlobe health={earthHealth} pollution={metrics.pollution} population={metrics.population} happiness={metrics.happiness} />
-                      </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              <div className="xl:col-span-2 bg-card/40 flex flex-col justify-center p-6 sm:p-8 md:p-12">
-                <ActionPanel
-                  storyPhase={currentPhase}
-                  onAction={handleAction}
-                  onChangeRole={handleChangeRole}
-                  earthHealth={earthHealth}
-                />
-              </div>
-
-              <div className="xl:col-span-1 space-y-8 bg-background/80 p-6 sm:p-8">
-                <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
-                 <PolicySuggestionTool metrics={metrics} />
-              </div>
+    <SidebarProvider>
+      <div className="flex flex-col min-h-screen">
+        <Header />
+        <main className="flex-1">
+          {role && currentChapter ? (
+            <div className="flex h-[calc(100vh-65px)]">
+               <Sidebar>
+                  <SidebarHeader>
+                    <div className="flex justify-between items-center">
+                       <h2 className="font-headline text-2xl">Vitals</h2>
+                       <SidebarTrigger asChild><Button variant="ghost" size="icon"><PanelLeft /></Button></SidebarTrigger>
+                    </div>
+                  </SidebarHeader>
+                  <SidebarContent>
+                    <div className="p-2 space-y-4">
+                      <MetricsGrid metrics={metrics} previousMetrics={previousMetrics} />
+                      <PolicySuggestionTool metrics={metrics} />
+                    </div>
+                  </SidebarContent>
+              </Sidebar>
+               <SidebarInset className="p-4 md:p-6 lg:p-8 flex items-center justify-center">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full h-full">
+                  <div className="flex flex-col items-center justify-center gap-4">
+                     <ChapterDisplay chapter={currentChapter}/>
+                     <div className="w-full max-w-sm aspect-square relative">
+                       <EarthGlobe health={earthHealth} pollution={metrics.pollution} population={metrics.population} happiness={metrics.happiness} />
+                     </div>
+                  </div>
+                  <div className="flex items-center justify-center">
+                    <ActionPanel
+                      chapter={currentChapter}
+                      onAction={handleAction}
+                      onChangeRole={handleChangeRole}
+                    />
+                  </div>
+                </div>
+              </SidebarInset>
             </div>
           ) : (
             <div className="w-full h-full flex items-center justify-center">
-               <RoleSelectionDialog
+              <RoleSelectionDialog
                 isOpen={isRoleDialogOpen}
                 roles={ROLES}
                 onRoleSelect={handleRoleSelect}
               />
             </div>
           )}
-        </div>
-      </main>
+        </main>
 
-      {role && <EndGameDialog
-        isOpen={isEndGame}
-        onClose={handleEndGameClose}
-        isWin={earthHealth >= 90}
-        finalMetrics={metrics}
-        initialMetrics={initialMetrics}
-        currentRole={role}
-      />}
-    </div>
+        <DailyFactDialog isOpen={isFactDialogOpen} onClose={() => setFactDialogOpen(false)} />
+
+        {role && <EndGameDialog
+          isOpen={isEndGame}
+          onClose={handleEndGameClose}
+          isWin={earthHealth >= 90}
+          finalMetrics={metrics}
+          initialMetrics={initialMetrics}
+          currentRole={role}
+        />}
+      </div>
+    </SidebarProvider>
   );
 }

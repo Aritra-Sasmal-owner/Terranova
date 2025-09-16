@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import type { Role } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { STORIES } from '@/lib/definitions';
+import { ScrollArea } from '../ui/scroll-area';
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
@@ -61,9 +62,9 @@ export default function RoleSelectionDialog({
   const getRoleStory = (role: Role) => {
     const roleStory = STORIES[role.name];
     if (roleStory) {
-      const initialPhase = roleStory.phases[roleStory.initialPhase];
-      if (initialPhase) {
-        return initialPhase.story;
+      const initialChapter = roleStory.chapters['chapter1'];
+      if (initialChapter) {
+        return initialChapter.story;
       }
     }
     return 'A new story awaits...';
@@ -170,12 +171,12 @@ export default function RoleSelectionDialog({
           </DialogDescription>}
         </DialogHeader>
         
-        <div className="flex-1 overflow-y-auto">
+        <ScrollArea className="flex-1">
           {!selectedRole 
             ? renderRoleSelection() 
             : (showIntro ? renderIntro() : renderNameInput())
           }
-        </div>
+        </ScrollArea>
 
       </DialogContent>
     </Dialog>

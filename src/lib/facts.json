@@ -1,0 +1,31 @@
+
+[
+    {
+        "title": "A single tree can absorb 48 pounds of CO2 per year.",
+        "description": "Over its lifetime, a single tree can absorb approximately 1 ton of CO2. Planting trees is one of the simplest and most effective ways to combat climate change."
+    },
+    {
+        "title": "Recycling one aluminum can saves enough energy to run a TV for 3 hours.",
+        "description": "Aluminum is infinitely recyclable, and making a can from recycled material uses 95% less energy than making it from raw materials."
+    },
+    {
+        "title": "Around 8 million metric tons of plastic enter our oceans each year.",
+        "description": "This is equivalent to dumping a garbage truck of plastic into the ocean every minute. This plastic harms marine life and breaks down into microplastics that enter our food chain."
+    },
+    {
+        "title": "Food waste would be the 3rd largest emitter of greenhouse gases if it were a country.",
+        "description": "About one-third of all food produced globally is lost or wasted. Reducing food waste is a powerful way to reduce your carbon footprint."
+    },
+    {
+        "title": "Deforestation is responsible for about 15% of global greenhouse gas emissions.",
+        "description": "Forests are crucial carbon sinks. Protecting them is as important as reducing emissions from transport and industry."
+    },
+    {
+        "title": "Fast fashion is a major polluter.",
+        "description": "The fashion industry is the second-largest consumer of water and is responsible for 8-10% of global carbon emissions — more than all international flights and maritime shipping combined."
+    },
+    {
+        "title": "Switching to LED light bulbs can make a huge difference.",
+        "description": "LEDs use up to 85% less energy than traditional incandescent bulbs and last up to 25 times longer. If every US household switched one bulb, it would be equivalent to taking 1 million cars off the road."
+    }
+]

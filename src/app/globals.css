@@ -24,6 +24,13 @@
     --input: 53 15% 85%;
     --ring: 53 87% 59%;
     --radius: 0.5rem;
+
+    --sidebar-background: 53 17% 98%;
+    --sidebar-foreground: 20 14% 4%;
+    --sidebar-border: 53 15% 85%;
+    --sidebar-accent: 53 15% 90%;
+    --sidebar-accent-foreground: 20 14% 4%;
+    --sidebar-ring: 53 87% 59%;
   }
 
   .dark {
@@ -46,6 +53,13 @@
     --border: 20 14% 15%;
     --input: 20 14% 15%;
     --ring: 53 87% 59%;
+
+    --sidebar-background: 20 14% 6%;
+    --sidebar-foreground: 53 17% 95%;
+    --sidebar-border: 20 14% 15%;
+    --sidebar-accent: 20 14% 10%;
+    --sidebar-accent-foreground: 53 17% 95%;
+    --sidebar-ring: 53 87% 59%;
   }
 }
 
