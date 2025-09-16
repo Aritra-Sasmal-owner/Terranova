@@ -93,7 +93,7 @@ export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
                 className="space-y-2"
             >
                 {quiz.answers.map((answer) => (
-                <div key={answer.id} className="flex items-center space-x-3 p-3 bg-background rounded-md border has-[:checked]:bg-primary/10 has-[:checked]:border-primary">
+                <div key={answer.id} className="flex items-center space-x-3 p-3 bg-background rounded-md border has-[:checked]:bg-primary/10 has-[:checked]:border-primary transition-all">
                     <RadioGroupItem value={answer.id} id={answer.id} />
                     <Label htmlFor={answer.id} className="flex-1 cursor-pointer">{answer.text}</Label>
                 </div>
@@ -113,4 +113,3 @@ export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
     </Dialog>
   );
 }
-
