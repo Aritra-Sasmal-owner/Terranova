@@ -197,8 +197,12 @@ function MainContent() {
   
   const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
-    const healthScore = (happiness + biodiversity + climateStability - pollution - healthcareCost) / 5;
-    return Math.max(0, Math.min(100, 50 + healthScore)); // Base 50, scale, clamp 0-100
+    // Positive factors have a total weight of 300, negative factors have a total weight of 200
+    const positiveScore = happiness + biodiversity + climateStability;
+    const negativeScore = pollution + healthcareCost;
+    // Calculate health as the ratio of positive to total, scaled to 100
+    const healthScore = (positiveScore / (positiveScore + negativeScore)) * 100;
+    return Math.max(0, Math.min(100, healthScore)); // Clamp between 0 and 100
   }, [metrics]);
 
  const currentChapter: Chapter | null = useMemo(() => {

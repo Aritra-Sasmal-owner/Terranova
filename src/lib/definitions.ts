@@ -135,7 +135,7 @@ export const INITIAL_METRICS: CityMetrics = {
   biodiversity: 55,
   waterSupply: 70,
   climateStability: 65,
-  healthcareCost: 30,
+  healthcareCost: 20,
 };
 
 export const STORIES: RoleStories = {
