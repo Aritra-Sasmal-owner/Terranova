@@ -88,6 +88,22 @@ export type Badge = {
     icon: 'Award' | 'Sprout' | 'Recycle' | 'Lightbulb';
 };
 
+export type QuizAnswer = {
+    id: string;
+    text: string;
+};
+
+export type QuizQuestion = {
+    id: string;
+    question: string;
+    answers: QuizAnswer[];
+    correctAnswer: string;
+    bonus: {
+        metric: keyof Omit<CityMetrics, 'population'>;
+        value: number;
+    };
+};
+
 export const BADGE_ICONS: Record<string, LucideIcon> = {
     Award,
     Sprout,

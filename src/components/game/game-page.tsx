@@ -22,6 +22,7 @@ import {
   type Chapter,
   BADGES,
   Badge,
+  QuizQuestion,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
@@ -40,6 +41,8 @@ import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
 import BadgesDisplay from './badges-display';
 import BadgeEarnedDialog from './badge-earned-dialog';
+import QuizDialog from './quiz-dialog';
+import quizzes from '@/lib/quizzes.json';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -65,6 +68,7 @@ function MainContent() {
   const [isLoaded, setIsLoaded] = useState(false);
   const [earnedBadges, setEarnedBadges] = useState<string[]>([]);
   const [earnedBadgeInfo, setEarnedBadgeInfo] = useState<Badge | null>(null);
+  const [activeQuiz, setActiveQuiz] = useState<QuizQuestion | null>(null);
 
   const sidebar = useSidebar();
 
@@ -151,6 +155,12 @@ function MainContent() {
         setEarnedBadgeInfo(badge);
       }
     }
+
+    // Random chance to trigger a quiz
+    if (Math.random() < 0.25) { // 25% chance
+      const randomQuiz = quizzes[Math.floor(Math.random() * quizzes.length)];
+      setActiveQuiz(randomQuiz as QuizQuestion);
+    }
     
     if (choice.newRole) {
       const newRole = ROLES.find(r => r.name === choice.newRole) ?? (choice.newRole === ENDGAME_ROLE.name ? ENDGAME_ROLE : null);
@@ -166,6 +176,16 @@ function MainContent() {
       setCurrentChapterKey(choice.nextChapter);
     }
   };
+
+  const handleQuizComplete = (correct: boolean, bonusMetric: keyof CityMetrics | null, bonusValue: number | undefined) => {
+    if (correct && bonusMetric && bonusValue) {
+      setMetrics(prevMetrics => ({
+        ...prevMetrics,
+        [bonusMetric]: Math.min(100, Math.max(0, prevMetrics[bonusMetric] + bonusValue))
+      }));
+    }
+    setActiveQuiz(null);
+  }
 
   const handleChangeRole = () => {
     setRole(null);
@@ -248,7 +268,6 @@ function MainContent() {
         <RoleSelectionDialog
           isOpen={isRoleDialogOpen}
           onClose={() => {
-            // Prevent closing if no role is selected, unless it's the very first load
             if (role) setRoleDialogOpen(false);
           }}
           roles={ROLES}
@@ -327,6 +346,12 @@ function MainContent() {
               roleName={role.name}
           />
       )}
+
+      <QuizDialog
+        quiz={activeQuiz}
+        isOpen={!!activeQuiz}
+        onClose={handleQuizComplete}
+      />
 
       <BadgeEarnedDialog 
         badge={earnedBadgeInfo}
