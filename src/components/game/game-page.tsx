@@ -181,8 +181,6 @@ function MainContent() {
   useEffect(() => {
     if (earthHealth < 20) {
       setIsCriticalState(true);
-    } else {
-      setIsCriticalState(false);
     }
 
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
@@ -347,5 +345,3 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
-
-    
