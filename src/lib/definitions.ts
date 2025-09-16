@@ -118,51 +118,51 @@ export const STORIES: RoleStories = {
         chapter: 1,
         title: "A Mother's Resolve",
         situation: "The city air is thick with smog, and your daughter's persistent cough is a constant reminder of the growing pollution.",
-        story: "You return home after a long day to find your daughter coughing again. The city’s hazy smog obscures the stars she longs to see. Her innocent question, 'Why can’t we see the stars anymore?', strikes a chord. You decide you must act. But where to start?",
+        story: "You return from a long day to find your daughter coughing again, the city's hazy smog obscuring the stars she longs to see. Her innocent question, 'Why can’t we see the stars anymore?', strikes a chord. You realize that a healthy environment is not a luxury, but a basic right. You must act. But how does one person change a city?",
         choices: [
-          { text: 'Organize a community cleanup drive.', consequence: 'Inspire neighbors, build community spirit.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 5), happiness: m.happiness + 3, resources: m.resources - 1 }), nextChapter: 'chapter2' },
-          { text: 'Attend local council meetings to voice concerns.', consequence: 'A slow process, but it could lead to policy change.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter2' },
-          { text: 'Buy an expensive air purifier for your home.', consequence: 'Protects your family, but ignores the larger problem.', apply: m => ({ ...m, pollution: m.pollution + 3, happiness: m.happiness - 2, resources: m.resources - 2 }), nextChapter: 'chapter2' },
+          { text: 'Organize a community cleanup drive.', consequence: 'This fosters community spirit and demonstrates public will. Visible improvements, even small ones, can build momentum for larger policy changes.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 5), happiness: m.happiness + 3, resources: m.resources - 1 }), nextChapter: 'chapter2' },
+          { text: 'Attend local council meetings to voice concerns.', consequence: 'Engaging with civic processes is slow but fundamental to democracy. Your persistence can put pollution on the official agenda.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter2' },
+          { text: 'Invest in an expensive home air purifier.', consequence: 'This addresses the immediate symptom for your family but ignores the root cause, an example of how individual, market-based solutions can sometimes delay collective action.', apply: m => ({ ...m, pollution: m.pollution + 3, happiness: m.happiness - 2, resources: m.resources - 2 }), nextChapter: 'chapter2' },
         ]
       },
       'chapter2': {
         chapter: 2,
         title: "The Widening Cracks",
         situation: "A city-wide drought grips the region, and contaminated water is causing health issues. Small actions feel insufficient.",
-        story: "Your initial actions made a small difference, but now a severe drought has hit. Water is contaminated. An elderly neighbor, sick and unable to afford clean water, tells you, 'Good intentions don’t fill a glass. What will you do now that the problem is bigger than our street?' His words strengthen your resolve.",
+        story: "Your initial actions brought a flicker of hope, but now a severe drought has hit, a clear sign of climate instability. Water is contaminated, and an elderly neighbor, sick and unable to afford clean water, confronts you: 'Good intentions don’t fill a glass.' This highlights the concept of 'environmental justice'—the poorest are often the first and worst affected.",
         choices: [
-          { text: 'Organize a protest at the water department.', consequence: 'Gains media attention, forcing the city to act.', apply: m => ({ ...m, waterSupply: m.waterSupply + 5, happiness: m.happiness + 2 }), nextChapter: 'chapter3' },
-          { text: 'Start a fundraiser for water filters.', consequence: 'Provides immediate relief but is a temporary fix.', apply: m => ({ ...m, waterSupply: m.waterSupply + 2, happiness: m.happiness + 4, resources: m.resources - 2 }), nextChapter: 'chapter3' },
-          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report (Requires low pollution)', unlockCondition: m => m.pollution < 35, consequence: 'Your report provides crucial data but gets buried in bureaucracy, making you enemies.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3' },
+          { text: 'Organize a protest at the water department.', consequence: 'Public demonstrations can attract media attention, creating political pressure that can be more effective than quiet lobbying.', apply: m => ({ ...m, waterSupply: m.waterSupply + 5, happiness: m.happiness + 2 }), nextChapter: 'chapter3' },
+          { text: 'Start a fundraiser for water filters for the community.', consequence: 'This is a form of mutual aid. It provides immediate relief but can also show that community-led solutions are viable and necessary.', apply: m => ({ ...m, waterSupply: m.waterSupply + 2, happiness: m.happiness + 4, resources: m.resources - 2 }), nextChapter: 'chapter3' },
+          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report (Requires low pollution)', unlockCondition: m => m.pollution < 35, consequence: 'Citizen science is a powerful tool. Your data provides crucial evidence but gets buried in bureaucracy, showing how systemic inertia can resist change.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3' },
         ]
       },
       'chapter3': {
         chapter: 3,
         title: "A Voice for the Voiceless",
         situation: "You've become a recognized activist, but now you must confront the powerful industrialist, Mr. Kapoor, in a public debate.",
-        story: "A year later, you are known as an activist. As climate disasters worsen, your influence grows, but so does the resistance. You are invited to a town hall to debate the city's future against the powerful industrialist, Mr. Kapoor, who argues, 'Progress requires sacrifice.'",
+        story: "A year later, you're a recognized activist. As climate disasters worsen, your influence grows. You're invited to a town hall to debate the city's future against a powerful industrialist who argues, 'Progress requires sacrifice.' This is a classic 'jobs vs. environment' debate, often a false dichotomy.",
         choices: [
-          { text: 'Confront the industrialist with data.', consequence: 'The debate goes viral. You are hailed as a hero by some, an alarmist by others.', apply: m => ({ ...m, happiness: m.happiness + 5, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter4' },
-          { text: 'Propose a “Green Business” incentive.', consequence: 'You surprise everyone by arguing for profitable sustainability. Small business owners are interested.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextChapter: 'chapter4' },
-          { text: 'Rally the audience with personal stories.', consequence: 'Your stories move the audience, but critics accuse you of being “too emotional.”', apply: m => ({ ...m, happiness: m.happiness + 6 }), nextChapter: 'chapter4' },
+          { text: 'Confront the industrialist with scientific data.', consequence: 'Using evidence-based arguments can sway public opinion and reframe the debate from one of opinion to one of fact.', apply: m => ({ ...m, happiness: m.happiness + 5, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter4' },
+          { text: 'Propose a “Green Business” incentive plan.', consequence: 'This shifts the narrative to one of economic opportunity, arguing that sustainability can be profitable and create new kinds of jobs.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextChapter: 'chapter4' },
+          { text: 'Rally the audience with personal stories of suffering.', consequence: 'Emotional narratives are powerful tools for social change, as they make abstract issues personal and relatable.', apply: m => ({ ...m, happiness: m.happiness + 6 }), nextChapter: 'chapter4' },
         ]
       },
        'chapter4': {
         chapter: 4,
         title: "Legacy of Choice",
         situation: "You are now a respected leader. What final path will you choose to dedicate your life to for the city's future?",
-        story: "You are no longer just a resident; you are a voice for the people. Staring at the smog-choked skyline, you realize you must make a final choice—not for yourself, but for the city. What kind of change will you dedicate your life to?",
+        story: "You are no longer just a resident; you are a voice for the people, a testament to how grassroots movements can create leaders. Staring at the smog-choked skyline, you realize you must make a final choice—not just for yourself, but for the city's future. How will you scale your impact?",
         choices: [
-          { text: 'Run for Mayor to change the system from within.', newRole: 'Mayor', consequence: 'Enter politics to make lasting change, even if it means brutal campaigns and compromises.', apply: m => ({ ...m, happiness: m.happiness + 10 }), nextChapter: 'end' },
-          { text: 'Create a non-profit to empower communities.', newRole: 'Environmentalist', consequence: 'Build a network of local, transformative projects like community gardens.', apply: m => ({ ...m, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5 }), nextChapter: 'end'},
-          { text: 'Become a journalist to expose corruption.', consequence: 'Dedicate yourself to uncovering truth, leading to policy changes but making powerful enemies.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7 }), nextChapter: 'end'},
+          { text: 'Run for Mayor to change the system from within.', newRole: 'Mayor', consequence: 'Move from advocacy to governance to enact systemic policy changes, facing the challenges of political compromise.', apply: m => ({ ...m, happiness: m.happiness + 10 }), nextChapter: 'end' },
+          { text: 'Create a non-profit to empower other communities.', newRole: 'Environmentalist', consequence: 'Focus on building scalable, community-based solutions, recognizing that lasting change often comes from the ground up.', apply: m => ({ ...m, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5 }), nextChapter: 'end'},
+          { text: 'Become an investigative journalist to expose corruption.', consequence: 'Dedicate yourself to holding power accountable, understanding that a free and active press is a cornerstone of a functional society.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7 }), nextChapter: 'end'},
         ]
       },
       'end': {
         chapter: 5,
         title: "The Ripple Effect",
         situation: "Your journey as a Citizen is over, but the fight for a better world continues.",
-        story: "You look back at the path you’ve walked. Your choices created ripples you never expected. The fight for a better world is never truly over, but you have played your part. A new challenge awaits.",
+        story: "You look back at the path you’ve walked, from a concerned parent to a leader. Your choices created ripples, demonstrating the 'socio-ecological model' where individual actions influence community, which in turn can influence policy. The fight is never truly over, but a new challenge awaits.",
         choices: []
       }
     }

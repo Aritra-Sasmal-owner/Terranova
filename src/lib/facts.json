@@ -1,31 +1,47 @@
 
 [
     {
-        "title": "A single tree can absorb 48 pounds of CO2 per year.",
-        "description": "Over its lifetime, a single tree can absorb approximately 1 ton of CO2. Planting trees is one of the simplest and most effective ways to combat climate change."
+        "title": "A single mature tree can absorb up to 48 pounds of CO2 per year.",
+        "description": "Over its lifetime, a single tree can absorb approximately 1 ton of CO2. Planting trees is one of the simplest and most effective ways to combat climate change, as they act as natural carbon sinks."
     },
     {
         "title": "Recycling one aluminum can saves enough energy to run a TV for 3 hours.",
-        "description": "Aluminum is infinitely recyclable, and making a can from recycled material uses 95% less energy than making it from raw materials."
+        "description": "Aluminum is infinitely recyclable. Making a can from recycled material uses 95% less energy than producing it from raw bauxite ore, significantly reducing the mining footprint."
     },
     {
-        "title": "Around 8 million metric tons of plastic enter our oceans each year.",
-        "description": "This is equivalent to dumping a garbage truck of plastic into the ocean every minute. This plastic harms marine life and breaks down into microplastics that enter our food chain."
+        "title": "Around 8 million metric tons of plastic enter our oceans annually.",
+        "description": "This is equivalent to dumping a garbage truck of plastic into the ocean every minute. This plastic harms marine life and breaks down into microplastics that contaminate our food chain and water supplies."
     },
     {
-        "title": "Food waste would be the 3rd largest emitter of greenhouse gases if it were a country.",
-        "description": "About one-third of all food produced globally is lost or wasted. Reducing food waste is a powerful way to reduce your carbon footprint."
+        "title": "If food waste were a country, it would be the 3rd largest greenhouse gas emitter.",
+        "description": "About one-third of all food produced globally is lost or wasted. This waste represents not just lost nutrition but also wasted water, land, and energy used in its production."
     },
     {
-        "title": "Deforestation is responsible for about 15% of global greenhouse gas emissions.",
-        "description": "Forests are crucial carbon sinks. Protecting them is as important as reducing emissions from transport and industry."
+        "title": "Deforestation accounts for about 15% of global greenhouse gas emissions.",
+        "description": "Forests are crucial carbon sinks and biodiversity hotspots. Protecting them is as important as transitioning to renewable energy."
     },
     {
-        "title": "Fast fashion is a major polluter.",
+        "title": "The 'fast fashion' industry is a major polluter.",
         "description": "The fashion industry is the second-largest consumer of water and is responsible for 8-10% of global carbon emissions — more than all international flights and maritime shipping combined."
     },
     {
         "title": "Switching to LED light bulbs can make a huge difference.",
-        "description": "LEDs use up to 85% less energy than traditional incandescent bulbs and last up to 25 times longer. If every US household switched one bulb, it would be equivalent to taking 1 million cars off the road."
+        "description": "LEDs use up to 85% less energy than traditional incandescent bulbs and last up to 25 times longer. This simple switch reduces energy demand and lowers household electricity bills."
+    },
+    {
+        "title": "Only 1% of the Earth's water is available for human consumption.",
+        "description": "About 97% of the Earth's water is saltwater, and 2% is locked in glaciers and ice caps. Protecting our freshwater sources from pollution and overuse is critical for survival."
+    },
+    {
+        "title": "Bees are responsible for pollinating about 75% of our food crops.",
+        "description": "The decline in bee populations due to pesticides, habitat loss, and climate change poses a direct threat to global food security. Protecting pollinators is protecting our food supply."
+    },
+    {
+        "title": "Urban green spaces can lower city temperatures significantly.",
+        "description": "Parks, green roofs, and street trees can reduce urban temperatures by several degrees, combating the 'urban heat island' effect and lowering energy costs for cooling."
+    },
+    {
+        "title": "A circular economy could reduce industrial pollution by up to 99%.",
+        "description": "Unlike a linear 'take-make-dispose' model, a circular economy focuses on reusing, repairing, and recycling materials, drastically cutting down on waste and the need for raw material extraction."
     }
 ]

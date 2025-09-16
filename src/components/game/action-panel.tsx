@@ -68,7 +68,8 @@ export default function ActionPanel({ chapter, onAction, onChangeRole }: ActionP
                 </Button>
               </TooltipTrigger>
               {choice.isAvailable ? (
-                <TooltipContent side="bottom" className="max-w-xs text-center">
+                <TooltipContent side="bottom" className="max-w-xs text-center p-3">
+                    <p className="font-bold text-accent">Likely Outcome:</p>
                     <p>{choice.consequence}</p>
                 </TooltipContent>
               ) : (
