@@ -48,8 +48,7 @@ function MainContent() {
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
   const [isCriticalState, setIsCriticalState] = useState(false);
-  const [hasShownCriticalWarning, setHasShownCriticalWarning] = useState(false);
-
+  
   const sidebar = useSidebar();
 
   useEffect(() => {
@@ -74,7 +73,7 @@ function MainContent() {
     setInitialMetrics(INITIAL_METRICS);
     setCurrentChapterKey('chapter1');
     setIsEndGame(false);
-    setHasShownCriticalWarning(false);
+    setIsCriticalState(false);
   }, []);
 
   const handleAction = (choice: Choice) => {
@@ -129,13 +128,9 @@ function MainContent() {
 
 
   useEffect(() => {
-    if (earthHealth < 20 && !hasShownCriticalWarning) {
+    if (earthHealth < 20) {
       setIsCriticalState(true);
-      setHasShownCriticalWarning(true);
-    } else if (earthHealth >= 20 && hasShownCriticalWarning) {
-      setHasShownCriticalWarning(false);
     }
-
 
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
       const win = earthHealth >= 90;
@@ -143,7 +138,7 @@ function MainContent() {
     } else if (earthHealth <= 10) {
       setIsEndGame(true);
     }
-  }, [earthHealth, hasShownCriticalWarning, currentChapterKey, role?.name]);
+  }, [earthHealth, currentChapterKey, role?.name]);
   
   useEffect(() => {
     if (!role) {
@@ -293,3 +288,5 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+
+    
