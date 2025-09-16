@@ -160,12 +160,12 @@ export default function RoleSelectionDialog({
 
   return (
     <Dialog open={isOpen}>
-      <DialogContent className="max-w-7xl w-full h-full sm:h-auto sm:max-h-[90vh] flex flex-col">
-        <DialogHeader className="p-6">
-          <DialogTitle className="font-headline text-4xl text-center">
+      <DialogContent className="max-w-7xl w-full h-screen sm:h-auto sm:max-h-[90vh] flex flex-col">
+        <DialogHeader className="p-4 md:p-6">
+          <DialogTitle className="font-headline text-3xl md:text-4xl text-center">
             {!selectedRole ? 'Your Journey Begins: Who Will You Become?' : `Becoming the ${selectedRole.name}`}
           </DialogTitle>
-          {!selectedRole && <DialogDescription className="text-center text-lg">
+          {!selectedRole && <DialogDescription className="text-center text-base md:text-lg">
             Your choice will determine your perspective and influence on the world.
           </DialogDescription>}
         </DialogHeader>
