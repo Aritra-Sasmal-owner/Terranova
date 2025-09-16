@@ -21,6 +21,7 @@ import {
   type Choice,
   type Chapter,
   BADGES,
+  Badge,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
@@ -37,8 +38,8 @@ import { PanelLeft, AlertTriangle } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
-import { useToast } from '@/hooks/use-toast';
 import BadgesDisplay from './badges-display';
+import BadgeEarnedDialog from './badge-earned-dialog';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -63,8 +64,8 @@ function MainContent() {
   const [isCriticalState, setIsCriticalState] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [earnedBadges, setEarnedBadges] = useState<string[]>([]);
+  const [earnedBadgeInfo, setEarnedBadgeInfo] = useState<Badge | null>(null);
 
-  const { toast } = useToast();
   const sidebar = useSidebar();
 
   useEffect(() => {
@@ -147,10 +148,7 @@ function MainContent() {
       const badge = BADGES.find(b => b.id === choice.badge);
       if (badge && !earnedBadges.includes(badge.id)) {
         setEarnedBadges(prev => [...prev, badge.id]);
-        toast({
-          title: "Achievement Unlocked!",
-          description: `You earned the "${badge.title}" badge.`,
-        });
+        setEarnedBadgeInfo(badge);
       }
     }
     
@@ -329,6 +327,12 @@ function MainContent() {
               roleName={role.name}
           />
       )}
+
+      <BadgeEarnedDialog 
+        badge={earnedBadgeInfo}
+        isOpen={!!earnedBadgeInfo}
+        onClose={() => setEarnedBadgeInfo(null)}
+      />
 
       {role && <EndGameDialog
         isOpen={isEndGame}
