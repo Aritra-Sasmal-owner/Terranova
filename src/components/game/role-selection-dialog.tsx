@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ import type { Role } from '@/lib/definitions';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { STORIES } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
+import { X, ArrowLeft } from 'lucide-react';
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
@@ -38,6 +40,14 @@ export default function RoleSelectionDialog({
 
   const getAvatar = (role: Role) => {
     return PlaceHolderImages.find((img) => img.id === role.avatar);
+  };
+
+  const handleBack = () => {
+    if (showIntro) {
+      setShowIntro(false);
+    } else if (selectedRole) {
+      setSelectedRole(null);
+    }
   };
 
   const handleSelectClick = (role: Role) => {
@@ -164,13 +174,29 @@ export default function RoleSelectionDialog({
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-7xl w-full h-[95vh] flex flex-col">
-        <DialogHeader className="p-4 md:p-6 flex-shrink-0">
+        <DialogHeader className="p-4 md:p-6 flex-shrink-0 relative">
           <DialogTitle className="font-headline text-2xl md:text-4xl text-center">
             {!selectedRole ? 'Your Journey Begins: Who Will You Become?' : `Becoming the ${selectedRole.name}`}
           </DialogTitle>
           {!selectedRole && <DialogDescription className="text-center text-sm md:text-base">
             Your choice will determine your perspective and influence on the world.
           </DialogDescription>}
+          
+          <div className="absolute top-4 right-4">
+            {selectedRole ? (
+                <Button variant="ghost" size="icon" onClick={handleBack}>
+                    <ArrowLeft className="h-6 w-6" />
+                    <span className="sr-only">Back</span>
+                </Button>
+            ) : (
+                <DialogClose asChild>
+                    <Button variant="ghost" size="icon">
+                        <X className="h-6 w-6" />
+                        <span className="sr-only">Close</span>
+                    </Button>
+                </DialogClose>
+            )}
+          </div>
         </DialogHeader>
         
         <ScrollArea className="flex-1">
