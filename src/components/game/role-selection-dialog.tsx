@@ -21,12 +21,14 @@ import { ScrollArea } from '../ui/scroll-area';
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
+  onClose: () => void;
   roles: Role[];
   onRoleSelect: (role: Role, name: string) => void;
 }
 
 export default function RoleSelectionDialog({
   isOpen,
+  onClose,
   roles,
   onRoleSelect,
 }: RoleSelectionDialogProps) {
@@ -160,7 +162,7 @@ export default function RoleSelectionDialog({
   );
 
   return (
-    <Dialog open={isOpen}>
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-w-7xl w-full h-[95vh] flex flex-col">
         <DialogHeader className="p-4 md:p-6 flex-shrink-0">
           <DialogTitle className="font-headline text-2xl md:text-4xl text-center">

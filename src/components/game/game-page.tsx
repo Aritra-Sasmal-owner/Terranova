@@ -224,6 +224,7 @@ function MainContent() {
       <div className="w-full h-full flex items-center justify-center">
         <RoleSelectionDialog
           isOpen={isRoleDialogOpen}
+          onClose={() => setRoleDialogOpen(false)}
           roles={ROLES}
           onRoleSelect={handleRoleSelect}
         />
