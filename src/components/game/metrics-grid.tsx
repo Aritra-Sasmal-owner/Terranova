@@ -1,10 +1,11 @@
+
 "use client";
 
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { type CityMetrics, METRIC_DETAILS } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
-import { ArrowUp, ArrowDown } from 'lucide-react';
+import { ArrowUp, ArrowDown, Users } from 'lucide-react';
 import { MetricBar } from './metric-bar';
 
 interface MetricsGridProps {
@@ -31,6 +32,29 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
     }
   }, [metrics, previousMetrics]);
 
+  const renderChange = (key: string, value: number) => {
+    const change = changedMetrics.get(key);
+    const isChanged = change !== undefined;
+
+    return (
+        <div className="flex items-baseline gap-2">
+            <p className="text-lg font-bold">
+            {value.toLocaleString()}
+            </p>
+            {isChanged && (
+            <span key={Math.random()} className={cn(
+                "flex items-center text-xs font-bold animate-in fade-in slide-in-from-bottom-2 duration-500",
+                change > 0 && "text-green-500",
+                change < 0 && "text-red-500",
+            )}>
+                {change > 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
+                {Math.abs(change)}
+            </span>
+            )}
+        </div>
+    )
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -38,13 +62,21 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
-          {Object.entries(metrics).map(([key, value]) => {
-            const details = METRIC_DETAILS[key as keyof CityMetrics];
+            <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                        <Users className="w-5 h-5 text-accent" />
+                        <p className="text-sm font-medium text-foreground/90">Population</p>
+                    </div>
+                    {renderChange('population', metrics.population)}
+                </div>
+            </div>
+          {(Object.keys(METRIC_DETAILS) as Array<keyof typeof METRIC_DETAILS>).map((key) => {
+            const details = METRIC_DETAILS[key];
             if (!details) return null;
             const { Icon, label, range, higherIsBetter } = details;
 
-            const change = changedMetrics.get(key);
-            const isChanged = change !== undefined;
+            const value = metrics[key];
             const percentage = ((value - range[0]) / (range[1] - range[0])) * 100;
 
             return (
@@ -54,21 +86,7 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
                         <Icon className="w-5 h-5 text-accent" />
                         <p className="text-sm font-medium text-foreground/90">{label}</p>
                     </div>
-                    <div className="flex items-baseline gap-2">
-                       <p className="text-lg font-bold">
-                        {value.toLocaleString()}
-                      </p>
-                      {isChanged && (
-                        <span key={Math.random()} className={cn(
-                          "flex items-center text-xs font-bold animate-in fade-in slide-in-from-bottom-2 duration-500",
-                          change > 0 && "text-green-500",
-                          change < 0 && "text-red-500",
-                        )}>
-                          {change > 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
-                          {Math.abs(change)}
-                        </span>
-                      )}
-                    </div>
+                    {renderChange(key, value)}
                 </div>
                 <MetricBar value={percentage} higherIsBetter={higherIsBetter} />
               </div>

@@ -33,7 +33,7 @@ export default function GamePage() {
   const { role, setRole, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
-  const [currentChapterKey, setCurrentChapterKey] = useState<string>('chapter1');
+  const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
 
   useEffect(() => {
@@ -56,8 +56,7 @@ export default function GamePage() {
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
     setInitialMetrics(INITIAL_METRICS);
-    const roleStory = STORIES[newRole.name];
-    setCurrentChapterKey(roleStory ? 'chapter1' : 'start');
+    setCurrentChapterKey('chapter1');
     setIsEndGame(false);
   }, []);
 
@@ -98,9 +97,12 @@ export default function GamePage() {
  const currentChapter: Chapter | null = useMemo(() => {
     if (!role) return null;
     const roleStory = STORIES[role.name];
-    if (!roleStory) return null;
-    const chapter = roleStory.chapters[currentChapterKey];
-    if (!chapter) return null;
+    if (!roleStory) return STORIES['default'].chapters['start'];
+    
+    let chapter = roleStory.chapters[currentChapterKey];
+    if(!chapter) {
+        chapter = STORIES['default'].chapters['start'];
+    }
 
     // Check unlock conditions for choices
     const processedChoices = chapter.choices.map(choice => {
@@ -125,7 +127,7 @@ export default function GamePage() {
     if (!role) {
       setRoleDialogOpen(true);
     }
-  },[role, resetGameState]);
+  },[role]);
 
   const handleEndGameClose = () => {
     const win = earthHealth >= 90;

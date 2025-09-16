@@ -28,7 +28,8 @@ export type RoleName =
   | 'Mayor'
   | 'Scientist'
   | 'Environmentalist'
-  | 'National / Global Leader';
+  | 'National / Global Leader'
+  | 'default';
 
 export type Role = {
   name: RoleName;
@@ -100,6 +101,17 @@ export const INITIAL_METRICS: CityMetrics = {
 };
 
 export const STORIES: RoleStories = {
+  'default': {
+      chapters: {
+          'start': {
+              chapter: 0,
+              title: "The Journey Begins",
+              situation: "A new story is about to unfold. Your choices will shape the future.",
+              story: "Welcome to TerraNova. The fate of this world is in your hands. Choose your path wisely.",
+              choices: []
+          }
+      }
+  },
   'Citizen': {
     chapters: {
       'chapter1': {
@@ -535,8 +547,7 @@ export const STORIES: RoleStories = {
 };
 
 
-export const METRIC_DETAILS: Record<keyof CityMetrics, { Icon: LucideIcon; label: string; range: [number, number]; higherIsBetter: boolean }> = {
-  population: { Icon: Users, label: 'Population', range: [0, 10000], higherIsBetter: true },
+export const METRIC_DETAILS: Record<keyof Omit<CityMetrics, 'population'>, { Icon: LucideIcon; label: string; range: [number, number]; higherIsBetter: boolean }> = {
   pollution: { Icon: CloudFog, label: 'Pollution', range: [0, 100], higherIsBetter: false },
   resources: { Icon: Package, label: 'Resources', range: [0, 100], higherIsBetter: true },
   happiness: { Icon: Smile, label: 'Happiness', range: [0, 100], higherIsBetter: true },
