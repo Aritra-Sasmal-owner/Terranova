@@ -130,27 +130,27 @@ export default function RoleSelectionDialog({
   );
   
   const renderRoleSelection = () => (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 md:p-6 w-full max-w-6xl">
+    <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 md:gap-4 p-2 md:p-6 w-full max-w-6xl">
       {roles.map((role) => (
         <Card
           key={role.name}
           className="flex flex-col hover:bg-secondary/50 hover:shadow-lg transition-all cursor-pointer text-center group"
           onClick={() => handleSelectClick(role)}
         >
-          <CardContent className="flex-grow flex flex-col justify-center items-center p-6 gap-4">
+          <CardContent className="flex-grow flex flex-col justify-center items-center p-3 md:p-6 gap-3 md:gap-4">
              {getAvatar(role) && (
                 <Image
                     src={getAvatar(role)!.imageUrl}
                     alt={`${role.name} avatar`}
-                    width={96}
-                    height={96}
+                    width={80}
+                    height={80}
                     className="rounded-full group-hover:ring-4 ring-primary transition-all duration-300"
                     data-ai-hint={getAvatar(role)!.imageHint}
                 />
             )}
             <div className="flex-grow">
-              <CardTitle className="font-headline text-2xl">{role.name}</CardTitle>
-              <p className="text-muted-foreground text-sm mt-2 line-clamp-3">{role.description}</p>
+              <CardTitle className="font-headline text-lg md:text-2xl">{role.name}</CardTitle>
+              <p className="text-muted-foreground text-xs md:text-sm mt-2 line-clamp-3">{role.description}</p>
             </div>
           </CardContent>
         </Card>
@@ -161,11 +161,11 @@ export default function RoleSelectionDialog({
   return (
     <Dialog open={isOpen}>
       <DialogContent className="max-w-7xl w-full h-screen sm:h-auto sm:max-h-[90vh] flex flex-col">
-        <DialogHeader className="p-4 md:p-6">
-          <DialogTitle className="font-headline text-3xl md:text-4xl text-center">
+        <DialogHeader className="p-4 md:p-6 flex-shrink-0">
+          <DialogTitle className="font-headline text-2xl md:text-4xl text-center">
             {!selectedRole ? 'Your Journey Begins: Who Will You Become?' : `Becoming the ${selectedRole.name}`}
           </DialogTitle>
-          {!selectedRole && <DialogDescription className="text-center text-base md:text-lg">
+          {!selectedRole && <DialogDescription className="text-center text-sm md:text-lg">
             Your choice will determine your perspective and influence on the world.
           </DialogDescription>}
         </DialogHeader>
