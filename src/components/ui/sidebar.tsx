@@ -261,28 +261,40 @@ Sidebar.displayName = "Sidebar"
 
 const SidebarTrigger = React.forwardRef<
   React.ElementRef<typeof Button>,
-  React.ComponentProps<typeof Button> & { asChild?: boolean }
+  React.ComponentProps<typeof Button>
 >(({ className, onClick, asChild, children, ...props }, ref) => {
   const { toggleSidebar } = useSidebar()
   
-  const Comp = asChild ? Slot : Button;
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(event)
+    toggleSidebar()
+  }
+
+  if (asChild) {
+    return (
+      <Slot
+        ref={ref}
+        onClick={handleClick as React.MouseEventHandler<HTMLElement>}
+        {...props}
+      >
+        {children}
+      </Slot>
+    )
+  }
 
   return (
-    <Comp
+    <Button
       ref={ref}
       data-sidebar="trigger"
       variant="ghost"
       size="icon"
       className={cn("h-7 w-7", className)}
-      onClick={(event) => {
-        onClick?.(event)
-        toggleSidebar()
-      }}
+      onClick={handleClick}
       {...props}
     >
       {children || <PanelLeft />}
       <span className="sr-only">Toggle Sidebar</span>
-    </Comp>
+    </Button>
   )
 })
 SidebarTrigger.displayName = "SidebarTrigger"
