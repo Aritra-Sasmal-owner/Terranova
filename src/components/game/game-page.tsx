@@ -3,6 +3,15 @@
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   INITIAL_METRICS,
   ROLES,
   STORIES,
@@ -21,11 +30,12 @@ import EndGameDialog from './end-game-dialog';
 import { useGameState } from './game-state-provider';
 import EarthGlobe from './earth-globe';
 import DailyFactDialog from './daily-fact-dialog';
-import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar, SidebarRail } from '@/components/ui/sidebar';
 import { Button } from '../ui/button';
-import { PanelLeft } from 'lucide-react';
+import { PanelLeft, AlertTriangle } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
+import { DecoLine } from './deco-line';
 
 function MainContent() {
   const [metrics, setMetrics] = useState<CityMetrics>(INITIAL_METRICS);
@@ -37,6 +47,9 @@ function MainContent() {
   const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
+  const [isCriticalState, setIsCriticalState] = useState(false);
+  const [hasShownCriticalWarning, setHasShownCriticalWarning] = useState(false);
+
   const sidebar = useSidebar();
 
   useEffect(() => {
@@ -61,6 +74,7 @@ function MainContent() {
     setInitialMetrics(INITIAL_METRICS);
     setCurrentChapterKey('chapter1');
     setIsEndGame(false);
+    setHasShownCriticalWarning(false);
   }, []);
 
   const handleAction = (choice: Choice) => {
@@ -115,13 +129,21 @@ function MainContent() {
 
 
   useEffect(() => {
+    if (earthHealth < 20 && !hasShownCriticalWarning) {
+      setIsCriticalState(true);
+      setHasShownCriticalWarning(true);
+    } else if (earthHealth >= 20 && hasShownCriticalWarning) {
+      setHasShownCriticalWarning(false);
+    }
+
+
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
       const win = earthHealth >= 90;
       setIsEndGame(true);
     } else if (earthHealth <= 10) {
       setIsEndGame(true);
     }
-  }, [earthHealth, currentChapterKey, role?.name]);
+  }, [earthHealth, hasShownCriticalWarning, currentChapterKey, role?.name]);
   
   useEffect(() => {
     if (!role) {
@@ -168,6 +190,7 @@ function MainContent() {
       <div className="flex h-[calc(100vh-65px)]">
         <Sidebar>
           <SidebarHeader>
+            <DecoLine className="w-24 text-primary" />
             <div className="flex justify-between items-center">
               <h2 className="font-headline text-2xl">Vitals</h2>
               <SidebarTrigger asChild>
@@ -181,6 +204,7 @@ function MainContent() {
               <PolicySuggestionTool metrics={metrics} />
             </div>
           </SidebarContent>
+          <SidebarRail />
         </Sidebar>
 
         <SidebarInset className="p-4 md:p-6 lg:p-8 flex flex-col">
@@ -231,6 +255,27 @@ function MainContent() {
         initialMetrics={initialMetrics}
         currentRole={role}
       />}
+
+      <AlertDialog open={isCriticalState} onOpenChange={setIsCriticalState}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <div className="flex justify-center">
+              <AlertTriangle className="w-12 h-12 text-destructive" />
+            </div>
+            <AlertDialogTitle className="text-center font-headline text-2xl">
+              Warning: Critical Condition!
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-center">
+              The Earth's health is dangerously low. The ecosystem is on the verge of collapse. Your next decisions are crucial to avoid total disaster.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => setIsCriticalState(false)}>
+              I Understand
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   );
 }

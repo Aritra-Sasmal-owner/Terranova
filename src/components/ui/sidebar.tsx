@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -21,7 +22,7 @@ import {
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
-const SIDEBAR_WIDTH = "16rem"
+const SIDEBAR_WIDTH = "20rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
@@ -260,41 +261,34 @@ const Sidebar = React.forwardRef<
 Sidebar.displayName = "Sidebar"
 
 const SidebarTrigger = React.forwardRef<
-  React.ElementRef<typeof Button>,
-  React.ComponentProps<typeof Button>
->(({ className, onClick, asChild, children, ...props }, ref) => {
+  HTMLButtonElement,
+  React.ComponentProps<"button"> & { asChild?: boolean }
+>(({ className, asChild = false, children, ...props }, ref) => {
   const { toggleSidebar } = useSidebar()
-  
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    onClick?.(event)
-    toggleSidebar()
-  }
-
-  if (asChild) {
-    return (
-      <Slot
-        ref={ref}
-        onClick={handleClick as React.MouseEventHandler<HTMLElement>}
-        {...props}
-      >
-        {children}
-      </Slot>
-    )
-  }
+  const Comp = asChild ? Slot : "button"
 
   return (
-    <Button
+    <Comp
       ref={ref}
       data-sidebar="trigger"
       variant="ghost"
       size="icon"
       className={cn("h-7 w-7", className)}
-      onClick={handleClick}
+      onClick={(e) => {
+        props.onClick?.(e)
+        toggleSidebar()
+      }}
       {...props}
     >
-      {children || <PanelLeft />}
-      <span className="sr-only">Toggle Sidebar</span>
-    </Button>
+      {asChild ? (
+        children
+      ) : (
+        <>
+          <PanelLeft />
+          <span className="sr-only">Toggle Sidebar</span>
+        </>
+      )}
+    </Comp>
   )
 })
 SidebarTrigger.displayName = "SidebarTrigger"
