@@ -50,7 +50,7 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
 
   return (
     <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-full h-full aspect-square rounded-full overflow-hidden shadow-2xl">
+      <div className="relative w-full h-full aspect-square rounded-full bg-black overflow-hidden shadow-2xl">
          <Image 
             src="https://images.unsplash.com/photo-1564053489984-3c7bb6bd5a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlYXJ0aCUyMGZyb20lMjBzcGFjZXxlbnwwfHx8fDE3NTgxNzE4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080"
             alt="Planet Earth"
