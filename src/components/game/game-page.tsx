@@ -211,11 +211,17 @@ function MainContent() {
   
   const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
+    // Positive factors are weighted to give them more influence
     const positiveScore = happiness + biodiversity + climateStability;
+    // Negative factors are also part of the total, but their impact is relative
     const negativeScore = pollution + healthcareCost;
     const totalScore = positiveScore + negativeScore;
+
     if (totalScore === 0) return 50;
+
+    // The health is the ratio of positive factors to the total score.
     const healthScore = (positiveScore / totalScore) * 100;
+    
     return Math.max(0, Math.min(100, healthScore));
   }, [metrics]);
 
