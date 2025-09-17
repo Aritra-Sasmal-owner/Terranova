@@ -43,23 +43,16 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
     return dots;
   }, [population]);
 
-  const globeStyle = {
-    filter: `saturate(${health / 100}) sepia(${(100 - health) / 200})`,
-    transition: 'filter 0.5s ease-in-out',
-  };
+  const healthOverlayColor = useMemo(() => {
+    const hue = (health / 100) * 120; // 0 = red, 120 = green
+    const lightness = 40 + (health / 100) * 20; // Brighter when healthier
+    return `hsla(${hue}, 80%, ${lightness}%, 0.3)`;
+  }, [health]);
+
 
   return (
     <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-full h-full aspect-square rounded-full bg-black overflow-hidden shadow-2xl">
-         <Image 
-            src="https://images.unsplash.com/photo-1564053489984-3c7bb6bd5a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlYXJ0aCUyMGZyb20lMjBzcGFjZXxlbnwwfHx8fDE3NTgxNzE4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080"
-            alt="Planet Earth"
-            fill
-            className="object-cover"
-            style={globeStyle}
-            data-ai-hint="planet earth space"
-         />
-
+      <div className="relative w-full h-full aspect-square rounded-full overflow-hidden shadow-2xl bg-blue-900">
          <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
             <defs>
               <clipPath id="globe-clip-svg">
@@ -75,6 +68,16 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
             </defs>
     
             <g clipPath="url(#globe-clip-svg)">
+                {/* Continents */}
+                <g className="animate-[spin_40s_linear_infinite]" fill="green" opacity="0.8">
+                    <path d="M 50,10 C 65,12 80,25 75,40 C 70,55 55,60 45,55 C 35,50 25,35 30,20 C 35,15 45,8 50,10 Z" />
+                    <path d="M 20,60 C 35,50 50,55 60,65 C 70,75 75,85 65,95 C 55,105 40,100 30,90 C 20,80 10,70 20,60 Z" />
+                    <path d="M 85,70 C 95,75 105,85 100,95 C 95,105 80,110 70,100 C 60,90 65,80 75,75 C 80,70 85,70 85,70 Z" />
+                    <path d="M 5,20 C 15,15 30,20 35,30 C 40,40 30,50 20,55 C 10,60 0,50 5,35 C 7,25 5,20 5,20 Z" />
+                </g>
+
+                <rect width="100" height="100" fill={healthOverlayColor} />
+
               <g className="animate-[spin_40s_linear_infinite]">
                 {/* Population centers */}
                 <g>
