@@ -14,28 +14,6 @@ interface EarthGlobeProps {
 }
 
 const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, happiness }) => {
-  const healthOverlayColor = useMemo(() => {
-    // Interpolate between a 'sickly' yellow-brown and a 'healthy' transparent blue.
-    const sickRed = 180;
-    const sickGreen = 160;
-    const sickBlue = 100;
-
-    const healthyRed = 173; // (from 'skyblue')
-    const healthyGreen = 216; // (from 'skyblue')
-    const healthyBlue = 230; // (from 'skyblue')
-
-    const healthRatio = health / 100;
-
-    const red = sickRed + (healthyRed - sickRed) * healthRatio;
-    const green = sickGreen + (healthyGreen - sickGreen) * healthRatio;
-    const blue = sickBlue + (healthyBlue - sickBlue) * healthRatio;
-
-    // Overlay is more transparent at high health, more opaque at low health.
-    const opacity = 0.5 - (healthRatio * 0.45);
-
-    return `rgba(${Math.round(red)}, ${Math.round(green)}, ${Math.round(blue)}, ${opacity})`;
-  }, [health]);
-
   const pollutionOpacity = useMemo(() => {
     return Math.min(pollution / 100, 0.7);
   }, [pollution]);
@@ -65,14 +43,20 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
     return dots;
   }, [population]);
 
+  const globeStyle = {
+    filter: `saturate(${health / 100}) sepia(${(100 - health) / 200})`,
+    transition: 'filter 0.5s ease-in-out',
+  };
+
   return (
     <div className="w-full h-full flex items-center justify-center">
-      <div className="relative w-full h-full aspect-square rounded-full overflow-hidden shadow-2xl">
+      <div className="relative w-full h-full aspect-square rounded-full overflow-hidden shadow-2xl bg-black">
          <Image 
             src="https://images.unsplash.com/photo-1564053489984-3c7bb6bd5a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlYXJ0aCUyMGZyb20lMjBzcGFjZXxlbnwwfHx8fDE3NTgxNzE4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080"
             alt="Planet Earth"
             fill
             className="object-cover"
+            style={globeStyle}
             data-ai-hint="planet earth space"
          />
 
@@ -91,9 +75,6 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
             </defs>
     
             <g clipPath="url(#globe-clip-svg)">
-                {/* Health Overlay */}
-                <circle cx="50" cy="50" r="50" fill={healthOverlayColor} />
-
               <g className="animate-[spin_40s_linear_infinite]">
                 {/* Population centers */}
                 <g>
@@ -125,6 +106,7 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
             
             <circle cx="50" cy="50" r="50" fill="url(#globe-gradient)" />
             <circle cx="50" cy="50" r="50" stroke="rgba(255,255,255,0.1)" strokeWidth="0.5" fill="none" />
+            <circle cx="50" cy="50" r="50" stroke="rgba(0,0,0,0.5)" strokeWidth="4" fill="none" style={{boxShadow: 'inset 0 0 20px #000'}} />
             
             <style jsx>{`
               @keyframes spin {
