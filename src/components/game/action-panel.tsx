@@ -9,18 +9,21 @@ import {
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { Chapter, Choice } from '@/lib/definitions';
-import { RefreshCw, Trash2 } from 'lucide-react';
+import { RefreshCw, Trash2, Bot } from 'lucide-react';
 import { useGameState } from './game-state-provider';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Skeleton } from '../ui/skeleton';
 
 interface ActionPanelProps {
   chapter: Chapter;
   onAction: (choice: Choice) => void;
   onChangeRole: () => void;
   onResetProgress: () => void;
+  aiCommentary: string | null;
+  isCommentaryLoading: boolean;
 }
 
-export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress }: ActionPanelProps) {
+export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading }: ActionPanelProps) {
   const { role, playerName } = useGameState();
   
   if (!role) return null;
@@ -46,10 +49,28 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
             </div>
             )}
             <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
-                <CardContent className="text-left p-6">
+                <CardContent className="text-left p-6 space-y-4">
                     <p className="text-lg md:text-xl leading-relaxed text-foreground/90 flex-1">
                     {chapter.story}
                     </p>
+                    {(aiCommentary || isCommentaryLoading) && (
+                        <div className="border-t border-dashed border-primary/50 pt-4">
+                             <div className="flex items-center gap-2 text-sm font-bold text-primary mb-2">
+                                <Bot size={18} />
+                                <span>AI Advisor Commentary</span>
+                            </div>
+                            {isCommentaryLoading ? (
+                                <div className="space-y-2">
+                                    <Skeleton className="h-4 w-5/6" />
+                                    <Skeleton className="h-4 w-3/4" />
+                                </div>
+                            ) : (
+                                <p className="text-sm text-foreground/80 italic">
+                                    "{aiCommentary}"
+                                </p>
+                            )}
+                        </div>
+                    )}
                 </CardContent>
             </Card>
         </div>

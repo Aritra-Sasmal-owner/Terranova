@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect, useCallback } from 'react';
+import { useState, useMemo, useEffect, useCallback, useTransition } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,6 +43,7 @@ import BadgesDisplay from './badges-display';
 import BadgeEarnedDialog from './badge-earned-dialog';
 import QuizDialog from './quiz-dialog';
 import quizzes from '@/lib/quizzes.json';
+import { fetchAiCommentary } from '@/app/actions';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -69,6 +70,8 @@ function MainContent() {
   const [earnedBadges, setEarnedBadges] = useState<string[]>([]);
   const [earnedBadgeInfo, setEarnedBadgeInfo] = useState<Badge | null>(null);
   const [activeQuiz, setActiveQuiz] = useState<QuizQuestion | null>(null);
+  const [aiCommentary, setAiCommentary] = useState<string | null>(null);
+  const [isCommentaryPending, startCommentaryTransition] = useTransition();
 
   const sidebar = useSidebar();
 
@@ -134,6 +137,7 @@ function MainContent() {
     setCurrentChapterKey('chapter1');
     setIsEndGame(false);
     setIsCriticalState(false);
+    setAiCommentary(null);
     if (fullReset) {
       setEarnedBadges([]);
     }
@@ -143,10 +147,20 @@ function MainContent() {
   }, [setRole]);
 
   const handleAction = (choice: Choice) => {
-    setPreviousMetrics(metrics);
+    const currentMetrics = { ...metrics };
+    setPreviousMetrics(currentMetrics);
     
     const newMetrics = choice.apply(metrics);
     setMetrics(newMetrics);
+
+    startCommentaryTransition(async () => {
+        const result = await fetchAiCommentary({ previousMetrics: currentMetrics, currentMetrics: newMetrics, choiceText: choice.text });
+        if(result.success && result.data) {
+            setAiCommentary(result.data.commentary);
+        } else {
+            setAiCommentary(null);
+        }
+    });
 
     if (choice.badge) {
       const badge = BADGES.find(b => b.id === choice.badge);
@@ -197,12 +211,12 @@ function MainContent() {
   
   const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
-    // Positive factors have a total weight of 300, negative factors have a total weight of 200
     const positiveScore = happiness + biodiversity + climateStability;
     const negativeScore = pollution + healthcareCost;
-    // Calculate health as the ratio of positive to total, scaled to 100
-    const healthScore = (positiveScore / (positiveScore + negativeScore)) * 100;
-    return Math.max(0, Math.min(100, healthScore)); // Clamp between 0 and 100
+    const totalScore = positiveScore + negativeScore;
+    if (totalScore === 0) return 50;
+    const healthScore = (positiveScore / totalScore) * 100;
+    return Math.max(0, Math.min(100, healthScore));
   }, [metrics]);
 
  const currentChapter: Chapter | null = useMemo(() => {
@@ -226,17 +240,16 @@ function MainContent() {
 
 
   useEffect(() => {
-    if (earthHealth < 20) {
+    if (earthHealth < 20 && !isCriticalState) {
       setIsCriticalState(true);
     }
 
     if (currentChapterKey === 'end' && role?.name !== ENDGAME_ROLE.name) {
-      const win = earthHealth >= 80;
       setIsEndGame(true);
     } else if (earthHealth <= 5) {
       setIsEndGame(true);
     }
-  }, [earthHealth, currentChapterKey, role?.name]);
+  }, [earthHealth, currentChapterKey, role?.name, isCriticalState]);
   
   useEffect(() => {
     if (isLoaded && !role) {
@@ -333,6 +346,8 @@ function MainContent() {
                   setPlayerName('');
                   setRoleDialogOpen(true);
                 }}
+                aiCommentary={aiCommentary}
+                isCommentaryLoading={isCommentaryPending}
               />
             </div>
           </div>
