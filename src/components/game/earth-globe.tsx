@@ -15,11 +15,25 @@ interface EarthGlobeProps {
 
 const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, happiness }) => {
   const healthOverlayColor = useMemo(() => {
-    // Starts as transparent blue, shifts to sickly yellow-brown
-    const green = 50 + (health / 100) * 100;
-    const blue = 100 + (health / 100) * 100;
-    const opacity = 0.4 - (health / 100) * 0.4; // More opaque as health drops
-    return `rgba(150, ${Math.round(green)}, ${Math.round(blue)}, ${opacity})`;
+    // Interpolate between a 'sickly' yellow-brown and a 'healthy' transparent blue.
+    const sickRed = 180;
+    const sickGreen = 160;
+    const sickBlue = 100;
+
+    const healthyRed = 173; // (from 'skyblue')
+    const healthyGreen = 216; // (from 'skyblue')
+    const healthyBlue = 230; // (from 'skyblue')
+
+    const healthRatio = health / 100;
+
+    const red = sickRed + (healthyRed - sickRed) * healthRatio;
+    const green = sickGreen + (healthyGreen - sickGreen) * healthRatio;
+    const blue = sickBlue + (healthyBlue - sickBlue) * healthRatio;
+
+    // Overlay is more transparent at high health, more opaque at low health.
+    const opacity = 0.5 - (healthRatio * 0.45);
+
+    return `rgba(${Math.round(red)}, ${Math.round(green)}, ${Math.round(blue)}, ${opacity})`;
   }, [health]);
 
   const pollutionOpacity = useMemo(() => {
