@@ -60,10 +60,9 @@ export type Choice = {
   apply: (metrics: CityMetrics) => CityMetrics;
   nextChapter: string;
   newRole?: RoleName;
-  unlockCondition?: (metrics: CityMetrics) => boolean;
+  unlockCondition?: ((metrics: CityMetrics) => boolean) | string; // Updated to accept string for display
   isAvailable?: boolean; // Processed in component
   lockedText?: string;
-  unlockHint?: string;
   badge?: string;
 };
 
@@ -171,7 +170,7 @@ export const STORIES: RoleStories = {
         choices: [
           { text: 'Organize a protest at the water department.', consequence: 'Public demonstrations can attract media attention, creating political pressure that can be more effective than quiet lobbying.', apply: m => ({ ...m, waterSupply: m.waterSupply + 5, happiness: m.happiness + 2 }), nextChapter: 'chapter3' },
           { text: 'Start a fundraiser for water filters for the community.', consequence: 'This is a form of mutual aid. It provides immediate relief but can also show that community-led solutions are viable and necessary.', apply: m => ({ ...m, waterSupply: m.waterSupply + 2, happiness: m.happiness + 4, resources: m.resources - 2 }), nextChapter: 'chapter3' },
-          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report (Requires low pollution)', unlockCondition: m => m.pollution < 35, consequence: 'Citizen science is a powerful tool. Your data provides crucial evidence but gets buried in bureaucracy, showing how systemic inertia can resist change.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3', badge: 'citizen-scientist' },
+          { text: 'Document pollution sources for the Mayor.', lockedText: 'Submit report', unlockCondition: "Requires Pollution below 35.", apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 3), happiness: m.happiness - 1 }), nextChapter: 'chapter3', badge: 'citizen-scientist' },
         ]
       },
       'chapter3': {
@@ -226,7 +225,7 @@ export const STORIES: RoleStories = {
         choices: [
           { text: 'Create an app to donate leftover food.', consequence: 'Your app is a success, but it drains your savings.', apply: m => ({ ...m, resources: m.resources + 5, happiness: m.happiness + 4 }), nextChapter: 'chapter3' },
           { text: 'Organize climate-awareness workshops in schools.', consequence: 'You inspire kids, but your grades drop as you struggle to balance everything.', apply: m => ({ ...m, happiness: m.happiness + 3, climateStability: m.climateStability + 2 }), nextChapter: 'chapter3' },
-          { text: 'Join a nationwide student protest for renewable energy.', lockedText: "Protest (Requires high happiness)", unlockCondition: m => m.happiness > 55, consequence: 'The protest gets attention, but you narrowly avoid expulsion after many students are arrested.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 4), happiness: m.happiness - 2 }), nextChapter: 'chapter3' },
+          { text: 'Join a nationwide student protest for renewable energy.', lockedText: "Protest", unlockCondition: "Requires Happiness above 55.", apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 4), happiness: m.happiness - 2 }), nextChapter: 'chapter3' },
         ]
       },
        'chapter3': {

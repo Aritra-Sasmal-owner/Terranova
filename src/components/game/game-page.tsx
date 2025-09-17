@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useMemo, useEffect, useCallback, useTransition } from 'react';
@@ -209,21 +210,25 @@ function MainContent() {
     setRoleDialogOpen(true);
   };
   
-  const earthHealth = useMemo(() => {
+ const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
     // Positive factors are weighted to give them more influence
     const positiveScore = happiness + biodiversity + climateStability;
-    // Negative factors are also part of the total, but their impact is relative
+    // Negative factors also contribute to the total score, making the ratio more representative.
     const negativeScore = pollution + healthcareCost;
-    const totalScore = positiveScore + negativeScore;
-
-    if (totalScore === 0) return 50;
-
-    // The health is the ratio of positive factors to the total score.
-    const healthScore = (positiveScore / totalScore) * 100;
     
-    return Math.max(0, Math.min(100, healthScore));
-  }, [metrics]);
+    // The total potential score includes both positive and negative factors.
+    // The max possible score for positive factors is 300 (100*3), and for negative is 200 (100*2).
+    const totalPotential = 500;
+    
+    // Calculate the current score. Negative scores are inverted (100 - value) because lower is better.
+    const currentScore = positiveScore + (100 - pollution) + (100 - healthcareCost);
+
+    const healthPercentage = (currentScore / totalPotential) * 100;
+    
+    return Math.max(0, Math.min(100, healthPercentage));
+}, [metrics]);
+
 
  const currentChapter: Chapter | null = useMemo(() => {
     if (!role) return null;
@@ -237,8 +242,26 @@ function MainContent() {
 
     // Check unlock conditions for choices
     const processedChoices = chapter.choices.map(choice => {
-      const isAvailable = choice.unlockCondition ? choice.unlockCondition(metrics) : true;
-      return { ...choice, isAvailable };
+      let isAvailable = true;
+      let unlockConditionText = "";
+
+      if(typeof choice.unlockCondition === 'function') {
+        isAvailable = choice.unlockCondition(metrics);
+      }
+      
+      if(typeof choice.unlockCondition === 'string') {
+        unlockConditionText = choice.unlockCondition;
+         // Basic evaluator for simple conditions like "metrics.pollution < 35"
+        const conditionEvaluator = new Function('metrics', `return ${unlockConditionText.replace(/Requires/g, '').replace(/\./g, '')}`);
+        try {
+            isAvailable = conditionEvaluator(metrics);
+        } catch(e) {
+            console.error("Error evaluating unlock condition:", e);
+            isAvailable = false;
+        }
+      }
+
+      return { ...choice, isAvailable, unlockHint: unlockConditionText };
     });
 
     return { ...chapter, choices: processedChoices };
