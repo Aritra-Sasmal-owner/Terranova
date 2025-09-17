@@ -4,6 +4,7 @@
 import React, { useMemo } from 'react';
 import { cn } from '@/lib/utils';
 import { Building2, Frown, Smile } from 'lucide-react';
+import Image from 'next/image';
 
 interface EarthGlobeProps {
   health: number; // 0-100
@@ -13,16 +14,12 @@ interface EarthGlobeProps {
 }
 
 const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, happiness }) => {
-  const getHealthColor = useMemo(() => {
-    const blue = Math.round(150 + (health / 100) * 105);
-    const green = Math.round(100 + (health / 100) * 50);
-    return `rgb(50, ${green}, ${blue})`;
-  }, [health]);
-  
-  const landColor = useMemo(() => {
-    const green = Math.round(50 + (health / 100) * 150);
-    const brown = Math.round(100 - (health / 100) * 50);
-    return `rgb(${brown}, ${green}, 50)`;
+  const healthOverlayColor = useMemo(() => {
+    // Starts as transparent blue, shifts to sickly yellow-brown
+    const green = 50 + (health / 100) * 100;
+    const blue = 100 + (health / 100) * 100;
+    const opacity = 0.4 - (health / 100) * 0.4; // More opaque as health drops
+    return `rgba(150, ${Math.round(green)}, ${Math.round(blue)}, ${opacity})`;
   }, [health]);
 
   const pollutionOpacity = useMemo(() => {
@@ -56,75 +53,76 @@ const EarthGlobe: React.FC<EarthGlobeProps> = ({ health, pollution, population, 
 
   return (
     <div className="w-full h-full flex items-center justify-center">
-      <svg viewBox="0 0 100 100" className="w-full h-full">
-        <defs>
-          <clipPath id="globe-clip">
-            <circle cx="50" cy="50" r="50" />
-          </clipPath>
-          <radialGradient id="globe-gradient" cx="30%" cy="30%" r="100%">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#000" stopOpacity="0.1" />
-          </radialGradient>
-           <filter id="smog-blur" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" />
-          </filter>
-        </defs>
+      <div className="relative w-full h-full aspect-square rounded-full overflow-hidden shadow-2xl">
+         <Image 
+            src="https://images.unsplash.com/photo-1564053489984-3c7bb6bd5a93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlYXJ0aCUyMGZyb20lMjBzcGFjZXxlbnwwfHx8fDE3NTgxNzE4NTR8MA&ixlib=rb-4.1.0&q=80&w=1080"
+            alt="Planet Earth"
+            fill
+            className="object-cover"
+            data-ai-hint="planet earth space"
+         />
 
-        <circle cx="50" cy="50" r="50" fill={getHealthColor} />
+         <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
+            <defs>
+              <clipPath id="globe-clip-svg">
+                <circle cx="50" cy="50" r="50" />
+              </clipPath>
+              <radialGradient id="globe-gradient" cx="30%" cy="30%" r="100%">
+                <stop offset="0%" stopColor="#fff" stopOpacity="0.3" />
+                <stop offset="100%" stopColor="#000" stopOpacity="0.1" />
+              </radialGradient>
+               <filter id="smog-blur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" />
+              </filter>
+            </defs>
+    
+            <g clipPath="url(#globe-clip-svg)">
+                {/* Health Overlay */}
+                <circle cx="50" cy="50" r="50" fill={healthOverlayColor} />
 
-        <g clipPath="url(#globe-clip)">
-          <g className="animate-[spin_40s_linear_infinite]">
-            {/* Continents */}
-            <path d="M 25,15 C 20,20 10,25 10,40 C 10,60 20,75 35,80 C 45,83 55,80 60,75 L 70,65 L 80,70 C 90,75 95,65 95,50 C 95,35 85,20 70,15 C 60,10 40,5 25,15 Z" 
-                  fill={landColor} opacity="0.8"/>
-            <path d="M 5,90 C 15,95 25,95 35,90 C 45,85 50,75 45,65 L 35,70 L 25,80 C 15,85 5,90 5,90 Z"
-                  fill={landColor} opacity="0.7" />
-             <path d="M 110,35 C 100,40 90,50 90,65 C 90,80 100,90 115,95 C 125,97 130,90 130,80 L 120,50 C 115,40 110,35 110,35 Z"
-                  fill={landColor} opacity="0.8" />
-             <path d="M -10,35 C -20,40 -30,50 -30,65 C -30,80 -20,90 -5,95 C 5,97 10,90 10,80 L 0,50 C -5,40 -10,35 -10,35 Z"
-                  fill={landColor} opacity="0.8" />
-
-            {/* Population centers */}
-            <g>
-                {populationDots.map((dot, i) => (
-                   <g key={i} transform={`translate(${dot.x - 2}, ${dot.y - 2})`}>
-                     <Building2 width="4" height="4" fill={cityColor} stroke="#000" strokeWidth="0.5" />
-                     {EmotionIcon && (
-                        <EmotionIcon 
-                            width="3" 
-                            height="3" 
-                            transform="translate(2, -3)" 
-                            color={happiness > 70 ? 'yellow' : 'red'}
-                            strokeWidth="1.5"
-                        />
-                     )}
-                   </g>
-                ))}
+              <g className="animate-[spin_40s_linear_infinite]">
+                {/* Population centers */}
+                <g>
+                    {populationDots.map((dot, i) => (
+                       <g key={i} transform={`translate(${dot.x - 2}, ${dot.y - 2})`}>
+                         <Building2 width="4" height="4" fill={cityColor} stroke="#000" strokeWidth="0.5" />
+                         {EmotionIcon && (
+                            <EmotionIcon 
+                                width="3" 
+                                height="3" 
+                                transform="translate(2, -3)" 
+                                color={happiness > 70 ? 'yellow' : 'red'}
+                                strokeWidth="1.5"
+                            />
+                         )}
+                       </g>
+                    ))}
+                </g>
+                
+                {/* Pollution Swirls */}
+                 <g opacity={pollutionOpacity} fill="rgb(101, 87, 66)" filter="url(#smog-blur)">
+                    <path d="M 50,10 C 65,12 80,25 75,40 C 70,55 55,60 45,55 C 35,50 25,35 30,20 C 35,15 45,8 50,10 Z" transform="rotate(15 50 50)" opacity="0.5" />
+                    <path d="M 20,60 C 35,50 50,55 60,65 C 70,75 75,85 65,95 C 55,105 40,100 30,90 C 20,80 10,70 20,60 Z" transform="rotate(-30 50 50)" opacity="0.6" />
+                    <path d="M 85,70 C 95,75 105,85 100,95 C 95,105 80,110 70,100 C 60,90 65,80 75,75 C 80,70 85,70 85,70 Z" transform="rotate(45 50 50)" opacity="0.4" />
+                    <path d="M 5,20 C 15,15 30,20 35,30 C 40,40 30,50 20,55 C 10,60 0,50 5,35 C 7,25 5,20 5,20 Z" transform="rotate(60 50 50)" opacity="0.55" />
+                </g>
+              </g>
             </g>
             
-            {/* Pollution Swirls */}
-             <g opacity={pollutionOpacity} fill="rgb(101, 87, 66)" filter="url(#smog-blur)">
-                <path d="M 50,10 C 65,12 80,25 75,40 C 70,55 55,60 45,55 C 35,50 25,35 30,20 C 35,15 45,8 50,10 Z" transform="rotate(15 50 50)" opacity="0.5" />
-                <path d="M 20,60 C 35,50 50,55 60,65 C 70,75 75,85 65,95 C 55,105 40,100 30,90 C 20,80 10,70 20,60 Z" transform="rotate(-30 50 50)" opacity="0.6" />
-                <path d="M 85,70 C 95,75 105,85 100,95 C 95,105 80,110 70,100 C 60,90 65,80 75,75 C 80,70 85,70 85,70 Z" transform="rotate(45 50 50)" opacity="0.4" />
-                <path d="M 5,20 C 15,15 30,20 35,30 C 40,40 30,50 20,55 C 10,60 0,50 5,35 C 7,25 5,20 5,20 Z" transform="rotate(60 50 50)" opacity="0.55" />
-            </g>
-          </g>
-        </g>
-        
-        <circle cx="50" cy="50" r="50" fill="url(#globe-gradient)" />
-        <circle cx="50" cy="50" r="50" stroke="rgba(255,255,255,0.1)" strokeWidth="0.5" fill="none" />
-        
-        <style jsx>{`
-          @keyframes spin {
-            from { transform: rotate(0deg) translateX(0px); }
-            to { transform: rotate(360deg) translateX(0px); }
-          }
-          g {
-            transform-origin: 50px 50px;
-          }
-        `}</style>
-      </svg>
+            <circle cx="50" cy="50" r="50" fill="url(#globe-gradient)" />
+            <circle cx="50" cy="50" r="50" stroke="rgba(255,255,255,0.1)" strokeWidth="0.5" fill="none" />
+            
+            <style jsx>{`
+              @keyframes spin {
+                from { transform: rotate(0deg) translateX(0px); }
+                to { transform: rotate(360deg) translateX(0px); }
+              }
+              g {
+                transform-origin: 50px 50px;
+              }
+            `}</style>
+         </svg>
+      </div>
     </div>
   );
 };
