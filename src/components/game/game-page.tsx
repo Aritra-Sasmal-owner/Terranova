@@ -214,17 +214,11 @@ function MainContent() {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
     // Positive factors are weighted to give them more influence
     const positiveScore = happiness + biodiversity + climateStability;
-    // Negative factors also contribute to the total score, making the ratio more representative.
-    const negativeScore = pollution + healthcareCost;
-    
-    // The total potential score includes both positive and negative factors.
-    // The max possible score for positive factors is 300 (100*3), and for negative is 200 (100*2).
-    const totalPotential = 500;
     
     // Calculate the current score. Negative scores are inverted (100 - value) because lower is better.
     const currentScore = positiveScore + (100 - pollution) + (100 - healthcareCost);
 
-    const healthPercentage = (currentScore / totalPotential) * 100;
+    const healthPercentage = (currentScore / 500) * 100;
     
     return Math.max(0, Math.min(100, healthPercentage));
 }, [metrics]);
@@ -247,21 +241,17 @@ function MainContent() {
 
       if(typeof choice.unlockCondition === 'function') {
         isAvailable = choice.unlockCondition(metrics);
+        // We can try to reconstruct a string for display, but it's imperfect
+        unlockConditionText = `Requires specific metric conditions.`; 
+      } else if (typeof choice.unlockCondition === 'string') {
+        // This path is kept for backward compatibility or simple string conditions
+        isAvailable = false; // By default, if it's just a string, we assume it's locked and just for display
+        unlockConditionText = choice.unlockCondition;
       }
       
-      if(typeof choice.unlockCondition === 'string') {
-        unlockConditionText = choice.unlockCondition;
-         // Basic evaluator for simple conditions like "metrics.pollution < 35"
-        const conditionEvaluator = new Function('metrics', `return ${unlockConditionText.replace(/Requires/g, '').replace(/\./g, '')}`);
-        try {
-            isAvailable = conditionEvaluator(metrics);
-        } catch(e) {
-            console.error("Error evaluating unlock condition:", e);
-            isAvailable = false;
-        }
-      }
+      const lockedText = choice.lockedText || choice.text;
 
-      return { ...choice, isAvailable, unlockHint: unlockConditionText };
+      return { ...choice, isAvailable, unlockCondition: unlockConditionText, lockedText };
     });
 
     return { ...chapter, choices: processedChoices };
