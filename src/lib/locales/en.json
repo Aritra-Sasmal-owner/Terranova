@@ -107,36 +107,36 @@
         "confirm": "I Understand"
     },
     "roles": {
-        "Citizen": {
-            "name": "Citizen",
+        "Citizen": "Citizen",
+        "Student": "Student",
+        "Mayor": "Mayor",
+        "Environmentalist": "Environmentalist",
+        "Industrialist": "Industrialist",
+        "Farmer": "Farmer",
+        "Scientist": "Scientist",
+        "National / Global Leader": "National / Global Leader",
+        "citizen": {
             "description": "The everyday hero whose small actions can ripple into great change."
         },
-        "Student": {
-            "name": "Student",
+        "student": {
             "description": "The voice of tomorrow, bridging old struggles with new ideas and technology."
         },
-        "Mayor": {
-            "name": "Mayor",
+        "mayor": {
             "description": "The burden of leadership, balancing short-term popularity with long-term survival."
         },
-        "Environmentalist": {
-            "name": "Environmentalist",
+        "environmentalist": {
             "description": "The guardian of nature, fighting battles few dare to fight for the planet."
         },
-        "Industrialist": {
-            "name": "Industrialist",
+        "industrialist": {
             "description": "The titan of industry with the power to build a sustainable future or accelerate collapse."
         },
-        "Farmer": {
-            "name": "Farmer",
+        "farmer": {
             "description": "The keeper of the land whose choices determine if millions eat or starve."
         },
-        "Scientist": {
-            "name": "Scientist",
+        "scientist": {
             "description": "The dreamer of tomorrow, whose innovations can save all, or only a few."
         },
         "endgame": {
-            "name": "National / Global Leader",
             "description": "The shaper of destiny, whose courage or cowardice will write Earth’s final history."
         }
     },
