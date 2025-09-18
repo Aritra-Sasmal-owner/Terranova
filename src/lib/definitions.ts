@@ -74,6 +74,7 @@ export type Chapter = {
   choices: Choice[];
   imageUrl?: string;
   imageHint?: string;
+  nextChapter?: string;
 };
 
 export type RoleStory = {

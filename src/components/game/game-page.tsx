@@ -232,16 +232,10 @@ function MainContent() {
     
     let chapter = roleStory.chapters[currentChapterKey];
 
-    // If a chapter has no choices, but the next chapter in sequence exists, auto-advance.
-    if(chapter && chapter.choices.length === 0) {
-      const currentNum = parseInt(currentChapterKey.replace('chapter', ''));
-      if(!isNaN(currentNum) && role.name === 'Student') {
-        const nextChapterKey = `chapter${currentNum + 1}`;
-        if(roleStory.chapters[nextChapterKey]) {
-          // Non-interactive chapter, show for a moment then advance
-          setTimeout(() => setCurrentChapterKey(nextChapterKey), 3000);
-        }
-      }
+    // If a chapter has no choices, but has a next chapter, auto-advance.
+    if(chapter && chapter.choices.length === 0 && chapter.nextChapter) {
+        // Non-interactive chapter, show for a moment then advance
+        setTimeout(() => setCurrentChapterKey(chapter.nextChapter!), 3000);
     }
 
     if(!chapter) {
