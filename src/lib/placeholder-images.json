@@ -48,6 +48,66 @@
       "description": "Avatar for the National / Global Leader role, a character with a commanding presence.",
       "imageUrl": "https://picsum.photos/seed/leader-cute/200/200",
       "imageHint": "cute world leader"
+    },
+    {
+      "id": "story-sunrise-window",
+      "description": "Sunrise seen from a window.",
+      "imageUrl": "https://picsum.photos/seed/sunrise-window/600/400",
+      "imageHint": "sunrise window"
+    },
+    {
+      "id": "story-mirror-reflection",
+      "description": "A person's reflection in a mirror.",
+      "imageUrl": "https://picsum.photos/seed/mirror-reflection/600/400",
+      "imageHint": "mirror reflection"
+    },
+    {
+      "id": "story-family-breakfast",
+      "description": "A simple family breakfast scene.",
+      "imageUrl": "https://picsum.photos/seed/family-breakfast/600/400",
+      "imageHint": "family breakfast"
+    },
+    {
+      "id": "story-packing-bag",
+      "description": "Packing a bag for school or a trip.",
+      "imageUrl": "https://picsum.photos/seed/packing-bag/600/400",
+      "imageHint": "packing bag"
+    },
+    {
+      "id": "story-busy-street",
+      "description": "A bustling town street.",
+      "imageUrl": "https://picsum.photos/seed/town-street/600/400",
+      "imageHint": "busy street"
+    },
+    {
+      "id": "story-college-courtyard",
+      "description": "A college courtyard with students.",
+      "imageUrl": "https://picsum.photos/seed/college-courtyard/600/400",
+      "imageHint": "college courtyard"
+    },
+    {
+      "id": "story-polluted-river",
+      "description": "A river with visible pollution.",
+      "imageUrl": "https://picsum.photos/seed/polluted-river/600/400",
+      "imageHint": "polluted river"
+    },
+    {
+      "id": "story-tense-conversation",
+      "description": "A tense family conversation.",
+      "imageUrl": "https://picsum.photos/seed/tense-family/600/400",
+      "imageHint": "tense conversation"
+    },
+    {
+      "id": "story-child-dirty-water",
+      "description": "A child near unclean water.",
+      "imageUrl": "https://picsum.photos/seed/child-dirty-water/600/400",
+      "imageHint": "child dirty water"
+    },
+    {
+      "id": "story-moonlit-river",
+      "description": "A river under the moonlight.",
+      "imageUrl": "https://picsum.photos/seed/moonlit-river/600/400",
+      "imageHint": "moonlit river"
     }
   ]
 }

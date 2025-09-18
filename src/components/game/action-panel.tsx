@@ -30,6 +30,8 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
   if (!role) return null;
   
   const avatar = PlaceHolderImages.find((img) => img.id === role.avatar);
+  const chapterImage = chapter.imageUrl ? PlaceHolderImages.find((img) => img.id === chapter.imageUrl) : null;
+
 
   return (
     <div className="flex flex-col items-center gap-8 w-full">
@@ -51,6 +53,18 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
             )}
             <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
                 <CardContent className="text-left p-6 space-y-4">
+                    {chapter.imageUrl && (
+                      <div className="mb-4 rounded-lg overflow-hidden">
+                        <Image 
+                          src={chapter.imageUrl}
+                          alt={chapter.title}
+                          width={600}
+                          height={400}
+                          className="w-full object-cover"
+                          data-ai-hint={chapter.imageHint}
+                        />
+                      </div>
+                    )}
                     <p className="text-lg md:text-xl leading-relaxed text-foreground/90 flex-1">
                     {chapter.story}
                     </p>
