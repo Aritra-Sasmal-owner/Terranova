@@ -53,15 +53,15 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
             )}
             <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
                 <CardContent className="text-left p-6 space-y-4">
-                    {chapter.imageUrl && (
+                    {chapterImage && (
                       <div className="mb-4 rounded-lg overflow-hidden">
                         <Image 
-                          src={chapter.imageUrl}
+                          src={chapterImage.imageUrl}
                           alt={chapter.title}
                           width={600}
                           height={400}
                           className="w-full object-cover"
-                          data-ai-hint={chapter.imageHint}
+                          data-ai-hint={chapterImage.imageHint}
                         />
                       </div>
                     )}
