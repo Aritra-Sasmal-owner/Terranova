@@ -15,19 +15,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { Role } from '@/lib/definitions';
+import type { Role, PlaceholderImage } from '@/lib/definitions';
 import { STORIES } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import { X, ArrowLeft } from 'lucide-react';
-import placeholderData from '@/lib/placeholder-images.json';
-
-const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
   onClose: () => void;
   roles: Role[];
   onRoleSelect: (role: Role, name: string) => void;
+  placeholderImages: PlaceholderImage[];
 }
 
 export default function RoleSelectionDialog({
@@ -35,13 +33,14 @@ export default function RoleSelectionDialog({
   onClose,
   roles,
   onRoleSelect,
+  placeholderImages
 }: RoleSelectionDialogProps) {
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [playerName, setPlayerName] = useState('');
   const [showIntro, setShowIntro] = useState(false);
 
   const getAvatar = (role: Role) => {
-    return PlaceHolderImages.find((img) => img.id === role.avatar);
+    return placeholderImages.find((img) => img.id === role.avatar);
   };
 
   const handleBack = () => {

@@ -24,6 +24,7 @@ import {
   BADGES,
   Badge,
   QuizQuestion,
+  PlaceholderImage,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
@@ -45,6 +46,7 @@ import BadgeEarnedDialog from './badge-earned-dialog';
 import QuizDialog from './quiz-dialog';
 import quizzes from '@/lib/quizzes.json';
 import { fetchAiCommentary } from '@/app/actions';
+import placeholderData from '@/lib/placeholder-images.json';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -63,7 +65,7 @@ function MainContent() {
   const { role, setRole, playerName, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
-  const [currentChapterKey, setCurrentChapterKey] = useState<string>('chapter1');
+  const [currentChapterKey, setCurrentChapterKey] = useState<string>('prologue');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
   const [isCriticalState, setIsCriticalState] = useState(false);
@@ -75,6 +77,7 @@ function MainContent() {
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
 
   const sidebar = useSidebar();
+  const placeholderImages: PlaceholderImage[] = placeholderData.placeholderImages;
 
   useEffect(() => {
     const savedState = localStorage.getItem('terranova-save');
@@ -232,12 +235,6 @@ function MainContent() {
     
     let chapter = roleStory.chapters[currentChapterKey];
 
-    // If a chapter has no choices, but has a next chapter, auto-advance.
-    if(chapter && chapter.choices.length === 0 && chapter.nextChapter) {
-        // Non-interactive chapter, show for a moment then advance
-        setTimeout(() => setCurrentChapterKey(chapter.nextChapter!), 3000);
-    }
-
     if(!chapter) {
         const startChapter = role.name === 'Student' ? 'prologue' : 'chapter1';
         chapter = roleStory.chapters[startChapter];
@@ -263,6 +260,16 @@ function MainContent() {
 
     return { ...chapter, choices: processedChoices };
   }, [role, currentChapterKey, metrics]);
+
+   // Auto-advance for non-interactive chapters
+   useEffect(() => {
+    if (currentChapter && currentChapter.choices.length === 0 && currentChapter.nextChapter) {
+      const timer = setTimeout(() => {
+        setCurrentChapterKey(currentChapter.nextChapter!);
+      }, 3000); // 3-second delay for reading
+      return () => clearTimeout(timer);
+    }
+  }, [currentChapter]);
 
 
   useEffect(() => {
@@ -315,6 +322,7 @@ function MainContent() {
           }}
           roles={ROLES}
           onRoleSelect={handleRoleSelect}
+          placeholderImages={placeholderImages}
         />
       </div>
     );
@@ -374,6 +382,7 @@ function MainContent() {
                 }}
                 aiCommentary={aiCommentary}
                 isCommentaryLoading={isCommentaryPending}
+                placeholderImages={placeholderImages}
               />
             </div>
           </div>
@@ -411,6 +420,7 @@ function MainContent() {
         finalMetrics={metrics}
         initialMetrics={initialMetrics}
         currentRole={role}
+        placeholderImages={placeholderImages}
       />}
 
       <AlertDialog open={isCriticalState} onOpenChange={setIsCriticalState}>

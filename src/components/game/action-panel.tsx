@@ -9,13 +9,10 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import type { Chapter, Choice } from '@/lib/definitions';
+import type { Chapter, Choice, PlaceholderImage } from '@/lib/definitions';
 import { RefreshCw, Trash2, Bot } from 'lucide-react';
 import { useGameState } from './game-state-provider';
 import { Skeleton } from '../ui/skeleton';
-import placeholderData from '@/lib/placeholder-images.json';
-
-const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface ActionPanelProps {
   chapter: Chapter;
@@ -24,15 +21,16 @@ interface ActionPanelProps {
   onResetProgress: () => void;
   aiCommentary: string | null;
   isCommentaryLoading: boolean;
+  placeholderImages: PlaceholderImage[];
 }
 
-export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading }: ActionPanelProps) {
+export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading, placeholderImages }: ActionPanelProps) {
   const { role, playerName } = useGameState();
   
   if (!role) return null;
   
-  const avatar = PlaceHolderImages.find((img) => img.id === role.avatar);
-  const chapterImage = chapter.imageUrl ? PlaceHolderImages.find((img) => img.id === chapter.imageUrl) : null;
+  const avatar = placeholderImages.find((img) => img.id === role.avatar);
+  const chapterImage = chapter.imageUrl ? placeholderImages.find((img) => img.id === chapter.imageUrl) : null;
 
 
   return (

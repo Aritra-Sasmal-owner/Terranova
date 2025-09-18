@@ -106,6 +106,13 @@ export type QuizQuestion = {
     };
 };
 
+export type PlaceholderImage = {
+  id: string;
+  description: string;
+  imageUrl: string;
+  imageHint: string;
+};
+
 export const BADGE_ICONS: Record<string, LucideIcon> = {
     Award,
     Sprout,

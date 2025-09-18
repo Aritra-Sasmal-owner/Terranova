@@ -11,16 +11,13 @@ import {
 } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import type { Role, CityMetrics } from '@/lib/definitions';
+import type { Role, CityMetrics, PlaceholderImage } from '@/lib/definitions';
 import SummaryChart from './summary-chart';
 import { ENDGAME_ROLE } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import ecoTips from '@/lib/eco-tips.json';
 import { Lightbulb } from 'lucide-react';
 import React from 'react';
-import placeholderData from '@/lib/placeholder-images.json';
-
-const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface EndGameDialogProps {
   isOpen: boolean;
@@ -29,6 +26,7 @@ interface EndGameDialogProps {
   currentRole: Role;
   initialMetrics: CityMetrics;
   finalMetrics: CityMetrics;
+  placeholderImages: PlaceholderImage[];
 }
 
 export default function EndGameDialog({
@@ -38,10 +36,11 @@ export default function EndGameDialog({
   currentRole,
   initialMetrics,
   finalMetrics,
+  placeholderImages,
 }: EndGameDialogProps) {
 
   const getAvatar = (role: Role) => {
-    return PlaceHolderImages.find((img) => img.id === role.avatar);
+    return placeholderImages.find((img) => img.id === role.avatar);
   };
 
   const title = isWin ? "Congratulations! A New Challenge Awaits." : "The world has collapsed...";
@@ -123,4 +122,3 @@ export default function EndGameDialog({
     </Dialog>
   );
 }
-
