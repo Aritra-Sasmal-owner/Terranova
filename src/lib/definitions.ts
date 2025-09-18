@@ -214,8 +214,9 @@ export const STORIES: RoleStories = {
         situation: "A new day begins, but something feels different.",
         story: "The alarm buzzed at 6:30. You stare at the ceiling fan, blades squeaking faintly. Outside, the town is waking: horns in the distance, a hawker calling about fresh bread, crows circling over the market roofs. Today feels like any other… but a strange thought whispers: 'What you choose today might matter more than usual.'",
         choices: [],
-        imageUrl: 'https://picsum.photos/seed/sunrise-window/600/400',
-        imageHint: 'sunrise window'
+        imageUrl: 'story-sunrise-window',
+        imageHint: 'sunrise window',
+        nextChapter: 'chapter1',
       },
       'chapter1': {
         chapter: 1,
@@ -228,7 +229,7 @@ export const STORIES: RoleStories = {
           { text: 'A Rebel Spirit — They mutter at the mirror: “Things need to change.”', consequence: 'You gain bold, confrontational options. Faster impact, but you risk backlash and strained relations.', apply: m => ({ ...m, happiness: m.happiness - 1, resources: m.resources +1 }), nextChapter: 'chapter2' },
           { text: 'A Peacemaker — They comb carefully, whisper: “No fights today.”', consequence: 'Dialogue emphasizes compromise. People trust you as a bridge-builder, but change comes slower.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter2' }
         ],
-        imageUrl: 'https://picsum.photos/seed/mirror-reflection/600/400',
+        imageUrl: 'story-mirror-reflection',
         imageHint: 'mirror reflection'
       },
       'chapter2': {
@@ -242,7 +243,7 @@ export const STORIES: RoleStories = {
           { text: 'Farmer’s Family', consequence: 'Drought and soil issues are familiar. You have credibility with nature-based solutions.', apply: m => ({ ...m, biodiversity: m.biodiversity - 1 }), nextChapter: 'chapter3' },
           { text: 'Supportive Family', consequence: 'Parents cheer your ideas, but grades still rule the table. Easier support, but less dramatic conflict at home.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter3' }
         ],
-        imageUrl: 'https://picsum.photos/seed/family-breakfast/600/400',
+        imageUrl: 'story-family-breakfast',
         imageHint: 'family breakfast'
       },
       'chapter3': {
@@ -256,7 +257,7 @@ export const STORIES: RoleStories = {
           { text: 'A 📖 Journal — You write poetry, essays, stirring speeches.', consequence: 'Words move friends and teachers. Your voice rallies crowds but lacks “hard proof.”', apply: m => ({ ...m }), nextChapter: 'chapter4' },
           { text: 'A 💻 Laptop — You design, code, or run digital campaigns.', consequence: 'Online reach boosts awareness. Tech skills let you scale faster, but elders dismiss “online noise.”', apply: m => ({ ...m }), nextChapter: 'chapter4' }
         ],
-        imageUrl: 'https://picsum.photos/seed/packing-bag/600/400',
+        imageUrl: 'story-packing-bag',
         imageHint: 'packing bag'
       },
       'chapter4': {
@@ -270,7 +271,7 @@ export const STORIES: RoleStories = {
           { text: 'The 🚌 Bus Ride', consequence: 'Packed, noisy, full of overheard gossip. You gain insights into town opinions — who cares, who doesn’t.', apply: m => ({ ...m }), nextChapter: 'chapter5' },
           { text: 'The 🚙 Carpool', consequence: 'Comfortable, but guilt creeps in. Neighbors may treat you as privileged, harder to connect with the poor.', apply: m => ({ ...m, resources: m.resources - 1 }), nextChapter: 'chapter5' }
         ],
-        imageUrl: 'https://picsum.photos/seed/town-street/600/400',
+        imageUrl: 'story-busy-street',
         imageHint: 'busy street'
       },
       'chapter5': {
@@ -285,7 +286,7 @@ export const STORIES: RoleStories = {
           { text: 'Hybrid campaign: Blend data + stories (photos, art, tech).', consequence: 'Balanced, versatile start. Requires effort and time, but potentially most impactful.', apply: m => ({ ...m }), nextChapter: 'chapter6' },
           { text: 'Minimal effort: Just enough to pass.', consequence: 'Stress-free. You fade into normal life. Later regret haunts you.', apply: m => ({ ...m }), nextChapter: 'end' }
         ],
-        imageUrl: 'https://picsum.photos/seed/college-courtyard/600/400',
+        imageUrl: 'story-college-courtyard',
         imageHint: 'college courtyard'
       },
       'chapter6': {
@@ -300,7 +301,7 @@ export const STORIES: RoleStories = {
           { text: 'Defuse with humor — Joke about it, ask lightly.', consequence: 'Everyone laughs, tension fades. No strong enemies, but no real change.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter7' },
           { text: 'Call authority — Bring the guard, Raju.', consequence: 'Quick fix. Relies on external power; youth lose chance to self-lead.', apply: m => ({ ...m }), nextChapter: 'chapter7' }
         ],
-        imageUrl: 'https://picsum.photos/seed/polluted-river/600/400',
+        imageUrl: 'story-polluted-river',
         imageHint: 'polluted river'
       },
       'chapter7': {
@@ -315,7 +316,7 @@ export const STORIES: RoleStories = {
           { text: 'Offer sacrifice: Work extra shifts to avoid tension.', consequence: 'Parents grateful. You burn out, project slows.', apply: m => ({ ...m, resources: m.resources - 2 }), nextChapter: 'chapter8' },
           { text: 'Share your work emotionally: Show them photos/art/stories.', consequence: 'They’re moved; father confesses factory fears. Family becomes conflicted but involved.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter8' }
         ],
-        imageUrl: 'https://picsum.photos/seed/tense-family/600/400',
+        imageUrl: 'story-tense-conversation',
         imageHint: 'tense conversation'
       },
       'chapter8': {
@@ -330,7 +331,7 @@ export const STORIES: RoleStories = {
           { text: 'Hold back, gather more.', consequence: 'Safety, patience. Miss early momentum.', apply: m => ({ ...m }), nextChapter: 'end' },
           { text: 'Post openly with your name.', consequence: 'Brave, risky. Family may face heat. Fast mobilization, but enemies form quickly.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'end' }
         ],
-        imageUrl: 'https://picsum.photos/seed/child-dirty-water/600/400',
+        imageUrl: 'story-child-dirty-water',
         imageHint: 'child dirty water'
       },
       'end': {
@@ -339,7 +340,7 @@ export const STORIES: RoleStories = {
         situation: "Your initial choices have been made, and the path ahead is beginning to form.",
         story: "That night, the Student stood at their window, river glinting faintly in the moonlight. Their choices so far already shaped the path ahead. Tomorrow, ripples would grow into waves.",
         choices: [],
-        imageUrl: 'https://picsum.photos/seed/moonlit-river/600/400',
+        imageUrl: 'story-moonlit-river',
         imageHint: 'moonlit river'
       }
     }
