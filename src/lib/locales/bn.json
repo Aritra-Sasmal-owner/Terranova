@@ -1,3 +1,4 @@
+
 {
     "appName": "টেরানোভা",
     "vitalsTitle": "গুরুত্বপূর্ণ পরিসংখ্যান",
@@ -143,366 +144,368 @@
     "stories": {
         "default": {
             "start": {
-                "title": "যাত্রা শুরু",
-                "situation": "একটি নতুন গল্প শুরু হতে চলেছে। আপনার পছন্দগুলি ভবিষ্যতকে রূপ দেবে।",
-                "story": "টেরানোভাতে স্বাগতম। এই পৃথিবীর ভাগ্য আপনার হাতে। আপনার পথ বিজ্ঞতার সাথে বেছে নিন।"
+                "title": "The Journey Begins",
+                "situation": "A new story is about to unfold. Your choices will shape the future.",
+                "story": "Welcome to TerraNova. The fate of this world is in your hands. Choose your path wisely."
             }
         },
         "citizen": {
             "chapter1": {
-                "title": "এক মায়ের সংকল্প",
-                "situation": "শহরের বাতাস ধোঁয়াশায় ভরা, এবং আপনার মেয়ের ক্রমাগত কাশি ক্রমবর্ধমান দূষণের একটি ধ্রুবক অনুস্মারক।",
-                "story": "আপনি দীর্ঘ দিন পর বাড়ি ফিরে দেখেন আপনার মেয়ে আবার কাশছে, শহরের ধোঁয়াশাচ্ছন্ন আকাশ তারাগুলোকে আড়াল করে রেখেছে যা সে দেখতে চায়। তার নিষ্পাপ প্রশ্ন, 'আমরা আর তারা দেখতে পাই না কেন?', আপনার হৃদয়ে আঘাত করে। আপনি বুঝতে পারেন যে একটি স্বাস্থ্যকর পরিবেশ বিলাসিতা নয়, বরং একটি মৌলিক অধিকার। আপনাকে অবশ্যই কিছু করতে হবে। কিন্তু একজন ব্যক্তি কীভাবে একটি শহর পরিবর্তন করতে পারে?",
-                "choice1": { "text": "একটি সম্প্রদায় পরিচ্ছন্নতা অভিযান সংগঠিত করুন।", "consequence": "এটি সম্প্রদায়ের চেতনাকে উৎসাহিত করে এবং জনগণের ইচ্ছা প্রদর্শন করে। ছোট হলেও দৃশ্যমান উন্নতিগুলি বড় নীতি পরিবর্তনের জন্য গতি তৈরি করতে পারে।" },
-                "choice2": { "text": "উদ্বেগ প্রকাশ করার জন্য স্থানীয় কাউন্সিল সভায় যোগ দিন।", "consequence": "নাগরিক প্রক্রিয়ায় জড়িত হওয়া ধীর কিন্তু গণতন্ত্রের জন্য মৌলিক। আপনার অধ্যবসায় দূষণকে সরকারী এজেন্ডায় স্থান দিতে পারে।" },
-                "choice3": { "text": "একটি ব্যয়বহুল হোম এয়ার পিউরিফায়ারে বিনিয়োগ করুন।", "consequence": "এটি আপনার পরিবারের জন্য तात्ক্ষণিক উপসর্গের সমাধান করে কিন্তু মূল কারণকে উপেক্ষা করে, যা একটি উদাহরণ যে কীভাবে ব্যক্তিগত, বাজার-ভিত্তিক সমাধানগুলি কখনও কখনও সম্মিলিত পদক্ষেপকে বিলম্বিত করতে পারে।" }
+                "title": "A Mother's Resolve",
+                "situation": "The city air is thick with smog, and your daughter's persistent cough is a constant reminder of the growing pollution.",
+                "story": "You return from a long day to find your daughter coughing again, the city's hazy smog obscuring the stars she longs to see. Her innocent question, 'Why can’t we see the stars anymore?', strikes a chord. You realize that a healthy environment is not a luxury, but a basic right. You must act. But how does one person change a city?",
+                "choice1": { "text": "Organize a community cleanup drive.", "consequence": "This fosters community spirit and demonstrates public will. Visible improvements, even small ones, can build momentum for larger policy changes." },
+                "choice2": { "text": "Attend local council meetings to voice concerns.", "consequence": "Engaging with civic processes is slow but fundamental to democracy. Your persistence can put pollution on the official agenda." },
+                "choice3": { "text": "Invest in an expensive home air purifier.", "consequence": "This addresses the immediate symptom for your family but ignores the root cause, an example of how individual, market-based solutions can sometimes delay collective action." }
             },
             "chapter2": {
-                "title": "বাড়ন্ত ফাটল",
-                "situation": "একটি শহরব্যাপী খরা অঞ্চলটিকে গ্রাস করেছে, এবং দূষিত জল স্বাস্থ্য সমস্যা সৃষ্টি করছে। ছোট পদক্ষেপ অপর্যাপ্ত মনে হচ্ছে।",
-                "story": "আপনার প্রাথমিক পদক্ষেপগুলি আশার একটি ঝলক নিয়ে এসেছিল, কিন্তু এখন একটি মারাত্মক খরা আঘাত হেনেছে, যা জলবায়ু অস্থিতিশীলতার একটি স্পষ্ট লক্ষণ। জল দূষিত, এবং একজন বয়স্ক প্রতিবেশী, অসুস্থ এবং বিশুদ্ধ জল কেনার সামর্থ্যহীন, আপনাকে মুখোমুখি করে: 'সদিচ্ছা দিয়ে গ্লাস ভরে না।' এটি 'পরিবেশগত ন্যায়বিচার' ধারণাটিকে তুলে ধরে - সবচেয়ে দরিদ্ররাই প্রায়শই প্রথম এবং সবচেয়ে খারাপভাবে প্রভাবিত হয়।",
-                "choice1": { "text": "জল বিভাগে একটি প্রতিবাদ সংগঠিত করুন।", "consequence": "জনসাধারণের प्रदर्शन গণমাধ্যমের দৃষ্টি আকর্ষণ করতে পারে, যা রাজনৈতিক চাপ সৃষ্টি করতে পারে যা শান্ত তদবিরের চেয়ে বেশি কার্যকর হতে পারে।" },
-                "choice2": { "text": "সম্প্রদায়ের জন্য জল ফিল্টারের জন্য একটি তহবিল সংগ্রহ শুরু করুন।", "consequence": "এটি পারস্পরিক সাহায্যের একটি রূপ। এটি তাৎক্ষণিক ত্রাণ সরবরাহ করে তবে এটিও দেখাতে পারে যে সম্প্রদায়-নেতৃত্বাধীন সমাধানগুলি কার্যকর এবং প্রয়োজনীয়।" },
-                "choice3": { "text": "মেয়রের জন্য দূষণের উত্স নথিভুক্ত করুন।", "lockedText": "রিপোর্ট জমা দিন", "consequence": "" }
+                "title": "The Widening Cracks",
+                "situation": "A city-wide drought grips the region, and contaminated water is causing health issues. Small actions feel insufficient.",
+                "story": "Your initial actions brought a flicker of hope, but now a severe drought has hit, a clear sign of climate instability. Water is contaminated, and an elderly neighbor, sick and unable to afford clean water, confronts you: 'Good intentions don’t fill a glass.' This highlights the concept of 'environmental justice'—the poorest are often the first and worst affected.",
+                "choice1": { "text": "Organize a protest at the water department.", "consequence": "Public demonstrations can attract media attention, creating political pressure that can be more effective than quiet lobbying." },
+                "choice2": { "text": "Start a fundraiser for water filters for the community.", "consequence": "This is a form of mutual aid. It provides immediate relief but can also show that community-led solutions are viable and necessary." },
+                "choice3": { "text": "Document pollution sources for the Mayor.", "lockedText": "Submit report", "consequence": "" }
             },
             "chapter3": {
-                "title": "কণ্ঠহীনদের জন্য কণ্ঠ",
-                "situation": "আপনি একজন স্বীকৃত কর্মী হয়ে উঠেছেন, কিন্তু এখন আপনাকে একটি প্রকাশ্য বিতর্কে শক্তিশালী শিল্পপতি, মিঃ কাপুরের মুখোমুখি হতে হবে।",
-                "story": "এক বছর পরে, আপনি একজন স্বীকৃত কর্মী। জলবায়ু বিপর্যয় আরও খারাপ হওয়ার সাথে সাথে আপনার প্রভাব বাড়ছে। আপনাকে শহরের ভবিষ্যত নিয়ে একটি শক্তিশালী শিল্পপতির বিরুদ্ধে বিতর্ক করার জন্য একটি টাউন হলে আমন্ত্রণ জানানো হয়েছে যিনি तर्क করেন, 'অগ্রগতির জন্য ত্যাগ প্রয়োজন।' এটি একটি ক্লাসিক 'চাকরি বনাম পরিবেশ' বিতর্ক, যা প্রায়শই একটি মিথ্যা দ্বিধা।",
-                "choice1": { "text": "বৈজ্ঞানিক তথ্য দিয়ে শিল্পপতির মুখোমুখি হন।", "consequence": "প্রমাণ-ভিত্তিক যুক্তি ব্যবহার করে জনমতকে প্রভাবিত করা যায় এবং বিতর্কটিকে মতামতের থেকে তথ্যের বিতর্কে পরিবর্তন করা যায়।" },
-                "choice2": { "text": "একটি “সবুজ ব্যবসা” প্রণোদনা পরিকল্পনার প্রস্তাব দিন।", "consequence": "এটি আখ্যানটিকে অর্থনৈতিক সুযোগের দিকে নিয়ে যায়, যুক্তি দেয় যে টেকসইতা লাভজনক হতে পারে এবং নতুন ধরণের চাকরি তৈরি করতে পারে।" },
-                "choice3": { "text": "দুর্ভোগের ব্যক্তিগত গল্প দিয়ে শ্রোতাদের সমাবেশ করুন।", "consequence": "সংবেদনশীল আখ্যানগুলি সামাজিক পরিবর্তনের জন্য শক্তিশালী হাতিয়ার, কারণ তারা বিমূর্ত বিষয়গুলিকে ব্যক্তিগত এবং সম্পর্কিত করে তোলে।" }
+                "title": "A Voice for the Voiceless",
+                "situation": "You've become a recognized activist, but now you must confront the powerful industrialist, Mr. Kapoor, in a public debate.",
+                "story": "A year later, you're a recognized activist. As climate disasters worsen, your influence grows. You're invited to a town hall to debate the city's future against a powerful industrialist who argues, 'Progress requires sacrifice.' This is a classic 'jobs vs. environment' debate, often a false dichotomy.",
+                "choice1": { "text": "Confront the industrialist with scientific data.", "consequence": "Using evidence-based arguments can sway public opinion and reframe the debate from one of opinion to one of fact." },
+                "choice2": { "text": "Propose a “Green Business” incentive plan.", "consequence": "This shifts the narrative to one of economic opportunity, arguing that sustainability can be profitable and create new kinds of jobs." },
+                "choice3": { "text": "Rally the audience with personal stories of suffering.", "consequence": "Emotional narratives are powerful tools for social change, as they make abstract issues personal and relatable." }
             },
             "chapter4": {
-                "title": "পছন্দের উত্তরাধিকার",
-                "situation": "আপনি এখন একজন সম্মানিত নেতা। শহরের ভবিষ্যতের জন্য আপনার জীবন উৎসর্গ করার জন্য আপনি কোন চূড়ান্ত পথ বেছে নেবেন?",
-                "story": "আপনি আর শুধু একজন বাসিন্দা নন; আপনি জনগণের কণ্ঠস্বর, তৃণমূল আন্দোলন কীভাবে নেতা তৈরি করতে পারে তার একটি প্রমাণ। ধোঁয়াশাচ্ছন্ন আকাশের দিকে তাকিয়ে আপনি বুঝতে পারেন যে আপনাকে একটি চূড়ান্ত পছন্দ করতে হবে—শুধু নিজের জন্য নয়, শহরের ভবিষ্যতের জন্য। আপনি কীভাবে আপনার প্রভাবকে বাড়িয়ে তুলবেন?",
-                "choice1": { "text": "সিস্টেমের ভিতর থেকে পরিবর্তন আনতে মেয়রের জন্য প্রতিদ্বন্দ্বিতা করুন।", "consequence": "ব্যবস্থাগত নীতি পরিবর্তনের জন্য وکالت থেকে শাসনে যান, রাজনৈতিক সমঝোতার চ্যালেঞ্জ মোকাবেলা করে।" },
-                "choice2": { "text": "অন্যান্য সম্প্রদায়কে सशक्त করার জন্য একটি অলাভজনক সংস্থা তৈরি করুন।", "consequence": "স্কেলেবল, সম্প্রদায়-ভিত্তিক সমাধান তৈরিতে মনোনিবেশ করুন, স্বীকার করে যে স্থায়ী পরিবর্তন প্রায়শই তৃণমূল থেকে আসে।" },
-                "choice3": { "text": "দুর্নীতি প্রকাশ করার জন্য একজন অনুসন্ধানী সাংবাদিক হন।", "consequence": "ক্ষমতাকে জবাবদিহি করতে নিজেকে উৎসর্গ করুন, বুঝতে পারেন যে একটি মুক্ত এবং সক্রিয় প্রেস একটি কার্যকরী সমাজের ভিত্তি।" }
+                "title": "Legacy of Choice",
+                "situation": "You are now a respected leader. What final path will you choose to dedicate your life to for the city's future?",
+                "story": "You are no longer just a resident; you are a voice for the people, a testament to how grassroots movements can create leaders. Staring at the smog-choked skyline, you realize you must make a final choice—not just for yourself, but for the city's future. How will you scale your impact?",
+                "choice1": { "text": "Run for Mayor to change the system from within.", "consequence": "Move from advocacy to governance to enact systemic policy changes, facing the challenges of political compromise." },
+                "choice2": { "text": "Create a non-profit to empower other communities.", "consequence": "Focus on building scalable, community-based solutions, recognizing that lasting change often comes from the ground up." },
+                "choice3": { "text": "Become an investigative journalist to expose corruption.", "consequence": "Dedicate yourself to holding power accountable, understanding that a free and active press is a cornerstone of a functional society." }
             },
             "end": {
-                "title": "তরঙ্গের প্রভাব",
-                "situation": "একজন নাগরিক হিসাবে আপনার যাত্রা শেষ, কিন্তু একটি উন্নত বিশ্বের জন্য লড়াই চলতে থাকে।",
-                "story": "আপনি একজন উদ্বিগ্ন অভিভাবক থেকে একজন নেতা হয়ে ওঠার পথে ফিরে তাকান। আপনার পছন্দগুলি তরঙ্গ তৈরি করেছে, 'সামাজিক-বাস্তুসংস্থান মডেল' প্রদর্শন করে যেখানে ব্যক্তিগত পদক্ষেপ সম্প্রদায়কে প্রভাবিত করে, যা ফলস্বরূপ নীতিকে প্রভাবিত করতে পারে। লড়াই কখনও সত্যিই শেষ হয় না, তবে একটি নতুন চ্যালেঞ্জ অপেক্ষা করছে।"
+                "title": "The Ripple Effect",
+                "situation": "Your journey as a Citizen is over, but the fight for a better world continues.",
+                "story": "You look back at the path you’ve walked, from a concerned parent to a leader. Your choices created ripples, demonstrating the 'socio-ecological model' where individual actions influence community, which in turn can influence policy. The fight is never truly over, but a new challenge awaits."
             }
         },
         "student": {
             "prologue": {
-                "title": "আরম্ভ",
-                "situation": "একটি নতুন দিন শুরু হয়, কিন্তু কিছু একটা অন্যরকম মনে হচ্ছে।",
-                "story": "অ্যালার্ম বাজল সকাল ৬:৩০-এ। আপনি সিলিং ফ্যানের দিকে তাকিয়ে আছেন, ব্লেডগুলো হালকা শব্দ করছে। বাইরে, শহর জেগে উঠছে: দূরে হর্নের শব্দ, একজন ফেরিওয়ালা তাজা রুটির কথা বলছে, বাজারের ছাদের উপর কাক চক্কর দিচ্ছে। আজকের দিনটা অন্য যেকোনো দিনের মতোই মনে হচ্ছে... কিন্তু একটি অদ্ভুত চিন্তা ফিসফিস করে: 'আজ তুমি যা বেছে নেবে তা হয়তো স্বাভাবিকের চেয়ে বেশি গুরুত্বপূর্ণ হতে পারে।'"
+                "title": "The Beginning",
+                "situation": "A new day begins, but something feels different.",
+                "story": "The alarm buzzed at 6:30. You stare at the ceiling fan, blades squeaking faintly. Outside, the town is waking: horns in the distance, a hawker calling about fresh bread, crows circling over the market roofs. Today feels like any other… but a strange thought whispers: 'What you choose today might matter more than usual.'"
             },
             "chapter1": {
-                "title": "আয়না, আয়না",
-                "situation": "আজ সকালে নিজেকে কীভাবে দেখছেন?",
-                "story": "কলেজে যাওয়ার আগে আপনি আয়নায় নিজেকে দেখেন। আজ আপনার দিকে কে তাকিয়ে আছে?",
-                "choice1": { "text": "একজন আশাবাদী স্বপ্নদ্রষ্টা — ক্লান্ত চোখ, কিন্তু আশা জ্বলজ্বল করছে।", "consequence": "পরবর্তী সংলাপগুলি অনুপ্রেরণাদায়ক, এমনকি সাদাসিধে হতে পারে। শহরবাসী আপনার ইতিবাচকতা অনুসরণ করতে পারে, কিন্তু নিন্দুকরা আপনাকে উপেক্ষা করবে।" },
-                "choice2": { "text": "একজন বাস্তববাদী চিন্তাবিদ — নোটগুলি সুন্দরভাবে সাজানো, করণীয় তালিকা প্রস্তুত।", "consequence": "সংলাপ দক্ষতার উপর केंद्रित। কাউন্সিল এবং কর্মকর্তারা আপনাকে বেশি বিশ্বাস করে, কিন্তু আবেগের অভাব অনুভূত হয়।" },
-                "choice3": { "text": "একজন বিদ্রোহী আত্মা — আয়নার দিকে বিড়বিড় করে: “জিনিসগুলি পরিবর্তন করা দরকার।”", "consequence": "আপনি সাহসী, সংঘাতমূলক বিকল্প পান। দ্রুত প্রভাব, কিন্তু আপনি প্রতিক্রিয়া এবং উত্তেজনাপূর্ণ সম্পর্কের ঝুঁকি নেন।" },
-                "choice4": { "text": "একজন শান্তিদূত — সাবধানে চুল আঁচড়ায়, ফিসফিস করে: “আজ কোনো ঝগড়া নয়।”", "consequence": "সংলাপ সমঝোতার উপর জোর দেয়। লোকেরা আপনাকে একটি সেতু-নির্মাতা হিসাবে বিশ্বাস করে, কিন্তু পরিবর্তন ধীর গতিতে আসে।" }
+                "title": "Mirror, Mirror",
+                "situation": "How do you see yourself this morning?",
+                "story": "You look at yourself in the mirror before leaving for college. Who is staring back at you today?",
+                "choice1": { "text": "An Optimistic Dreamer — They see tired eyes, but hope glimmers.", "consequence": "Dialogue later leans inspiring, even naïve. Townsfolk may follow your positivity, but cynics dismiss you." },
+                "choice2": { "text": "A Practical Thinker — Notes stacked neatly, to-do list ready.", "consequence": "Dialogue focuses on efficiency. Council and officials trust you more, but passion feels lacking." },
+                "choice3": { "text": "A Rebel Spirit — They mutter at the mirror: “Things need to change.”", "consequence": "You gain bold, confrontational options. Faster impact, but you risk backlash and strained relations." },
+                "choice4": { "text": "A Peacemaker — They comb carefully, whisper: “No fights today.”", "consequence": "Dialogue emphasizes compromise. People trust you as a bridge-builder, but change comes slower." }
             },
             "chapter2": {
-                "title": "পারিবারিক বন্ধন",
-                "situation": "সকালের নাস্তা সাদামাটা। কথোপকথন টাকার вокругে ঘুরছে। আপনার পরিবারের শিকড় কোথায়?",
-                "story": "সকালের নাস্তা ছিল সাদামাটা: ভাজা রুটি, মশলাদার চা। একজন অভিভাবক তার ফ্যাক্টরির বিবর্ণ শার্টের বোতাম লাগাচ্ছেন; আরেকজন দোকানের কাউন্টারে জিনিসপত্র সাজিয়ে রাখছেন। টাকা পয়সার কথা কখনও আলোচনা থেকে দূরে থাকত না।",
-                "choice1": { "text": "ফ্যাক্টরি শ্রমিকের পরিবার", "consequence": "উত্তেজনা: যে জায়গাটি আপনার রুটি সরবরাহ করে সেটিই আপনার নদীকে দূষিত করে। দূষণের বিরুদ্ধে কথা বললে পারিবারিক সংঘাতের ঝুঁকি থাকে।" },
-                "choice2": { "text": "দোকানদারের পরিবার", "consequence": "দোকানের কোণায় প্লাস্টিকের প্যাকেজিংয়ের স্তূপ। সচেতনতা অভিযানগুলি পারিবারিক জীবিকার সাথে সংঘর্ষে লিপ্ত হয়।" },
-                "choice3": { "text": "কৃষকের পরিবার", "consequence": "খরা এবং মাটির সমস্যাগুলি পরিচিত। প্রকৃতি-ভিত্তিক সমাধানগুলির সাথে আপনার বিশ্বাসযোগ্যতা আছে।" },
-                "choice4": { "text": "সহায়ক পরিবার", "consequence": "বাবা-মা আপনার ধারণাগুলিকে উৎসাহিত করে, কিন্তু গ্রেড এখনও টেবিলের প্রধান বিষয়। সহজ সমর্থন, কিন্তু বাড়িতে কম নাটকীয় সংঘাত।" }
+                "title": "Family Ties",
+                "situation": "Breakfast is simple. The conversation circles back to money. What are your family's roots?",
+                "story": "Breakfast was simple: fried bread, spiced tea. One parent buttoned their faded factory shirt; another stacked goods at the shop counter. Money was never far from conversation.",
+                "choice1": { "text": "Factory Worker’s Family", "consequence": "Tension: the very place providing your bread pollutes your river. Speaking against pollution risks family conflict." },
+                "choice2": { "text": "Shopkeeper’s Family", "consequence": "Plastic packaging piles high in the shop corner. Awareness campaigns clash with family livelihood." },
+                "choice3": { "text": "Farmer’s Family", "consequence": "Drought and soil issues are familiar. You have credibility with nature-based solutions." },
+                "choice4": { "text": "Supportive Family", "consequence": "Parents cheer your ideas, but grades still rule the table. Easier support, but less dramatic conflict at home." }
             },
             "chapter3": {
-                "title": "আপনার আবেগ",
-                "situation": "আপনি কলেজের জন্য আপনার ব্যাগ প্যাক করছেন। কোন ব্যক্তিগত জিনিসটি আপনি সবসময় সাথে রাখেন?",
-                "story": "ব্যাগ প্যাক করা ছিল রুটিন: নোটবুক, কলম… এবং একটি জিনিস যা তাদের নিজেদের মতো মনে হতো।",
-                "choice1": { "text": "একটি 🎨 স্কেচবুক — আপনি পোস্টার এবং ধারণা আঁকেন।", "consequence": "প্রকল্পগুলিতে ভিজ্যুয়াল সৃজনশীলতা উপলব্ধ। আপনার শিল্প হৃদয়কে অনুপ্রাণিত করে কিন্তু அதிகாரের জন্য সংগ্রাম করে।" },
-                "choice2": { "text": "একটি 📷 ক্যামেরা/ফোন — আপনি যা অন্যরা উপেক্ষা করে তা নথিভুক্ত করেন।", "consequence": "আপনি প্রমাণ সংগ্রহ করতে পারেন। ফটোগুলি প্রচারাভিযান চালায়, কিন্তু শক্তিশালী লোকদের রাগান্বিত করতে পারে।" },
-                "choice3": { "text": "একটি 📖 জার্নাল — আপনি কবিতা, প্রবন্ধ, উদ্দীপক বক্তৃতা লেখেন।", "consequence": "শব্দ বন্ধু এবং শিক্ষকদের নাড়া দেয়। আপনার কণ্ঠ ভিড়কে একত্রিত করে কিন্তু “কঠিন প্রমাণের” অভাব থাকে।" },
-                "choice4": { "text": "একটি 💻 ল্যাপটপ — আপনি ডিজাইন, কোড বা ডিজিটাল প্রচারাভিযান চালান।", "consequence": "অনলাইন নাগাল সচেতনতা বাড়ায়। প্রযুক্তি দক্ষতা আপনাকে দ্রুত স্কেল করতে দেয়, কিন্তু বড়রা “অনলাইন গোলমাল” বলে উড়িয়ে দেয়।" }
+                "title": "Your Passion",
+                "situation": "You pack your bag for college. What is the one personal item you always carry?",
+                "story": "Packing the bag was routine: notebook, pen… and one item that felt like them.",
+                "choice1": { "text": "A 🎨 Sketchbook — You draw posters and concepts.", "consequence": "Visual creativity available in projects. Your art inspires hearts but struggles for authority." },
+                "choice2": { "text": "A 📷 Camera/Phone — You document what others ignore.", "consequence": "You can capture evidence. Photos drive campaigns, but may anger powerful people." },
+                "choice3": { "text": "A 📖 Journal — You write poetry, essays, stirring speeches.", "consequence": "Words move friends and teachers. Your voice rallies crowds but lacks “hard proof.”" },
+                "choice4": { "text": "A 💻 Laptop — You design, code, or run digital campaigns.", "consequence": "Online reach boosts awareness. Tech skills let you scale faster, but elders dismiss “online noise.”" }
             },
             "chapter4": {
-                "title": "দৈনিক পথ",
-                "situation": "জুতো বাঁধা, আপনি বেরিয়ে পড়েন। শহর জীবনে গুঞ্জন। আজ কলেজে যাওয়ার জন্য কোন পথটি বেছে নেবেন?",
-                "story": "জুতো বাঁধা, ছাত্র বাড়ি থেকে বেরোল। শহর গুঞ্জন করছিল: বাচ্চারা একটি চুপসে যাওয়া বলের পিছনে দৌড়াচ্ছে, একটি বাস হর্ন দিচ্ছে, একজন বিক্রেতা মশলা দিয়ে কাটা আম বিক্রি করছে। তারা থামল — আজ কলেজে কোন পথে যাবে?",
-                "choice1": { "text": "🚶‍♂️ নদীর পথ", "consequence": "আপনি আবর্জনা, তেলের ছোপ এবং শৈশবের সাঁতারের কথা মনে করেন। দৈনিক সংস্পর্শ পরিবেশগত জরুরিতা বাঁচিয়ে রাখে।" },
-                "choice2": { "text": "🚲 সাইকেল শর্টকাট", "consequence": "দ্রুত পৌঁছানো যায়, কিন্তু ট্র্যাফিকের ধোঁয়ায় ফুসফুস জ্বালা করে। স্ট্যামিনা তৈরি করে, কিন্তু দূষণের সাথে প্রাথমিক সাক্ষাৎ হ্রাস করে।" },
-                "choice3": { "text": "🚌 বাস যাত্রা", "consequence": "ঠাসা, গোলমাল, শোনা গুজবে পূর্ণ। আপনি শহরের মতামত সম্পর্কে অন্তর্দৃষ্টি অর্জন করেন — কে যত্ন করে, কে করে না।" },
-                "choice4": { "text": "🚙 কারপুল", "consequence": "আরামদায়ক, কিন্তু অপরাধবোধ প্রবেশ করে। প্রতিবেশীরা আপনাকে সুবিধাপ্রাপ্ত হিসাবে দেখতে পারে, গরীবদের সাথে সংযোগ স্থাপন করা কঠিন।" }
+                "title": "The Daily Route",
+                "situation": "Shoes tied, you head out. The town buzzes with life. Which route will you take to college today?",
+                "story": "Shoes tied, the Student left home. The town buzzed: kids chasing a deflated ball, a bus honking, a vendor selling cut mango with spice. They paused — which route to college today?",
+                "choice1": { "text": "The 🚶‍♂️ River Path", "consequence": "You see trash, oil slicks, and remember childhood swims. Daily exposure keeps environmental urgency alive." },
+                "choice2": { "text": "The 🚲 Bicycle Shortcut", "consequence": "Quick arrival, but lungs sting from traffic smoke. Builds stamina, but reduces early encounters with pollution." },
+                "choice3": { "text": "The 🚌 Bus Ride", "consequence": "Packed, noisy, full of overheard gossip. You gain insights into town opinions — who cares, who doesn’t." },
+                "choice4": { "text": "The 🚙 Carpool", "consequence": "Comfortable, but guilt creeps in. Neighbors may treat you as privileged, harder to connect with the poor." }
             },
             "chapter5": {
-                "title": "অ্যাসাইনমেন্ট",
-                "situation": "অধ্যাপক মেহরা সেমিস্টার প্রকল্পের ঘোষণা দেন। এটি শুধু একটি গ্রেডের জন্য নয়; এটি শহর কাউন্সিলে উপস্থাপন করা হবে।",
-                "story": "কলেজে, অধ্যাপক মেহরা উঠোনে দাঁড়িয়েছিলেন, তার চোখ তীক্ষ্ণ। “তোমাদের সেমিস্টার প্রকল্প,” তিনি বললেন, “শুধু একাডেমিক নয়। তোমরা কাউন্সিলে উপস্থাপন করবে। তোমাদের কাজ এই সম্প্রদায়ের ভবিষ্যতকে রূপ দিতে পারে।” ক্লাসে গুঞ্জন উঠল। কেউ কেউ স্নায়বিকভাবে হাসল। অন্যরা সহজ বিষয় নিয়ে ফিসফিস করল। কিন্তু ছাত্রটি জমে গেল। নদীটি তার স্মৃতিতে ভেসে উঠল। ভোরের ধোঁয়ার গন্ধ। তার পরিবারের সংগ্রামের ভার। এটি কোনো সাধারণ অ্যাসাইনমেন্ট ছিল না।",
-                "choice1": { "text": "ডেটা-প্রথম: সংখ্যা, জরিপ, পরীক্ষার উপর মনোযোগ দিন।", "consequence": "কর্তৃপক্ষ আপনাকে সম্মান করে। কাউন্সিল রুমে শক্তিশালী, কিন্তু भावनात्मकভাবে কম অনুপ্রেরণাদায়ক।" },
-                "choice2": { "text": "মানব-গল্প: সাক্ষ্য, পারিবারিক ইতিহাস, ব্যক্তিগত বিবরণ সংগ্রহ করুন।", "consequence": "লোকেরা মন খুলে কথা বলে। হৃদয়কে নাড়া দেয়, কিন্তু সন্দেহবাদীরা বলে “প্রমাণ কোথায়?”" },
-                "choice3": { "text": "সরাসরি পদক্ষেপ: এখনই একটি পরিচ্ছন্নতা/ড্রাইভ সংগঠিত করুন।", "consequence": "দ্রুত দৃশ্যমানতা, ছাত্ররা যোগ দেয়। শক্তি জাগায় কিন্তু ফ্যাক্টরি মালিকদের সাথে সদ্ভাব নষ্ট করে।" },
-                "choice4": { "text": "হাইব্রিড প্রচারাভিযান: ডেটা + গল্প মিশ্রিত করুন (ছবি, শিল্প, প্রযুক্তি)।", "consequence": "ভারসাম্যপূর্ণ, বহুমুখী শুরু। প্রচেষ্টা এবং সময় প্রয়োজন, কিন্তু সম্ভাব্য সবচেয়ে প্রভাবশালী।" },
-                "choice5": { "text": "ন্যূনতম প্রচেষ্টা: শুধু পাস করার জন্য যথেষ্ট।", "consequence": "চাপমুক্ত। আপনি सामान्य জীবনে মিলিয়ে যান। পরে অনুশোচনা আপনাকে তাড়া করে।" }
+                "title": "The Assignment",
+                "situation": "Professor Mehra announces the semester project. It's not just for a grade; it will be presented to the town council.",
+                "story": "At college, Professor Mehra stood at the courtyard, eyes sharp. “Your semester project,” she said, “is not just academic. You will present to the council. Your work can shape the future of this community.” The class buzzed. Some laughed nervously. Others whispered about easy topics. But the Student froze. The river flashed in their memory. The smell of smoke at dawn. The weight of their family’s struggle. This was no ordinary assignment.",
+                "choice1": { "text": "Data-first: Focus on numbers, surveys, tests.", "consequence": "Authority respects you. Powerful in council rooms, but less inspiring emotionally." },
+                "choice2": { "text": "Human-stories: Collect testimonies, family histories, personal accounts.", "consequence": "People open up. Moves hearts, but skeptics say “where’s the proof?”" },
+                "choice3": { "text": "Direct action: Organize a cleanup/drive right away.", "consequence": "Quick visibility, students join. Sparks energy but burns goodwill with factory owners." },
+                "choice4": { "text": "Hybrid campaign: Blend data + stories (photos, art, tech).", "consequence": "Balanced, versatile start. Requires effort and time, but potentially most impactful." },
+                "choice5": { "text": "Minimal effort: Just enough to pass.", "consequence": "Stress-free. You fade into normal life. Later regret haunts you." }
             },
             "chapter6": {
-                "title": "প্রথম তরঙ্গ",
-                "situation": "ধূসর নদীর ধারে, আপনি একটি ছেলেকে জলে একটি র‍্যাপার ফেলতে দেখেন। তার বন্ধু তাকে বকা দেয়। তারা দুজনেই আপনার দিকে ফেরে।",
-                "story": "বিকেলের রোদ পড়ছিল যখন ছাত্রটি নদীর ধারে ঘুরে বেড়াচ্ছিল। জলটি ছিল ধূসর, র‍্যাপারের টুকরো ভাসছিল। একটি ক্রিকেট টি-শার্ট পরা ছেলে একটি বল লাথি মারল; এটি কাদায় পড়ল। কাছাকাছি একজন মহিলা পাম্পে बर्तन মাজছিলেন। ছাত্রটি তার নির্বাচিত সরঞ্জামটি তুলল — ক্যামেরা, স্কেচবুক, জার্নাল বা ল্যাপটপ — এবং দৃশ্যটি ধরল। ক্লিক বা স্ক্র্যাচ বা কীস্ট্রোক একটি শপথের মতো মনে হল: এর কিছু অর্থ থাকতে হবে। হঠাৎ, সন্দীপ — ছেলেটি — নদীতে আরেকটি র‍্যাপার ফেলল। তার বন্ধু রিনা चिल्লিয়ে উঠল, “থাম! তুই কি করছিস দেখতে পাস না?” দুজনেই ছাত্রটির দিকে ফিরল।",
-                "choice1": { "text": "জোরে বকা দিন — “দূষণ বন্ধ কর!”", "consequence": "রিনা আপনাকে সম্মান করে; সন্দীপ আক্রান্ত বোধ করে। আপনি কর্মীদের মধ্যে सहयोगी পান, কিন্তু সমবয়সীদের মধ্যে শত্রু তৈরি হয়।" },
-                "choice2": { "text": "উদাহরণ দিয়ে নেতৃত্ব দিন — আবর্জনা তুলে নিন, তাদের সাহায্য করতে আমন্ত্রণ জানান।", "consequence": "তারা দ্বিধা করে, তারপর অনিচ্ছায় যোগ দেয়। শান্ত, স্থায়ী সম্মান তৈরি করে।" },
-                "choice3": { "text": "চুপচাপ নথিভুক্ত করুন — একটি ছবি তুলুন বা নোট নিন।", "consequence": "প্রমাণ সংগৃহীত। প্রচারাভিযানের জন্য দরকারী, কিন্তু পরে রাগের ঝুঁকি থাকে।" },
-                "choice4": { "text": "হাস্যরসের সাথে পরিস্থিতি হালকা করুন — मजाक করুন, হালকাভাবে জিজ্ঞাসা করুন।", "consequence": "সবাই হাসে, উত্তেজনা কমে যায়। কোনো শক্তিশালী শত্রু নেই, কিন্তু কোনো বাস্তব পরিবর্তনও নেই।" },
-                "choice5": { "text": "কর্তৃপক্ষকে ডাকুন — গার্ড রাজুকে নিয়ে আসুন।", "consequence": "দ্রুত সমাধান। বাহ্যিক শক্তির উপর নির্ভর করে; యువత स्वयं नेतृत्व করার সুযোগ হারায়।" }
+                "title": "First Ripples",
+                "situation": "By the dull gray river, you see a boy toss a wrapper into the water. His friend scolds him. They both turn to you.",
+                "story": "The afternoon sun beat down as the Student wandered by the riverside. The water was a dull gray, catching scraps of wrappers. A boy in a cricket tee kicked a ball; it bounced into the sludge. A woman scrubbed pots at the pump nearby. The Student lifted their chosen tool — camera, sketchbook, journal, or laptop — and caught the scene. The click or scratch or keystroke felt like an oath: This must mean something. Suddenly, Sandeep — the boy — tossed another wrapper into the river. His friend Rina snapped, “Stop that! Don’t you see what you’re doing?” Both turned to the Student.",
+                "choice1": { "text": "Scold loudly — “Stop polluting!”", "consequence": "Rina respects you; Sandeep feels attacked. You gain allies in activists, but enemies among peers." },
+                "choice2": { "text": "Lead by example — Pick up the trash, invite them to help.", "consequence": "They hesitate, then join reluctantly. Builds quiet, lasting respect." },
+                "choice3": { "text": "Document silently — Take a photo or note.", "consequence": "Evidence collected. Useful for campaigns, but risks anger later." },
+                "choice4": { "text": "Defuse with humor — Joke about it, ask lightly.", "consequence": "Everyone laughs, tension fades. No strong enemies, but no real change." },
+                "choice5": { "text": "Call authority — Bring the guard, Raju.", "consequence": "Quick fix. Relies on external power; youth lose chance to self-lead." }
             },
             "chapter7": {
-                "title": "পারিবারিক কথোপকথন",
-                "situation": "বাড়িতে, আপনার প্রকল্পের কাজ টেবিলে ছড়িয়ে আছে। 'তুমি এর উপর এত সময় কেন ব্যয় করছ?' তারা জিজ্ঞাসা করে।",
-                "story": "সেই রাতে, বাড়িতে ফিরে, ছাত্রটি তাদের দিনের কাজ টেবিলে বিছিয়ে দিল। ছবি। নোট। স্কেচ। কবিতার লাইন। তাদের বাবা-মা ঝুঁকে পড়লেন। “তুমি এর উপর এত সময় কেন ব্যয় করছ?” তাদের বাবা জিজ্ঞাসা করলেন, ফ্যাক্টরি থেকে ক্লান্ত। তাদের মা গর্ব এবং উদ্বেগের মধ্যে ছিঁড়ে ঠোঁট কামড়ালেন।",
-                "choice1": { "text": "কঠোরভাবে confrontation: “এই ফ্যাক্টরি আমাদের ধ্বংস করছে।”", "consequence": "বাবা-মায়ের রাগ, উচ্চস্বরে কথা। বিশ্বাস ভেঙে যায়; আপনি খোলা পারিবারিক সংঘাতের মুখোমুখি হতে পারেন।" },
-                "choice2": { "text": "নরম পদ্ধতি: প্রথমে বাড়িতে ছোটখাটো পরিবর্তনের পরামর্শ দিন।", "consequence": "বাবা-মা শোনেন, ধীরে ধীরে মাথা নাড়েন। শান্ত সমর্থনের একটি ভিত্তি তৈরি করে।" },
-                "choice3": { "text": "চুপ থাকুন: আপনার প্রকল্পের কাজ লুকিয়ে রাখুন।", "consequence": "ডিনারে শান্তি। পরিবার নিরপেক্ষ থাকে, বাড়িতে কোনো সহযোগী নেই।" },
-                "choice4": { "text": "ত্যাগের প্রস্তাব: উত্তেজনা এড়াতে অতিরিক্ত শিফটে কাজ করুন।", "consequence": "বাবা-মা কৃতজ্ঞ। আপনি ক্লান্ত হয়ে পড়েন, প্রকল্প ধীর হয়ে যায়।" },
-                "choice5": { "text": "আপনার কাজ भावनात्मकভাবে ভাগ করুন: তাদের ছবি/শিল্প/গল্প দেখান।", "consequence": "তারা متاثر হয়; বাবা ফ্যাক্টরির ভয় স্বীকার করে। পরিবার দ্বন্দ্বপূর্ণ কিন্তু জড়িত হয়ে ওঠে।" }
+                "title": "The Family Conversation",
+                "situation": "At home, your project work is spread out on the table. 'Why are you spending so much time on this?' they ask.",
+                "story": "That night, back home, the Student laid out their day’s work on the table. Photos. Notes. Sketches. Lines of poetry. Their parents leaned closer. “Why are you spending so much time on this?” their father asked, weary from the factory. Their mother bit her lip, torn between pride and worry.",
+                "choice1": { "text": "Confront harshly: “This factory is destroying us.”", "consequence": "Parent anger, raised voices. Trust breaks; you may face open family conflict." },
+                "choice2": { "text": "Gentle approach: Suggest small home changes first.", "consequence": "Parents listen, nod slowly. Builds a foundation of quiet support." },
+                "choice3": { "text": "Keep silent: Hide your project work.", "consequence": "Peace at dinner. Family stays neutral, no allies at home." },
+                "choice4": { "text": "Offer sacrifice: Work extra shifts to avoid tension.", "consequence": "Parents grateful. You burn out, project slows." },
+                "choice5": { "text": "Share your work emotionally: Show them photos/art/stories.", "consequence": "They’re moved; father confesses factory fears. Family becomes conflicted but involved." }
             },
             "chapter8": {
-                "title": "প্রথম عوامی পদক্ষেপ",
-                "situation": "পরে, আপনি আপনার ফোন স্ক্রল করছেন। কাজ করার তাগিদ অপ্রতিরোধ্য। একটি ছবি—একটি শিশু ঘোলা জল পান করছে—আপনার মনে জ্বলছে।",
-                "story": "পরে, বিছানায়, ছাত্রটি তাদের ফোন স্ক্রল করছিল। কাজ করার তাগিদ আরও শক্তিশালী হল। একটি ছবি — একটি শিশু ঘোলা জল পান করছে — তাদের মনে জ্বলছিল। তাদের কি এখন জনসমক্ষে যাওয়া উচিত, নাকি অপেক্ষা করা উচিত?",
-                "choice1": { "text": "বেনামে অনলাইনে পোস্ট করুন।", "consequence": "ঝুঁকি ছাড়াই মনোযোগ আকর্ষণ করে। আপনি আখ্যানের নিয়ন্ত্রণ হারান; গুজব ছড়িয়ে পড়ে।" },
-                "choice2": { "text": "অধ্যাপক মেহরার কাছে পাঠান।", "consequence": "তিনি আপনাকে সাবধানে গাইড করেন। প্রচারাভিযান কাঠামো লাভ করে, ধীর গতিতে।" },
-                "choice3": { "text": "স্থানীয় স্বাস্থ্যকর্মীর সাথে ভাগ করুন।", "consequence": "তৃণমূলের বিশ্বাসযোগ্যতা। আপনি স্বাস্থ্য ডেটা পান, কিন্তু কর্মীরা পরিণতির ভয় পায়।" },
-                "choice4": { "text": "পিছিয়ে থাকুন, আরও সংগ্রহ করুন।", "consequence": "নিরাপত্তা, ধৈর্য। প্রাথমিক গতি মিস করেন।" },
-                "choice5": { "text": "আপনার নাম দিয়ে খোলাখুলিভাবে পোস্ট করুন।", "consequence": "সাহসী, ঝুঁকিপূর্ণ। পরিবার চাপে পড়তে পারে। দ্রুত সংহতি, কিন্তু শত্রু দ্রুত তৈরি হয়।" }
+                "title": "First Public Step",
+                "situation": "Later, you scroll through your phone. The urge to act is overwhelming. One photo—a child sipping cloudy water—burns in your mind.",
+                "story": "Later, in bed, the Student scrolled their phone. The urge to act grew stronger. One photo — a child sipping cloudy water — burned in their mind. Should they go public now, or wait?",
+                "choice1": { "text": "Post anonymously online.", "consequence": "Sparks attention without risk. You lose narrative control; rumors spread." },
+                "choice2": { "text": "Send to Professor Mehra.", "consequence": "She guides you carefully. Campaign gains structure, slower momentum." },
+                "choice3": { "text": "Share with local health worker.", "consequence": "Grassroots credibility. You gain health data, but workers fear repercussions." },
+                "choice4": { "text": "Hold back, gather more.", "consequence": "Safety, patience. Miss early momentum." },
+                "choice5": { "text": "Post openly with your name.", "consequence": "Brave, risky. Family may face heat. Fast mobilization, but enemies form quickly." }
             },
             "end": {
-                "title": "অনেক পদক্ষেপের প্রথমটি",
-                "situation": "আপনার প্রাথমিক পছন্দগুলি করা হয়েছে, এবং সামনের পথটি তৈরি হতে শুরু করেছে।",
-                "story": "সেই রাতে, ছাত্রটি তাদের জানালার কাছে দাঁড়িয়েছিল, চাঁদের আলোয় নদীটি হালকাভাবে জ্বলজ্বল করছিল। তাদের এখন পর্যন্ত করা পছন্দগুলি ইতিমধ্যেই সামনের পথটিকে আকার দিয়েছে। আগামীকাল, তরঙ্গগুলি ঢেউয়ে পরিণত হবে।"
+                "title": "The First of Many Steps",
+                "situation": "Your initial choices have been made, and the path ahead is beginning to form.",
+                "story": "That night, the Student stood at their window, river glinting faintly in the moonlight. Their choices so far already shaped the path ahead. Tomorrow, ripples would grow into waves."
             }
         },
         "farmer": {
             "chapter1": {
-                "title": "ফাটা মাটি",
-                "situation": "খরা আপনার জমি ধ্বংস করেছে, এবং একজন ঠিকাদার একটি নতুন কারখানার জন্য এটি কেনার প্রস্তাব দিয়েছে, যা আপনার ঐতিহ্য এবং বেঁচে থাকার মধ্যে একটি পছন্দ উপস্থাপন করে।",
-                "story": "মাটি ফেটে গেছে, বৃষ্টি হয়নি, এবং আপনি ঋণে ডুবে আছেন। একজন ঠিকাদার একটি কারখানার জন্য আপনার পৈতৃক জমি কিনতে চায়, যা আপনার ঋণ পরিশোধ করতে এবং শহরে চলে যাওয়ার জন্য যথেষ্ট টাকা দেবে। এটি আপনার পরিবারের ইতিহাস এবং এর ভবিষ্যতের মধ্যে একটি পছন্দ।",
-                "choice1": { "text": "জমি বিক্রি করে শহরে চলে যান।", "consequence": "আপনার ঋণ পরিশোধ হয়ে যায়, কিন্তু আপনি আপনার জীবনধারা হারান।" },
-                "choice2": { "text": "খরা-প্রতিরোধী ফসল এবং প্রযুক্তিতে বিনিয়োগ করুন।", "consequence": "একটি বিশাল আর্থিক ঝুঁকি যা আপনার খামার বাঁচাতে পারে বা আপনাকে完全 बर्बाद করে দিতে পারে।" },
-                "choice3": { "text": "বন উজাড়ের বিরুদ্ধে প্রতিবাদ করার জন্য কৃষকদের সংগঠিত করুন।", "consequence": "আপনি আপনার অঞ্চলের জলের উত্সের জন্য লড়াই করেন, শক্তিশালী স্বার্থের বিরোধিতা করে।" }
+                "title": "The Cracked Earth",
+                "situation": "Drought has ravaged your land, and a contractor offers to buy it for a new factory, presenting a choice between your heritage and survival.",
+                "story": "The earth is cracked, the rains have failed, and you are deep in debt. A contractor wants to buy your ancestral land for a factory, offering enough money to clear your debts and move to the city. It's a choice between your family's history and its future.",
+                "choice1": { "text": "Sell the land and move to the city.", "consequence": "Your debt is cleared, but you lose your way of life." },
+                "choice2": { "text": "Invest in drought-resistant crops and tech.", "consequence": "A huge financial risk that could save your farm or ruin you completely." },
+                "choice3": { "text": "Organize farmers to protest deforestation.", "consequence": "You fight for your region’s water source, opposing powerful interests." }
             },
             "chapter2_city": {
-                "title": "কংক্রিটের জঙ্গল",
-                "situation": "কয়েক বছর পরে শহরে, টাকা শেষ। আপনি একজন দিনমজুর হিসাবে কাজ করেন, এবং আপনার পুরানো জমিতে কারখানাটি একটি বড় দূষণকারী।",
-                "story": "পাঁচ বছর পরে, শহরটি একটি কংক্রিটের গোলকধাঁধা। টাকা শেষ হয়ে গেছে, এবং আপনি একজন দিনমজুর হিসাবে কাজ করেন। আপনার পুরানো জমিতে কারখানাটি বাতাস দূষিত করে, এবং আপনার নাতি-নাতনিদের পরিচিত কাশি হচ্ছে।",
-                "choice1": { "text": "শিল্পপতির বিরুদ্ধে একটি মামলায় যোগ দিন।", "consequence": "ন্যায়বিচার এবং ক্ষতিপূরণের জন্য একটি দীর্ঘ আইনি লড়াই।" },
-                "choice2": { "text": "আপনার পুরানো জমিতে কারখানায় কাজ খুঁজুন।", "consequence": "বিদ্রূপটি তিক্ত, কিন্তু বেতন স্থির। আপনি মেশিনের একটি অংশে পরিণত হন।" }
+                "title": "Concrete Jungle",
+                "situation": "Years later in the city, the money is gone. You work as a day laborer, and the factory on your old land is a major polluter.",
+                "story": "Five years later, the city is a concrete maze. The money is gone, and you work as a day laborer. The factory on your old land pollutes the air, and your grandchildren are developing familiar coughs.",
+                "choice1": { "text": "Join a lawsuit against the Industrialist.", "consequence": "A long legal battle for justice and compensation." },
+                "choice2": { "text": "Find work in the factory on your old land.", "consequence": "The irony is bitter, but the pay is steady. You become a cog in the machine." }
             },
             "chapter2_tech": {
-                "title": "অসম্ভাব্য ফসল",
-                "situation": "আপনার জুয়া কাজে দিয়েছে। মেয়র আপনার পদ্ধতিগুলিতে ভর্তুকি দিতে চান, কিন্তু এর অর্থ হল বন উজাড়কারী শিল্পপতির সাথে অংশীদারিত্ব করা।",
-                "story": "দুই বছর পরে, আপনার জুয়া কাজ করেছে। আপনার খামারটি সমৃদ্ধ। মেয়র সমগ্র অঞ্চলে আপনার পদ্ধতিগুলিতে ভর্তুকি দিতে চান, কিন্তু এর অর্থ মিঃ কাপুরের কর্পোরেশনের সাথে অংশীদারিত্ব করা।",
-                "choice1": { "text": "অংশীদারিত্ব গ্রহণ করুন।", "consequence": "আপনার পদ্ধতিগুলি ছড়িয়ে পড়ে, কিন্তু আপনি শিল্পপতিকে শক্তিশালী করেন।" },
-                "choice2": { "text": "প্রত্যাখ্যান করুন এবং অন্যান্য কৃষকদের নিজে শেখান।", "consequence": "একটি ধীর, ছোট প্রভাব, কিন্তু কর্পোরেট নিয়ন্ত্রণ থেকে মুক্ত।" }
+                "title": "The Unlikely Harvest",
+                "situation": "Your gamble paid off. The Mayor wants to subsidize your methods, but it means partnering with the very industrialist clearing forests.",
+                "story": "Two years later, your gamble worked. Your farm is thriving. The Mayor wants to subsidize your methods across the region, but it means partnering with Mr. Kapoor's corporation.",
+                "choice1": { "text": "Accept the partnership.", "consequence": "Your methods spread, but you empower the Industrialist." },
+                "choice2": { "text": "Decline and teach other farmers yourself.", "consequence": "A slower, smaller impact, but free from corporate control." }
             },
             "chapter2_protest": {
-                "title": "অবাধ্যতার মূল্য",
-                "situation": "প্রতিবাদগুলি বলপ্রয়োগের সাথে सामना করা হয়, এবং আপনার ছেলেকে গ্রেপ্তার করা হয়। আপনাকে কারণ এবং আপনার পরিবারের মধ্যে বেছে নিতে হবে।",
-                "story": "প্রতিবাদগুলি বলপ্রয়োগের সাথে सामना করা হয়, মেয়র দ্বারা অবৈধ ঘোষণা করা হয়। আপনার ছেলেকে গ্রেপ্তার করা হয়। আপনি কি জঙ্গলের জন্য লড়াই চালিয়ে যাবেন, নাকি তার মুক্তির জন্য হাল ছেড়ে দেবেন?",
-                "choice1": { "text": "আপনার ছেলের জন্য লড়াই ছেড়ে দিন।", "consequence": "আপনার ছেলে মুক্তি পায়, কিন্তু জঙ্গল এবং আপনার সম্প্রদায়ের আত্মা ভেঙে যায়।" },
-                "choice2": { "text": "আপনার ছেলের গ্রেপ্তারকে জাতীয় মনোযোগ আকর্ষণ করতে ব্যবহার করুন।", "consequence": "একটি এনজিও জড়িত হয়, কিন্তু আপনার ছেলে গুরুতর অভিযোগের মুখোমুখি হতে পারে।" }
+                "title": "The Price of Defiance",
+                "situation": "The protests are met with force, and your son is arrested. You must choose between the cause and your family.",
+                "story": "The protests are met with force, declared illegal by the Mayor. Your son is arrested. Do you continue the fight for the forest, or give up to secure his release?",
+                "choice1": { "text": "Give up the fight for your son.", "consequence": "Your son is released, but the forest and your community’s spirit are broken." },
+                "choice2": { "text": "Use your son’s arrest to attract national attention.", "consequence": "An NGO gets involved, but your son could face serious charges." }
             },
             "end": {
-                "title": "ভবিষ্যতের বীজ",
-                "situation": "একজন কৃষক হিসাবে আপনার যাত্রা শেষ হয়েছে, যা আপনাকে বেঁচে থাকার আসল অর্থ নিয়ে ভাবতে বাধ্য করেছে।",
-                "story": "ধুলো থিতু হয়েছে। আপনার খামার, বা এর স্মৃতি, আপনার পছন্দের একটি প্রমাণ। আপনি একটি কঠিন সত্য নিয়ে ভাবেন: একটি ভাঙা दुनियाয় মানিয়ে নেওয়া কি ভাল, নাকি যে دنیا হওয়া উচিত তার জন্য লড়াই করা, এমনকি যদি এর জন্য আপনাকে সবকিছু হারাতে হয়?"
+                "title": "Seeds of the Future",
+                "situation": "Your journey as a farmer has ended, leaving you to ponder the true meaning of survival.",
+                "story": "The dust has settled. Your farm, or its memory, is a testament to your choices. You ponder a difficult truth: Is it better to adapt to a broken world, or to fight for the world that should be, even if it costs you everything?"
             }
         },
         "industrialist": {
             "chapter1": {
-                "title": "অগ্রগতির মূল্য",
-                "situation": "একটি দূষণ কেলেঙ্কারি আপনার কোম্পানিকে প্রকাশ করেছে, শেয়ারের দাম কমিয়েছে এবং জনমত আপনার বিরুদ্ধে ঘুরিয়েছে। এমনকি আপনার ছেলেও আপনার উত্তরাধিকার নিয়ে প্রশ্ন তোলে।",
-                "story": "আপনি আপনার পентহাউসে দাঁড়িয়ে শহরের দিকে তাকিয়ে আছেন। আপনার কারখানার দূষণ নিয়ে একটি এক্সপোজ আপনার স্টক মূল্যকে ধসিয়ে দিয়েছে। প্রতিবাদকারীরা বাইরে, এবং আপনার নিজের ছেলেই জিজ্ঞাসা করে, 'বাবা, আমরা কি খারাপ লোক?' আপনি একটি চৌরাস্তায় দাঁড়িয়ে আছেন।",
-                "choice1": { "text": "আপনার ভাবমূর্তি \"সবুজ\" করার জন্য একটি PR প্রচারাভিযান চালু করুন।", "consequence": "কিছুই পরিবর্তন না করে চটকদার বিজ্ঞাপন দিয়ে সময় কিনুন।" },
-                "choice2": { "text": "অত্যাধুনিক সবুজ প্রযুক্তিতে প্রচুর বিনিয়োগ করুন।", "consequence": "অত্যন্ত ব্যয়বহুল, কিন্তু এটি আপনার কোম্পানিকে সত্যিকারের নেতা করে তুলতে পারে।" },
-                "choice3": { "text": "প্রতিবাদ দমন করুন এবং মিডিয়াকে চুপ করিয়ে দিন।", "consequence": "একটি নৃশংস, কার্যকর স্বল্পমেয়াদী সমাধান যা বিপজ্জনক শত্রু তৈরি করে।" }
+                "title": "The Price of Progress",
+                "situation": "A pollution scandal has exposed your company, tanking share prices and turning public opinion against you. Even your son questions your legacy.",
+                "story": "You stand in your penthouse, looking down on the city. An exposé on your factories' pollution has just crashed your stock prices. Protesters are outside, and your own son asks, 'Dad, are we the bad guys?' You are at a crossroads.",
+                "choice1": { "text": "Launch a PR campaign to \"greenwash\" your image.", "consequence": "Buy time with slick ads while changing nothing." },
+                "choice2": { "text": "Invest heavily in cutting-edge green technology.", "consequence": "Hugely expensive, but it could make your company a true leader." },
+                "choice3": { "text": "Crush the protests and silence the media.", "consequence": "A brutal, effective short-term solution that makes dangerous enemies." }
             },
             "chapter2_greenwash": {
-                "title": "সোনালী খাঁচা",
-                "situation": "আপনার সবুজ ধোলাই সফল হয়েছিল। এখন, মেয়র একটি অтро উপকূলীয় এলাকায় একটি নতুন কারখানার জন্য কর ছাড়ের প্রস্তাব দিয়েছেন।",
-                "story": "সবুজ ধোলাই কাজ করেছে। এখন, মেয়র একটি ভঙ্গুর ম্যানগ্রোভ ইকোসিস্টেমে একটি নতুন কারখানার জন্য বিশাল কর ছাড়ের প্রস্তাব দিচ্ছেন। এটি সম্প্রসারণের জন্য একটি সোনালী সুযোগ।",
-                "choice1": { "text": "গ্রহণ করুন, কিন্তু একটি সহায়ক সংস্থার মাধ্যমে গোপনে নির্মাণ করুন।", "consequence": "মুনাফা আকাশচুম্বী, কিন্তু পরিবেশগত ক্ষতি একটি টিকিং টাইম বোমা।" },
-                "choice2": { "text": "পরিবেশগত প্রতিশ্রুতি উল্লেখ করে প্রকাশ্যে প্রত্যাখ্যান করুন।", "consequence": "আপনার ব্র্যান্ড বিশ্বস্ত হয়ে ওঠে, কিন্তু আপনি একটি বিশাল আর্থিক সুযোগ হারান।" }
+                "title": "The Gilded Cage",
+                "situation": "Your greenwashing was a success. Now, the Mayor offers tax breaks for a new factory in a pristine coastal area.",
+                "story": "The greenwashing worked. Now, the Mayor is offering massive tax breaks for a new factory in a fragile mangrove ecosystem. It's a golden opportunity for expansion.",
+                "choice1": { "text": "Accept, but build secretly through a subsidiary.", "consequence": "Profits skyrocket, but the environmental damage is a ticking time bomb." },
+                "choice2": { "text": "Publicly decline, citing environmental commitment.", "consequence": "Your brand becomes trusted, but you miss a massive financial opportunity." }
             },
             "chapter2_greentech": {
-                "title": "একটি অসম্ভাব্য জোট",
-                "situation": "আপনার সবুজ রূপান্তর বেদনাদায়ক, কিন্তু একজন দূরদর্শী বিজ্ঞানী একটি বিপ্লবী কার্বন-নেতিবাচক উপাদান বিকাশের জন্য একটি অংশীদারিত্বের প্রস্তাব দিয়েছেন। এর জন্য নিয়ন্ত্রণ ভাগ করে নেওয়া প্রয়োজন।",
-                "story": "সবুজ রূপান্তর বেদনাদায়ক, ছাঁটাই জনসাধারণের মধ্যে ক্রোধ সৃষ্টি করছে। কিন্তু আপনার নতুন সবুজ সিমেন্ট একজন বিজ্ঞানী, ডঃ রাওকে আকর্ষণ করে। তিনি একটি বিশ্ব-পরিবর্তনকারী উপাদানের উপর একটি অংশীদারিত্বের প্রস্তাব দেন, কিন্তু এর জন্য আপনাকে পেটেন্ট এবং নিয়ন্ত্রণ ভাগ করে নিতে হবে।",
-                "choice1": { "text": "বিজ্ঞানীর সাথে একটি উন্মুক্ত অংশীদারিত্ব গঠন করুন।", "consequence": "একসাথে, আপনারা একটি বিশ্ব-পরিবর্তনকারী প্রযুক্তি তৈরি করেন। আপনার কোম্পানি আশার প্রতীক হয়ে ওঠে।" },
-                "choice2": { "text": "তার গবেষণা অধিগ্রহণ করার এবং এটি ইন-হাউস বিকাশ করার চেষ্টা করুন।", "consequence": "আপনি নিয়ন্ত্রণ বজায় রাখেন, কিন্তু প্রযুক্তিটি বছরের পর বছর আইনি লড়াইয়ে আটকে যায়।" }
+                "title": "An Unlikely Alliance",
+                "situation": "Your green transition is painful, but a visionary scientist proposes a partnership to develop a revolutionary carbon-negative material. It requires sharing control.",
+                "story": "The green transition is painful, with layoffs causing public anger. But your new green cement attracts a scientist, Dr. Rao. She proposes a partnership on a world-changing material, but it would require you to share patents and control.",
+                "choice1": { "text": "Form an open partnership with the Scientist.", "consequence": "Together, you create a world-changing technology. Your company becomes a symbol of hope." },
+                "choice2": { "text": "Try to acquire her research and develop it in-house.", "consequence": "You maintain control, but the technology gets locked in legal battles for years." }
             },
             "chapter2_crush": {
-                "title": "পাইরিক বিজয়",
-                "situation": "আপনি আপনার সমালোচকদের চুপ করিয়ে দিয়েছেন, কিন্তু শহরের স্বাস্থ্য হ্রাস পাচ্ছে, এবং একটি ভূগর্ভস্থ নাশকতা আন্দোলন বাড়ছে।",
-                "story": "আপনি আপনার সমালোচকদের চুপ করিয়ে দিয়েছেন, কিন্তু স্বাস্থ্যসেবা খরচ আকাশচুম্বী হয়েছে। একজন কর্মী ভূগর্ভস্থ হয়ে গেছে, আপনার কারখানাগুলির বিরুদ্ধে নাশকতামূলক কাজ সংগঠিত করছে। আপনার নিরাপত্তা প্রধান একটি কঠোর দমন-পীড়নের পরামর্শ দিয়েছেন।",
-                "choice1": { "text": "দমন-পীড়নের অনুমোদন দিন।", "consequence": "নাশকতা বন্ধ হয়ে যায়, কিন্তু আপনার হাতে রক্ত লেগে যায়। শহরটি একটি পুলিশ রাষ্ট্রে পরিণত হয়।" },
-                "choice2": { "text": "আপস করার জন্য কর্মী নেতার সাথে গোপনে দেখা করুন।", "consequence": "দুর্বলতার একটি চিহ্ন, কিন্তু এটি আরও সহিংসতা রোধ করতে পারে।" }
+                "title": "The Pyrrhic Victory",
+                "situation": "You've silenced your critics, but the city's health is declining, and an underground sabotage movement is growing.",
+                "story": "You've silenced your critics, but healthcare costs have skyrocketed. An activist has gone underground, organizing acts of sabotage against your factories. Your head of security suggests a harsh crackdown.",
+                "choice1": { "text": "Authorize the crackdown.", "consequence": "The sabotage stops, but you have blood on your hands. The city becomes a police state." },
+                "choice2": { "text": "Secretly meet with the activist leader to compromise.", "consequence": "A sign of weakness, but it might prevent further violence." }
             },
             "end": {
-                "title": "সবচেয়ে উঁচু টাওয়ার",
-                "situation": "আপনার সাম্রাজ্য আপনার উচ্চাকাঙ্ক্ষার একটি স্মৃতিস্তম্ভ, কিন্তু আপনি যে ভবিষ্যত তৈরি করেছেন তার আসল মূল্য কী?",
-                "story": "আপনার সাম্রাজ্য আপনার উচ্চাকাঙ্ক্ষার একটি স্মৃতিস্তম্ভ হিসাবে দাঁড়িয়ে আছে। আপনি আপনার পентহাউস থেকে বাইরে তাকানোর সময়, আপনাকে একটি প্রশ্ন দিয়ে ছেড়ে দেওয়া হয় যা আপনার উত্তরাধিকারকে সংজ্ঞায়িত করে: 'অগ্রগতি' কি সত্যিই অগ্রগতি যদি এটি একটি ভাঙা বিশ্বকে পিছনে ফেলে যায়?"
+                "title": "The Tallest Tower",
+                "situation": "Your empire is a monument to your ambition, but what is the true cost of the future you have built?",
+                "story": "Your empire stands as a monument to your ambition. As you look out from your penthouse, you are left with a question that defines your legacy: Is 'progress' truly progress if it leaves a fractured world in its wake?"
             }
         },
         "mayor": {
             "chapter1": {
-                "title": "জলের পরীক্ষা",
-                "situation": "একটি বিধ্বংসী ঘূর্ণিঝড় আপনার শহরকে ধ্বংস করে দিয়েছে। আপনাকে দ্রুত শিল্প পুনর্গঠন এবং ধীর, টেকসই সবুজ অবকাঠামোর মধ্যে বেছে নিতে হবে।",
-                "story": "আপনি একটি ঘূর্ণিঝড়ের পরে আপনার শহরের ধ্বংসস্তূপের মধ্যে দাঁড়িয়ে আছেন। ত্রাণ শিবিরগুলি উপচে পড়ছে। আপনাকে পুনর্গঠন করতে হবে, কিন্তু কীভাবে? শিল্পপতি নতুন কারখানার জন্য চাপ দিচ্ছেন, যখন পরিবেশবাদীরা উপকূলীয় ম্যানগ্রোভ পুনরুদ্ধারের জন্য অনুরোধ করছেন যা ঝড়ের প্রভাব কমাতে পারত।",
-                "choice1": { "text": "শিল্প পুনর্গঠনকে অগ্রাধিকার দিন।", "consequence": "চাকরি দ্রুত ফিরে আসে, কিন্তু শহরটি آسیب پذیر এবং দূষিত থেকে যায়।" },
-                "choice2": { "text": "সবুজ অবকাঠামোতে বিনিয়োগ করুন।", "consequence": "ধীর এবং ব্যয়বহুল, কিন্তু শহরকে ভবিষ্যতের জন্য স্থিতিস্থাপক করে তোলে।" },
-                "choice3": { "text": "উভয়ের মধ্যে ভারসাম্য বজায় রাখার চেষ্টা করুন।", "consequence": "আপনি সম্পদকে পাতলা করে ছড়িয়ে দেন, কাউকেই খুশি করতে পারেন না এবং ধীর অগ্রগতি করেন।" }
+                "title": "Trial by Water",
+                "situation": "A devastating cyclone has left your city in ruins. You must choose between rapid industrial rebuilding and slower, sustainable green infrastructure.",
+                "story": "You stand amidst the wreckage of your city after a cyclone. Relief camps are overflowing. You must rebuild, but how? The industrialist pushes for new factories, while environmentalists plead for restoring the coastal mangroves that could have lessened the storm's impact.",
+                "choice1": { "text": "Prioritize industrial rebuilding.", "consequence": "Jobs return quickly, but the city remains vulnerable and polluted." },
+                "choice2": { "text": "Invest in green infrastructure.", "consequence": "Slow and expensive, but makes the city resilient for the future." },
+                "choice3": { "text": "Attempt a balance of both.", "consequence": "You spread resources thin, pleasing no one and making slow progress." }
             },
             "chapter2_industrial": {
-                "title": "আসন্ন ঝড়",
-                "situation": "অর্থনীতি तेजी পাচ্ছে, কিন্তু বাতাস বিষাক্ত, এবং একটি আরও শক্তিশালী ঘূর্ণিঝড় আপনার নতুন শিল্প অঞ্চলে আঘাত হানার পূর্বাভাস দেওয়া হয়েছে।",
-                "story": "শহরের অর্থনীতি গর্জন করছে, কিন্তু বাতাস ধোঁয়ায় ঘন। একজন বিজ্ঞানী আপনাকে সতর্ক করেছেন যে আরেকটি, আরও শক্তিশালী, ঘূর্ণিঝড় নতুন শিল্প অঞ্চলে আঘাত হানার পূর্বাভাস দেওয়া হয়েছে। সরিয়ে নেওয়া একটি রাজনৈতিক বিপর্যয় হবে।",
-                "choice1": { "text": "একটি বাধ্যতামূলক সরিয়ে নেওয়ার আদেশ জারি করুন।", "consequence": "আপনি হাজার হাজার জীবন বাঁচান, কিন্তু অর্থনৈতিক ক্ষতি বিপর্যয়কর। আপনার রাজনৈতিক কর্মজীবন সম্ভবত শেষ।" },
-                "choice2": { "text": "ঝুঁকি কমিয়ে দেখান এবং কাঠামো শক্তিশালী করুন।", "consequence": "আপনি আতঙ্ক এড়ান। যদি ঝড়টি মিস করে, আপনি একজন নায়ক। যদি না হয়, परिणाम অচিন্তনীয়।" }
+                "title": "The Coming Storm",
+                "situation": "The economy is booming, but the air is toxic, and an even stronger cyclone is predicted to hit your new industrial zone.",
+                "story": "The city's economy is roaring, but the air is thick with smog. A scientist warns you that another, even stronger, cyclone is forecast to hit the new industrial zone. Evacuating would be a political disaster.",
+                "choice1": { "text": "Issue a mandatory evacuation order.", "consequence": "You save thousands of lives, but the economic damage is catastrophic. Your political career is likely over." },
+                "choice2": { "text": "Downplay the risk and reinforce structures.", "consequence": "You avoid panic. If the storm misses, you are a hero. If not, the consequences are unthinkable." }
             },
             "end_gamble": {
-                "title": "হিসাব-নিকাশ",
-                "situation": "ঝড় আঘাত হেনেছে। শহরটি опустошена। আপনি अपमानিত।",
-                "story": "ঝড়টি অচিন্তনীয় ক্রোধের সাথে আঘাত হানে। নতুন কারখানাগুলি ছিঁড়ে টুকরো টুকরো হয়ে যায়, এবং মৃতের সংখ্যা चौंकाने वाला। আপনি অপমানিত। এর পরে, পুনরুদ্ধারের নেতৃত্ব দেওয়ার জন্য একটি আশ্চর্যজনক شخصیت আবির্ভূত হয়: একজন নাগরিক কর্মী যিনি কারখানাগুলির বিরুদ্ধে প্রতিবাদ করছিলেন।",
-                "choice1": { "text": "জনসমক্ষে ক্ষমা চান এবং কর্মীর নেতৃত্বকে সমর্থন করুন।", "consequence": "একটি নম্র কাজ, কিন্তু এটি শহরকে নিরাময় করতে সাহায্য করে। আপনি পদত্যাগ করেন, আপনার উত্তরাধিকার কলঙ্কিত, কিন্তু আপনি শেষ একটি সঠিক কাজ করেছেন।" },
-                "choice2": { "text": "লজ্জায় শহর থেকে পালিয়ে যান।", "consequence": "আপনি পরিণাম থেকে পালিয়ে যান, কিন্তু শহরটি বিশৃঙ্খলায় ডুবে যায়।" }
+                "title": "Reckoning",
+                "situation": "The storm hit. The city is devastated. You are disgraced.",
+                "story": "The storm hits with unimaginable fury. The new factories are torn to shreds, and the death toll is staggering. You are disgraced. In the aftermath, a surprising figure emerges to help lead the recovery: a citizen activist who had been protesting the factories all along.",
+                "choice1": { "text": "Publicly apologize and support the activist's leadership.", "consequence": "A humbling act, but it helps the city heal. You step down, your legacy tarnished, but you have done one last right thing." },
+                "choice2": { "text": "Flee the city in shame.", "consequence": "You escape the consequences, but the city descends into chaos." }
             },
             "chapter2_green": {
-                "title": "সবুজ প্যারাডক্স",
-                "situation": "আপনার শহরটি টেকসইতার একটি মডেল, কিন্তু যুবকদের মধ্যে উচ্চ বেকারত্ব সামাজিক অস্থিরতা তৈরি করেছে।",
-                "story": "পাঁচ বছর পরে, আপনার শহরটি টেকসইতার জন্য একটি বিশ্বব্যাপী মডেল। যাইহোক, 'ধীর' অর্থনীতি যুবকদের মধ্যে উচ্চ বেকারত্বের দিকে পরিচালিত করেছে। একজন ছাত্র কর্মী এই যুক্তি দিয়ে জনপ্রিয়তা অর্জন করছে যে আপনার নীতিগুলি সুযোগকে দমিয়ে দিয়েছে।",
-                "choice1": { "text": "স্টার্টআপগুলির জন্য একটি \"সবুজ চাকরি\" উদ্যোগ চালু করুন।", "consequence": "আপনি নতুন সুযোগ তৈরি করেন, প্রমাণ করেন যে টেকসইতা এবং অর্থনীতি একসাথে চলতে পারে।" },
-                "choice2": { "text": "আপনার দীর্ঘমেয়াদী दृष्टि সঠিক বিশ্বাস করে সমালোচনা উপেক্ষা করুন।", "consequence": "আপনি আপনার কোর্স বজায় রাখেন, কিন্তু আপনার শহরে একটি প্রজন্মের বিভাজন দেখা দেয়।" }
+                "title": "The Green Paradox",
+                "situation": "Your city is a model of sustainability, but high unemployment among the youth has created social unrest.",
+                "story": "Five years later, your city is a global model for sustainability. However, the 'slow' economy has led to high youth unemployment. A student activist is gaining popularity by arguing your policies have stifled opportunity.",
+                "choice1": { "text": "Launch a \"Green Jobs\" initiative for startups.", "consequence": "You create new opportunities, proving sustainability and economy can coexist." },
+                "choice2": { "text": "Ignore the criticism, believing your long-term vision is correct.", "consequence": "You maintain your course, but a generational divide appears in your city." }
             },
             "chapter2_balanced": {
-                "title": "বিশ্বব্যাপী চুক্তি",
-                "situation": "আপনার শহরটি আপসের একটি শহর। এখন, আপনাকে সিদ্ধান্ত নিতে হবে যে একটি বিশ্বব্যাপী কার্বন কর চুক্তি স্বাক্ষর করবেন কিনা যা আপনার অবশিষ্ট শিল্পগুলিকে ক্ষতিগ্রস্ত করবে।",
-                "story": "তিন বছর পরে, আপনার শহরটি আপসের একটি শহর। একজন বিশ্ব নেতা একটি বিশ্বব্যাপী কার্বন কর চুক্তির প্রস্তাব দিয়েছেন। এটিতে স্বাক্ষর করলে আপনার অবশিষ্ট শিল্পগুলিকে পরিষ্কার করতে বা বন্ধ করতে বাধ্য করা হবে। প্রত্যাখ্যান করলে আপনার শহর বিচ্ছিন্ন হয়ে যাবে।",
-                "choice1": { "text": "চুক্তি স্বাক্ষর করুন এবং একটি সম্পূর্ণ সবুজ অর্থনীতি গ্রহণ করুন।", "consequence": "তাৎক্ষণিক অর্থনৈতিক প্রতিক্রিয়া সহ একটি সাহসী, ঝুঁকিপূর্ণ পদক্ষেপ কিন্তু দীর্ঘমেয়াদী লাভ।" },
-                "choice2": { "text": "স্থানীয় শিল্প রক্ষা করে স্বাক্ষর করতে অস্বীকার করুন।", "consequence": "আপনি একজন স্থানীয় নায়ক হয়ে ওঠেন কিন্তু আপনার শহর একটি 'দূষণ আশ্রয়' হয়ে যায়।" }
+                "title": "The Global Compact",
+                "situation": "Your city is one of compromises. Now, you must decide whether to sign a global carbon tax treaty that would hurt your remaining industries.",
+                "story": "Three years later, your city is a city of compromises. A Global Leader proposes a worldwide carbon tax treaty. Signing it would force your remaining industries to clean up or shut down. Refusing would isolate your city.",
+                "choice1": { "text": "Sign the treaty and embrace a fully green economy.", "consequence": "A bold, risky move with immediate economic backlash but long-term gains." },
+                "choice2": { "text": "Refuse to sign, protecting local industries.", "consequence": "You become a local hero but your city becomes a 'pollution haven'." }
             },
             "end": {
-                "title": "সম্ভবের শিল্প",
-                "situation": "বছরের পর বছর ধরে স্বার্থের ভারসাম্য বজায় রাখা আপনার এবং শহরের উপর তার চিহ্ন রেখে গেছে।",
-                "story": "বছরের পর বছর ধরে স্বার্থের ভারসাম্য বজায় রাখা তার চিহ্ন রেখে গেছে। আপনি যখন স্কাইলাইনের দিকে তাকান—ধোঁয়াশা এবং সবুজ ছাদের একটি প্যাচওয়ার্ক—আপনাকে নিজেকে জিজ্ঞাসা করতে হবে: নেতৃত্ব কি আপসের শিল্প, নাকি আপস শুধু ব্যর্থ হওয়ার একটি ধীর উপায়?"
+                "title": "The Art of the Possible",
+                "situation": "Years of balancing interests have left their mark on you and the city.",
+                "story": "Years of balancing interests have left their mark. As you look over the skyline—a patchwork of smokestacks and green roofs—you must ask yourself: Is leadership the art of compromise, or is compromise just a slower way to fail?"
             }
         },
         "scientist": {
             "chapter1": {
-                "title": "সাফল্য",
-                "situation": "আপনার ল্যাব একটি বিপ্লবী কার্বন ক্যাপচার পদ্ধতি তৈরি করেছে। একটি কর্পোরেশন এটি একচেটিয়া করতে চায়, যখন একজন পরিবেশবাদী এটি উন্মুক্ত-উৎস চান।",
-                "story": "এক গভীর রাতে, আপনি এটি দেখেন। একটি সাফল্য। একটি নতুন, সস্তা কার্বন ক্যাপচার পদ্ধতি। আপনাকে অর্থায়নকারী কর্পোরেশন পেটেন্ট কিনে এটি একচেটিয়া করতে চায়। একজন পরিবেশবাদী মানবতার ভালোর জন্য এটি উন্মুক্ত-উৎস প্রকাশ করার জন্য আপনার কাছে অনুরোধ করেন।",
-                "choice1": { "text": "কর্পোরেশনের কাছে পেটেন্ট বিক্রি করুন।", "consequence": "প্রযুক্তিটি দ্রুত চালু হয় কিন্তু ব্যয়বহুল। আপনি ধনী হন কিন্তু বিশ্বাসঘাতক বলে অভিহিত হন।" },
-                "choice2": { "text": "প্রযুক্তিটি উন্মুক্ত-উৎস প্রকাশ করুন।", "consequence": "এটি সবার জন্য উপলব্ধ, কিন্তু উন্নয়ন ধীর এবং আপনার বিরুদ্ধে মামলা করা হয়।" },
-                "choice3": { "text": "গবেষণাটি আরও পরিমার্জন করার জন্য গোপন রাখুন।", "consequence": "আপনি ঝুঁকি নেন যে প্রযুক্তিটি কখনও দিনের আলো দেখবে না।" }
+                "title": "The Breakthrough",
+                "situation": "Your lab has developed a revolutionary carbon capture method. A corporation wants to monopolize it, while an environmentalist wants it open-source.",
+                "story": "Late one night, you see it. A breakthrough. A new, cheaper carbon capture method. The corporation funding you wants to buy the patent and monopolize it. An environmentalist pleads with you to release it open-source for the good of humanity.",
+                "choice1": { "text": "Sell the patent to the corporation.", "consequence": "The tech is rolled out quickly but is expensive. You become wealthy but are called a traitor." },
+                "choice2": { "text": "Release the technology open-source.", "consequence": "It’s available to everyone, but development is slow and you are sued." },
+                "choice3": { "text": "Keep the research secret to refine it further.", "consequence": "You risk the technology never seeing the light of day." }
             },
             "chapter2_sell": {
-                "title": "সোনালী খাঁচা",
-                "situation": "আপনি বিলাসবহুল জীবনযাপন করেন, কিন্তু আপনার প্রযুক্তি বিশ্বব্যাপী বৈষম্য বাড়ায়। একজন প্রাক্তন ছাত্র একটি কম খরচের সংস্করণ তৈরি করতে আপনার গোপন সাহায্যের জন্য জিজ্ঞাসা করে।",
-                "story": "পাঁচ বছর পরে, আপনি একটি বিলাসবহুল জীবনযাপন করেন। আপনার পেটেন্ট করা ডিভাইসগুলি বিশ্বব্যাপী কারখানাগুলিতে রয়েছে, কিন্তু খরচ বিশ্বব্যাপী বৈষম্য বাড়ায়। একজন উজ্জ্বল প্রাক্তন ছাত্র একটি কম খরচের, বিকেন্দ্রীভূত সংস্করণ তৈরি করতে আপনার সাহায্যের জন্য জিজ্ঞাসা করে।",
-                "choice1": { "text": "তাকে গোপনে অর্থায়ন এবং পরামর্শ দিন।", "consequence": "আপনি জেল এবং আর্থিক ধ্বংসের ঝুঁকি নেন, কিন্তু এটি মুক্তির একটি সুযোগ।" },
-                "choice2": { "text": "আপনার নতুন জীবন রক্ষা করার জন্য তাকে উপেক্ষা করুন।", "consequence": "আপনি আপনার আরাম সুরক্ষিত করেন কিন্তু আপনার আদর্শ থেকে মুখ ফিরিয়ে নেন।" }
+                "title": "The Gilded Cage",
+                "situation": "You live in luxury, but your technology deepens global inequality. A former student asks for your secret help to create a low-cost version.",
+                "story": "Five years later, you live a life of luxury. Your patented devices are on factories worldwide, but the cost deepens global inequality. A brilliant former student asks for your help to create a low-cost, decentralized version.",
+                "choice1": { "text": "Secretly fund and mentor him.", "consequence": "You risk prison and financial ruin, but it’s a chance for redemption." },
+                "choice2": { "text": "Ignore him to protect your new life.", "consequence": "You secure your comfort but turn your back on your ideals." }
             },
             "chapter2_open": {
-                "title": "প্যান্ডোরার বাক্স",
-                "situation": "উন্মুক্ত-উৎস সম্প্রদায়টি বিশৃঙ্খল। আপনার প্রযুক্তি উজ্জ্বল এবং বিপজ্জনক উপায়ে অভিযোজিত হচ্ছে, এবং আপনি নিয়ন্ত্রণ হারাচ্ছেন।",
-                "story": "উন্মুক্ত-উৎস সম্প্রদায়টি প্রাণবন্ত কিন্তু বিশৃঙ্খল। আপনার প্রযুক্তি এমন উপায়ে অভিযোজিত হচ্ছে যা আপনি কখনও কল্পনাও করেননি, কিছু উজ্জ্বল, কিছু বিপজ্জনক। একজন কৃষকের অভিযোজন একটি স্থানীয় জলবায়ুকে অস্থিতিশীল করে তুলছে। আপনি আপনার সৃষ্টির নিয়ন্ত্রণ হারাচ্ছেন।",
-                "choice1": { "text": "প্রযুক্তিটির জন্য একটি নিয়ন্ত্রক সংস্থা প্রতিষ্ঠার চেষ্টা করুন।", "consequence": "আপনি বিজ্ঞানীর চেয়ে বেশি রাজনীতিবিদ হয়ে ওঠেন, এবং উন্মুক্ত-উৎস এর বিশুদ্ধতা скомпрометирована হয়।" },
-                "choice2": { "text": "ভিড়ের জ্ঞানে বিশ্বাস করে এটি विकसित হতে দিন।", "consequence": "আপনি আপনার আদর্শে অটল থাকেন। কিছু আশ্চর্যজনক উদ্ভাবন আবির্ভূত হয়, কিন্তু কিছু বিপর্যয়ও ঘটে।" }
+                "title": "Pandora's Box",
+                "situation": "The open-source community is chaotic. Your tech is being adapted in brilliant and dangerous ways, and you're losing control.",
+                "story": "The open-source community is vibrant but chaotic. Your tech is being adapted in ways you never imagined, some brilliant, some dangerous. A farmer's adaptation is destabilizing a local climate. You are losing control of your creation.",
+                "choice1": { "text": "Try to establish a governing body for the technology.", "consequence": "You become more politician than scientist, and the purity of open-source is compromised." },
+                "choice2": { "text": "Let it evolve, believing in the wisdom of the crowd.", "consequence": "You stick to your ideals. Some amazing innovations emerge, but some disasters occur too." }
             },
             "chapter2_secret": {
-                "title": "এগারোতম ঘন্টা",
-                "situation": "আপনার প্রযুক্তি এখন দ্বিগুণ ভাল, কিন্তু আপনার ল্যাব বন্ধ করে দেওয়া হচ্ছে। আপনার গবেষণা চিরতরে হারিয়ে যাওয়ার আগে এটি বের করার জন্য আপনার কাছে এক রাত আছে।",
-                "story": "আরও এক বছরের গোপন কাজের পরে, আপনার প্রযুক্তি দ্বিগুণ দক্ষ। কিন্তু কর্পোরেশনের দ্বারা আয়োজিত 'বাজেট কাট' এর কারণে আপনার ল্যাব বন্ধ করে দেওয়া হচ্ছে। আপনার গবেষণা বের করার জন্য আপনার কাছে এক রাত আছে।",
-                "choice1": { "text": "সমস্ত ডেটা বেনামে অনলাইনে ফাঁস করুন।", "consequence": "প্রযুক্তিটি সবার জন্য বিনামূল্যে, কিন্তু এই নতুন স্তরে অপরীক্ষিত। আপনি একটি ভূতে পরিণত হন।" },
-                "choice2": { "text": "চুরি হওয়া থেকে রক্ষা করার জন্য গবেষণাটি ধ্বংস করুন।", "consequence": "আপনি আপনার কাজকে অপব্যবহার থেকে রক্ষা করেন, কিন্তু মানবতা একটি গুরুত্বপূর্ণ হাতিয়ার হারায়।" }
+                "title": "The Eleventh Hour",
+                "situation": "Your tech is now twice as good, but your lab is being shut down. You have one night to get your research out before it's lost forever.",
+                "story": "After another year of secret work, your tech is twice as efficient. But your lab is being shut down due to 'budget cuts' orchestrated by the corporation. You have one night to get your research out.",
+                "choice1": { "text": "Leak all the data online, anonymously.", "consequence": "The technology is free for all, but untested at this new level. You become a ghost." },
+                "choice2": { "text": "Destroy the research to prevent it from being stolen.", "consequence": "You protect your work from misuse, but humanity loses a vital tool." }
             },
             "end": {
-                "title": "স্রষ্টার দ্বিধা",
-                "situation": "আপনার আবিষ্কার বিশ্বকে বদলে দিয়েছে, ভালোর জন্য বা খারাপের জন্য।",
-                "story": "আপনার আবিষ্কার বিশ্বকে বদলে দিয়েছে। এখন, আপনাকে প্রতিফলিত করতে হবে: একটি উজ্জ্বল ধারণা কি তার স্রষ্টার অন্তর্গত, নাকি যে বিশ্বকে এটি বাঁচানোর ক্ষমতা রাখে তার?"
+                "title": "The Creator's Dilemma",
+                "situation": "Your discovery has changed the world, for better or worse.",
+                "story": "Your discovery has changed the world. Now, you must reflect: Does a brilliant idea belong to its creator, or to the world it has the power to save?"
             }
         },
         "environmentalist": {
             "chapter1": {
-                "title": "শেষ প্রতিরোধ",
-                "situation": "আপনি একটি অтро রেইনফরেস্ট, অसंपर्कিত উপজাতিদের বাড়ি, এবং শিল্পের বুলডোজারগুলির মধ্যে একমাত্র বাধা।",
-                "story": "আপনি একটি বিশাল, অтро রেইনফরেস্টের প্রান্তে দাঁড়িয়ে আছেন। বুলডোজারগুলি আসছে। একজন শিল্পপতির দ্বারা প্রভাবিত একটি সরকার লগিংয়ের অধিকার দিয়েছে। আপনার এনজিওই একমাত্র বাধা। আপনার দল ক্লান্ত, আপনার তহবিল কম।",
-                "choice1": { "text": "একটি উচ্চ-প্রোফাইল বিশ্বব্যাপী প্রতিবাদ প্রচারাভিযান চালু করুন।", "consequence": "বিশাল মিডিয়া মনোযোগ পায় কিন্তু সরকারকে আলোচনার জন্য কম ইচ্ছুক করে তোলে।" },
-                "choice2": { "text": "সরাসরি পদক্ষেপের জন্য সীমিত তহবিল ব্যবহার করুন: রাস্তা অবরোধ করা।", "consequence": "একটি সরাসরি, শারীরিক হস্তক্ষেপ, কিন্তু আপনার কর্মীরা গ্রেপ্তার এবং সহিংসতার ঝুঁকি নেয়।" },
-                "choice3": { "text": "কর্পোরেশনের সাথে শান্ত আলোচনায় জড়িত হন।", "consequence": "আপনি আপস করে জঙ্গলের একটি অংশ বাঁচাতে পারেন, কিন্তু আপনার বেস আপনাকে বিক্রি করার অভিযোগ করবে।" }
+                "title": "The Last Stand",
+                "situation": "You are the only thing standing between a pristine rainforest, home to uncontacted tribes, and the bulldozers of industry.",
+                "story": "You stand at the edge of a vast, untouched rainforest. The bulldozers are coming. A government, influenced by an industrialist, has granted logging rights. Your NGO is the only thing in the way. Your team is exhausted, your funding low.",
+                "choice1": { "text": "Launch a high-profile global protest campaign.", "consequence": "Gets massive media attention but makes the government less likely to negotiate." },
+                "choice2": { "text": "Use limited funds for direct action: blockading roads.", "consequence": "A direct, physical intervention, but your activists risk arrest and violence." },
+                "choice3": { "text": "Engage in quiet negotiations with the corporation.", "consequence": "You might save a portion of the forest by compromising, but your base will accuse you of selling out." }
             },
             "chapter2_protest": {
-                "title": "বিশ্ব দেখছে",
-                "situation": "আপনার প্রতিবাদ একটি বিশ্বব্যাপী সাফল্য। সরকার ক্ষুব্ধ এবং আপনার এনজিওকে বহিষ্কার করার হুমকি দিচ্ছে, জঙ্গলকে অরক্ষিত রেখে।",
-                "story": "প্রচারাভিযানটি একটি বিশাল সাফল্য, বিশ্বব্যাপী ট্রেন্ডিং। একজন বিশ্ব নেতা লগিংয়ের নিন্দা করেছেন। সরকার ক্ষুব্ধ এবং দেশ থেকে আপনার এনজিওকে বহিষ্কার করার হুমকি দিচ্ছে।",
-                "choice1": { "text": "লগিং অধিকারের সম্পূর্ণ বিপরীত করার দাবি জানান।", "consequence": "একটি উচ্চ-ঝুঁকিপূর্ণ জুয়া। আপনি বড় জিততে পারেন, অথবা বের করে দেওয়া হতে পারেন, জঙ্গলকে কোনো সুরক্ষা ছাড়াই রেখে।" },
-                "choice2": { "text": "শক্তির অবস্থান থেকে আলোচনার জন্য মুহূর্তটি ব্যবহার করুন।", "consequence": "আপনি একটি ভাল চুক্তি সুরক্ষিত করতে পারেন, কিন্তু কিছু সমর্থক যেকোনো আপসকে বিশ্বাসঘাতকতা হিসাবে দেখবে।" }
+                "title": "The World is Watching",
+                "situation": "Your protest is a global success. The government is furious and threatens to expel your NGO, leaving the forest unprotected.",
+                "story": "The campaign is a massive success, trending worldwide. A Global Leader condemns the logging. The government is furious and threatens to expel your NGO from the country.",
+                "choice1": { "text": "Demand a full reversal of logging rights.", "consequence": "A high-stakes gamble. You could win big, or be kicked out, leaving the forest with no protection." },
+                "choice2": { "text": "Use the moment to negotiate from a position of strength.", "consequence": "You might secure a better deal, but some supporters will see any compromise as betrayal." }
             },
             "chapter2_action": {
-                "title": "পাতলা সবুজ রেখা",
-                "situation": "অবরোধটি ধরে রেখেছে, কিন্তু উত্তেজনা বিপজ্জনকভাবে বেশি। লগিং কোম্পানি আক্রমণাত্মক ব্যক্তিগত নিরাপত্তা নিয়োগ করেছে।",
-                "story": "অবরোধটি ধরে রেখেছে, কিন্তু উত্তেজনা বেশি। একজন তরুণ ছাত্র কর্মী আপনার সাথে যোগ দিয়েছে। লগিং কোম্পানি ব্যক্তিগত নিরাপত্তা নিয়োগ করেছে যারা ক্রমবর্ধমান আক্রমণাত্মক হয়ে উঠছে। রক্তপাতের একটি বাস্তব ঝুঁকি রয়েছে।",
-                "choice1": { "text": " উত্তেজনা কমাতে পিছু হটুন।", "consequence": "আপনি সহিংসতা এড়ান, কিন্তু আপনি চলে যাওয়ার সাথে সাথেই লগিং পুনরায় শুরু হয়।" },
-                "choice2": { "text": "মিডিয়া মনোযোগ সহিংসতা রোধ করবে এই আশায় আপনার অবস্থান ধরে রাখুন।", "consequence": "আপনি আপনার কর্মীদের গুরুতর বিপদে ফেলেন। যদি এটি কাজ করে, আপনারা নায়ক। যদি না হয়, ট্র্যাজেডি আপনার আন্দোলনকে ছিন্নভিন্ন করে দিতে পারে।" }
+                "title": "The Thin Green Line",
+                "situation": "The blockade is holding, but tensions are dangerously high. The logging company has hired aggressive private security.",
+                "story": "The blockade is holding, but tensions are high. A young student activist has joined you. The logging company has hired private security who are becoming increasingly aggressive. There's a real risk of bloodshed.",
+                "choice1": { "text": "Pull back to de-escalate.", "consequence": "You avoid violence, but the logging resumes the moment you leave." },
+                "choice2": { "text": "Hold your ground, hoping media attention prevents violence.", "consequence": "You put your activists in grave danger. If it works, you are heroes. If not, the tragedy could shatter your movement." }
             },
             "chapter2_negotiate": {
-                "title": "শয়তানের सौदा",
-                "situation": "আলোচনা একটি आश्चर्यजनक ফল দেয়: আপনি জঙ্গলের ৫০% বাঁচাতে পারেন, কিন্তু আপনাকে কোম্পানিটিকে 'সংস্কারকৃত' হিসাবে প্রকাশ্যে সমর্থন করতে হবে।",
-                "story": "গোপন আলোচনা একটি आश्चर्यजनक ফল দেয়। শিল্পপতি জঙ্গলের ৫০% সংরক্ষণ করতে এবং একটি বায়ো-রিসার্চ ল্যাব সহ-অর্থায়ন করতে সম্মত হন। কিন্তু চুক্তির জন্য তার কোম্পানির 'সংস্কারকৃত' হিসাবে আপনার প্রকাশ্য সমর্থন প্রয়োজন। বাকি জঙ্গলটি এখনও লগ করা হবে।",
-                "choice1": { "text": "চুক্তি গ্রহণ করুন এবং কোম্পানিটিকে সমর্থন করুন।", "consequence": "আপনি অর্ধেক জঙ্গল বাঁচান, একটি বাস্তব বিজয়, কিন্তু একটি সবুজ ধোলাই প্রচারাভিযানের সাথে আবদ্ধ হন।" },
-                "choice2": { "text": "নীতিতে আপস করতে নারাজ হয়ে চুক্তি প্রত্যাখ্যান করুন।", "consequence": "আপনি নৈতিক বিশুদ্ধতা বজায় রাখেন, কিন্তু সমগ্র জঙ্গলটি লগ করা হয়। আপনার কাছে সততা ছাড়া আর কিছুই থাকে না।" }
+                "title": "The Devil's Bargain",
+                "situation": "Negotiations yield a surprise: you can save 50% of the forest, but you must publicly endorse the company as 'reformed'.",
+                "story": "Secret negotiations yield a surprising result. The industrialist agrees to preserve 50% of the forest and co-fund a bio-research lab. But the deal requires your public endorsement of his company as 'reformed'. The rest of the forest will still be logged.",
+                "choice1": { "text": "Accept the deal and endorse the company.", "consequence": "You save half the forest, a tangible victory, but are tied to a greenwashing campaign." },
+                "choice2": { "text": "Reject the deal, unwilling to compromise principles.", "consequence": "You maintain moral purity, but the entire forest is logged. You are left with nothing but integrity." }
             },
             "end": {
-                "title": "আপসের রঙ",
-                "situation": "জঙ্গলটি রক্ষা পেয়েছে—বা এর অর্ধেক। আপনার হাত পুরোপুরি পরিষ্কার নয়।",
-                "story": "জঙ্গলটি রক্ষা পেয়েছে—বা এর অর্ধেক। আপনার হাত পুরোপুরি পরিষ্কার নয়; সেগুলি আপসের দাগে বা নেওয়া ঝুঁকির ছায়ায় দাগযুক্ত। এটি আপনাকে একটি ভারী প্রশ্নের সাথে ছেড়ে দেয়: একটি সংকটগ্রস্ত বিশ্বকে বাঁচাতে, शुद्ध হাত থাকা কি বেশি গুরুত্বপূর্ণ, নাকি এমন একটি ফলাফল যা নিয়ে আপনি বাঁচতে পারেন?"
+                "title": "The Color of Compromise",
+                "situation": "The forest is saved—or half of it is. Your hands are not entirely clean.",
+                "story": "The forest is saved—or half of it is. Your hands are not entirely clean; they are stained with compromise or shadowed by risks taken. This leaves you with a heavy question: To save a world in crisis, is it more important to have pure hands, or a result you can live with?"
             }
         },
         "leader": {
             "chapter1": {
-                "title": "মুহূর্তের উত্তাপ",
-                "situation": "একটি ঐতিহাসিক তাপপ্রবাহ হাজার হাজার মানুষকে হত্যা করেছে, দাঙ্গা সৃষ্টি করেছে। প্রতিবেশী দেশগুলি তাদের সীমান্ত বন্ধ করে দিচ্ছে। বিশ্ব দেখছে।",
-                "story": "আপনি একটি সংকট ব্যবস্থাপক হিসাবে আপনার জাতির সামনে দাঁড়িয়ে আছেন। একটি মারাত্মক তাপপ্রবাহ হাজার হাজার মানুষকে হত্যা করেছে। নাগরিকরা প্রতিবাদ করছে, তাদের শোক ক্রোধে পরিণত হচ্ছে। প্রতিবেশী দেশগুলি জলবায়ু शरणार्थीদের ভয়ে সীমান্ত বন্ধ করে দিচ্ছে। আপনার উত্তরাধিকার এখন সংজ্ঞায়িত হবে।",
-                "choice1": { "text": "জলবায়ু জরুরি অবস্থা ঘোষণা করুন এবং বিশ্বব্যাপী চুক্তির জন্য চাপ দিন।", "consequence": "আপনি একটি নৈতিক নেতৃত্ব নেন কিন্তু অর্থনৈতিক মন্দা এবং রাজনৈতিক প্রতিক্রিয়ার ঝুঁকি নেন।" },
-                "choice2": { "text": "জাতীয় অভিযোজনে মনোনিবেশ করুন: সমুদ্র প্রাচীর নির্মাণ করুন, সীমান্ত বন্ধ করুন।", "consequence": "গার্হস্থ্যভাবে একটি জনপ্রিয় পদক্ষেপ, কিন্তু আপনি আন্তর্জাতিকভাবে নিন্দিত হন।" },
-                "choice3": { "text": "সংকটটিকে সামরিকীকরণ করতে এবং বিদেশে সম্পদ সুরক্ষিত করতে ব্যবহার করুন।", "consequence": "আপনার জাতি স্বল্পমেয়াদে সমৃদ্ধ হয়, কিন্তু আপনি সম্পদ যুদ্ধের ঝুঁকি নেন।" }
+                "title": "The Heat of the Moment",
+                "situation": "A historic heatwave has killed thousands, sparking riots. Neighboring nations are closing their borders. The world is watching.",
+                "story": "You stand before your nation as a crisis manager. A deadly heatwave has killed thousands. Citizens are protesting, their grief turning to fury. Neighboring nations are closing borders, fearing climate refugees. Your legacy will be defined now.",
+                "choice1": { "text": "Declare a climate emergency and push for global treaties.", "consequence": "You take a moral lead but risk economic slowdown and political backlash." },
+                "choice2": { "text": "Focus on national adaptation: build sea walls, close borders.", "consequence": "A popular move domestically, but you are condemned internationally." },
+                "choice3": { "text": "Use the crisis to militarize and secure resources abroad.", "consequence": "Your nation prospers in the short-term, but you risk sparking resource wars." }
             },
             "chapter2_treaty": {
-                "title": "সবুজ নতুন বোঝা",
-                "situation": "আপনি একজন জলবায়ু নায়ক, কিন্তু আপনার অর্থনীতি সংগ্রাম করছে। শক্তিশালী শিল্পগুলি আপনার রাজনৈতিক প্রতিপক্ষদের অর্থায়ন করছে।",
-                "story": "বিশ্বব্যাপী চুক্তিতে আপনার প্রতিশ্রুতি আপনাকে একজন জলবায়ু নায়ক করে তুলেছে, কিন্তু আপনার অর্থনীতি সংগ্রাম করছে। কার্বন ট্যাক্সের দ্বারা கடுமையாக ক্ষতিগ্রস্ত একজন শিল্পপতি আপনার প্রতিপক্ষদের অর্থায়ন করছে এবং চাকরি হারানো নিয়ে জনসাধারণের মধ্যে ক্রোধ উস্কে দিচ্ছে।",
-                "choice1": { "text": "সবুজ রূপান্তর নতুন চাকরি তৈরি করবে বিশ্বাস করে কোর্সটি ধরে রাখুন।", "consequence": "রাজনৈতিক ইচ্ছার একটি পরীক্ষা। যদি আপনি সফল হন, আপনি আপনার জাতিকে টেকসই সমৃদ্ধির দিকে নিয়ে যান। যদি আপনি ব্যর্থ হন, আপনি একটি সতর্কতামূলক গল্প।" },
-                "choice2": { "text": "সবুজ হতে \"চেষ্টা\" করা শিল্পগুলিকে ভর্তুকি দিন।", "consequence": "একটি আপস যা বিরোধিতা শান্ত করে কিন্তু সবুজ ধোলাইয়ের জন্য ফাঁক তৈরি করে।" }
+                "title": "The Green New Burden",
+                "situation": "You are a climate hero, but your economy is struggling. Powerful industries are funding your political opponents.",
+                "story": "Your commitment to global treaties has made you a climate hero, but your economy is struggling. An industrialist, hit hard by carbon taxes, is funding your opponents and stoking public anger about job losses.",
+                "choice1": { "text": "Stay the course, believing the green transition will create new jobs.", "consequence": "A test of political will. If you succeed, you lead your nation to sustainable prosperity. If you fail, you are a cautionary tale." },
+                "choice2": { "text": "Offer subsidies to industries that \"try\" to go green.", "consequence": "A compromise that quiets opposition but creates loopholes for greenwashing." }
             },
             "chapter2_fortress": {
-                "title": "সোনালী দরজা",
-                "situation": "আপনার 'দুর্গ জাতি' স্থিতিশীল যখন বাইরের বিশ্ব বিশৃঙ্খল। একজন বিজ্ঞানী বিপ্লবী প্রযুক্তি অফার করে আশ্রয় চান।",
-                "story": "আপনার 'দুর্গ জাতি' নীতি কাজ করেছে। আপনার জাতি স্থিতিশীল, যখন বাইরের বিশ্ব বিশৃঙ্খলায় ডুবে যায়। একজন উজ্জ্বল বিজ্ঞানী বিপ্লবী কার্বন ক্যাপচার প্রযুক্তি অফার করে আশ্রয় চান। তাকে আশ্রয় দিলে আপনার নিজের কঠোর সীমান্ত নীতি লঙ্ঘন হবে।",
-                "choice1": { "text": "তাকে আশ্রয় দিন এবং তার প্রযুক্তিকে জাতীয় সম্পদ হিসাবে শ্রেণীবদ্ধ করুন।", "consequence": "আপনি একটি বিশাল প্রযুক্তিগত সুবিধা পান কিন্তু জীবন রক্ষাকারী প্রযুক্তি ذخیره করার একটি বিপজ্জনক নজির স্থাপন করেন।" },
-                "choice2": { "text": "আপনার সীমান্ত নীতি বজায় রাখার জন্য তাকে আশ্রয় দিতে অস্বীকার করুন।", "consequence": "আপনি আপনার আইন বহাল রাখেন কিন্তু এমন একটি প্রযুক্তি হারান যা আপনার জাতির বেঁচে থাকা নিশ্চিত করতে পারত।" }
+                "title": "The Golden Door",
+                "situation": "Your 'Fortress Nation' is stable while the world outside is chaotic. A scientist seeks asylum, offering revolutionary technology.",
+                "story": "Your 'Fortress Nation' policy has worked. Your nation is stable, while the world outside descends into chaos. A brilliant scientist seeks asylum, offering a revolutionary carbon capture technology. Granting her asylum would violate your own strict border policies.",
+                "choice1": { "text": "Grant her asylum and classify her tech as a national asset.", "consequence": "You gain a massive technological advantage but set a dangerous precedent of hoarding life-saving tech." },
+                "choice2": { "text": "Deny her asylum to maintain your border policy.", "consequence": "You uphold your law but lose a technology that could guarantee your nation’s survival." }
             },
             "chapter2_militarize": {
-                "title": "যুদ্ধের দ্বারপ্রান্তে",
-                "situation": "আপনার সম্পদ দখল বিশ্বকে আপনার বিরুদ্ধে একত্রিত করেছে। পঙ্গু کننده নিষেধাজ্ঞা আরোপ করা হয়েছে, এবং বিশ্ব একটি বড় যুদ্ধের দ্বারপ্রান্তে।",
-                "story": "আপনার সম্পদ দখল বিশ্বকে আপনার বিরুদ্ধে একত্রিত করেছে। জাতিগুলির একটি জোট পঙ্গু کننده নিষেধাজ্ঞা আরোপ করেছে। আপনার জনগণ বিচ্ছিন্ন এবং偏执। বিশ্ব একটি বড় যুদ্ধের দ্বারপ্রান্তে।",
-                "choice1": { "text": "নিষেধাজ্ঞা তুলে নেওয়ার জন্য সম্পদ ভাগ করে নেওয়ার প্রস্তাব দিয়ে উত্তেজনা কমান।", "consequence": "একটি নম্র পিছু হটা, কিন্তু এটি একটি বিশ্বযুদ্ধ এড়াতে পারে।" },
-                "choice2": { "text": "জোট ভাঙার জন্য একটি প্রাক-emptive ধর্মঘট চালু করুন।", "consequence": "আপনি বিশ্বকে একটি বিধ্বংসী যুদ্ধে নিমজ্জিত করেন যা থেকে গ্রহটি কখনও পুনরুদ্ধার করতে পারে না।" }
+                "title": "The Brink of War",
+                "situation": "Your resource grabs have united the world against you. Crippling sanctions are imposed, and the world is on the brink of war.",
+                "story": "Your resource grabs have united the world against you. A coalition of nations has imposed crippling sanctions. Your people are isolated and paranoid. The world is on the brink of a major war.",
+                "choice1": { "text": "De-escalate, offering to share resources for lifting sanctions.", "consequence": "A humbling climb-down, but it could avert a global war." },
+                "choice2": { "text": "Launch a pre-emptive strike to break the coalition.", "consequence": "You plunge the world into a devastating war from which the planet may never recover." }
             },
             "end": {
-                "title": "একটি পুনর্নির্মিত বিশ্ব",
-                "situation": "আপনি 엄청난 ক্ষমতা প্রয়োগ করেছেন, এবং বিশ্ব এখন আপনার পছন্দের প্রতিফলন।",
-                "story": "আপনি 엄청난 ক্ষমতা প্রয়োগ করেছেন, এবং বিশ্ব এখন আপনার পছন্দের প্রতিফলন। ইতিহাস বইগুলি আপনার নাম মনে রাখবে, কিন্তু তারা কী লিখবে? একজন নেতার প্রাথমিক দায়িত্ব কি তার নিজের জনগণের প্রতি, নাকি সমগ্র মানবতার প্রতি?"
+                "title": "A World Remade",
+                "situation": "You have wielded immense power, and the world is a reflection of your choices.",
+                "story": "You have wielded immense power, and the world is now a reflection of your choices. The history books will remember your name, but what will they write? Does a leader’s primary duty lie with their own people, or with humanity as a whole?"
             }
         }
     },
     "badges": {
-        "community-organizer": { "title": "সম্প্রদায় সংগঠক", "description": "একটি সম্প্রদায়-নেতৃত্বাধীন উদ্যোগ সফলভাবে সংগঠিত করার জন্য পুরস্কৃত।" },
-        "citizen-scientist": { "title": "নাগরিক বিজ্ঞানী", "description": "পরিবেশগত কারণে সাহায্য করার জন্য ডেটা সংগ্রহ এবং জমা দেওয়ার জন্য পুরস্কৃত।" },
-        "green-innovator": { "title": "সবুজ উদ্ভাবক", "description": "একটি নতুন সবুজ ব্যবসার ধারণা প্রস্তাব বা বাস্তবায়ন করার জন্য পুরস্কৃত।" },
-        "waste-warrior": { "title": "বর্জ্য যোদ্ধা", "description": "বর্জ্য কমাতে একটি উল্লেখযোগ্য প্রভাব ফেলার জন্য পুরস্কৃত।" }
+        "community-organizer": { "title": "Community Organizer", "description": "Awarded for successfully organizing a community-led initiative." },
+        "citizen-scientist": { "title": "Citizen Scientist", "description": "Awarded for collecting and submitting data to help environmental causes." },
+        "green-innovator": { "title": "Green Innovator", "description": "Awarded for proposing or implementing a novel green business idea." },
+        "waste-warrior": { "title": "Waste Warrior", "description": "Awarded for making a significant impact on reducing waste." }
     }
 }
+
+    
