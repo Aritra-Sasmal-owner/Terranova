@@ -74,7 +74,7 @@ export default function RoleSelectionDialog({
   const getRoleStory = (role: Role) => {
     const roleStory = STORIES[role.name];
     if (roleStory) {
-      const initialChapter = roleStory.chapters['chapter1'];
+      const initialChapter = roleStory.chapters['chapter1'] || roleStory.chapters['prologue'];
       if (initialChapter) {
         return initialChapter.story;
       }
@@ -82,92 +82,101 @@ export default function RoleSelectionDialog({
     return 'A new story awaits...';
   }
 
-  const renderNameInput = () => (
-    <div className="flex flex-col items-center gap-6 py-8">
-       {selectedRole && getAvatar(selectedRole) && (
-        <Image
-          src={getAvatar(selectedRole)!.imageUrl}
-          alt={`${selectedRole.name} avatar`}
-          width={128}
-          height={128}
-          className="rounded-full ring-4 ring-primary shadow-lg"
-          data-ai-hint={getAvatar(selectedRole)!.imageHint}
-        />
-      )}
-      <div className="text-center">
-        <h3 className="font-headline text-3xl">{selectedRole!.name}</h3>
-      </div>
-      <div className="w-full max-w-sm space-y-2 text-center">
-        <Label htmlFor="playerName" className="text-lg">What is your name?</Label>
-        <Input
-          id="playerName"
-          placeholder="E.g., Alex"
-          value={playerName}
-          onChange={(e) => setPlayerName(e.target.value)}
-          className="text-center text-2xl h-14"
-        />
-      </div>
-      <div className="flex gap-4 mt-4">
-        <Button variant="outline" onClick={() => setSelectedRole(null)}>Back to Roles</Button>
-        <Button size="lg" onClick={handleNameConfirm} disabled={!playerName.trim()}>Confirm Name</Button>
-      </div>
-    </div>
-  );
-
-  const renderIntro = () => (
-    <div className="flex flex-col items-center gap-8 py-8">
-      <div className="text-center">
-        <h3 className="font-headline text-4xl">Welcome, {playerName}</h3>
-        <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole!.name}.</p>
-      </div>
-      <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
-        {selectedRole && getAvatar(selectedRole) && (
+  const renderNameInput = () => {
+    const avatar = getAvatar(selectedRole!);
+    return (
+      <div className="flex flex-col items-center gap-6 py-8">
+        {avatar && (
           <Image
-            src={getAvatar(selectedRole)!.imageUrl}
-            alt={`${selectedRole.name} avatar`}
+            src={avatar.imageUrl}
+            alt={`${selectedRole!.name} avatar`}
             width={128}
             height={128}
-            className="rounded-full ring-4 ring-primary shadow-lg flex-shrink-0"
-            data-ai-hint={getAvatar(selectedRole)!.imageHint}
+            className="rounded-full ring-4 ring-primary shadow-lg"
+            data-ai-hint={avatar.imageHint}
           />
         )}
-        <p className="text-muted-foreground text-xl leading-relaxed border-t-2 md:border-t-0 md:border-l-2 border-border pt-6 md:pt-0 md:pl-8">
-          {getRoleStory(selectedRole!)}
-        </p>
+        <div className="text-center">
+          <h3 className="font-headline text-3xl">{selectedRole!.name}</h3>
+        </div>
+        <div className="w-full max-w-sm space-y-2 text-center">
+          <Label htmlFor="playerName" className="text-lg">What is your name?</Label>
+          <Input
+            id="playerName"
+            placeholder="E.g., Alex"
+            value={playerName}
+            onChange={(e) => setPlayerName(e.target.value)}
+            className="text-center text-2xl h-14"
+          />
+        </div>
+        <div className="flex gap-4 mt-4">
+          <Button variant="outline" onClick={() => setSelectedRole(null)}>Back to Roles</Button>
+          <Button size="lg" onClick={handleNameConfirm} disabled={!playerName.trim()}>Confirm Name</Button>
+        </div>
       </div>
-      <div className="flex gap-4 mt-6">
-        <Button variant="outline" onClick={() => setShowIntro(false)}>Back</Button>
-        <Button size="lg" onClick={handleStartGame}>Start Your Story</Button>
+    )
+  };
+
+  const renderIntro = () => {
+    const avatar = getAvatar(selectedRole!);
+    return (
+      <div className="flex flex-col items-center gap-8 py-8">
+        <div className="text-center">
+          <h3 className="font-headline text-4xl">Welcome, {playerName}</h3>
+          <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole!.name}.</p>
+        </div>
+        <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
+          {avatar && (
+            <Image
+              src={avatar.imageUrl}
+              alt={`${selectedRole!.name} avatar`}
+              width={128}
+              height={128}
+              className="rounded-full ring-4 ring-primary shadow-lg flex-shrink-0"
+              data-ai-hint={avatar.imageHint}
+            />
+          )}
+          <p className="text-muted-foreground text-xl leading-relaxed border-t-2 md:border-t-0 md:border-l-2 border-border pt-6 md:pt-0 md:pl-8">
+            {getRoleStory(selectedRole!)}
+          </p>
+        </div>
+        <div className="flex gap-4 mt-6">
+          <Button variant="outline" onClick={() => setShowIntro(false)}>Back</Button>
+          <Button size="lg" onClick={handleStartGame}>Start Your Story</Button>
+        </div>
       </div>
-    </div>
-  );
+    )
+  };
   
   const renderRoleSelection = () => (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4">
-        {roles.map((role) => (
-            <Card
-                key={role.name}
-                className="flex flex-col hover:bg-secondary/50 hover:shadow-lg transition-all cursor-pointer text-center group"
-                onClick={() => handleSelectClick(role)}
-            >
-                <CardContent className="flex flex-col items-center p-3 md:p-6 gap-3 md:gap-4">
-                    {getAvatar(role) && (
-                        <Image
-                            src={getAvatar(role)!.imageUrl}
-                            alt={`${role.name} avatar`}
-                            width={80}
-                            height={80}
-                            className="rounded-full group-hover:ring-4 ring-primary transition-all duration-300"
-                            data-ai-hint={getAvatar(role)!.imageHint}
-                        />
-                    )}
-                    <div className="flex-grow">
-                        <CardTitle className="font-headline text-lg md:text-xl">{role.name}</CardTitle>
-                        <p className="text-muted-foreground text-xs md:text-sm mt-1 line-clamp-3">{role.description}</p>
-                    </div>
-                </CardContent>
-            </Card>
-        ))}
+        {roles.map((role) => {
+            const avatar = getAvatar(role);
+            return (
+              <Card
+                  key={role.name}
+                  className="flex flex-col hover:bg-secondary/50 hover:shadow-lg transition-all cursor-pointer text-center group"
+                  onClick={() => handleSelectClick(role)}
+              >
+                  <CardContent className="flex flex-col items-center p-3 md:p-6 gap-3 md:gap-4">
+                      {avatar && (
+                          <Image
+                              src={avatar.imageUrl}
+                              alt={`${role.name} avatar`}
+                              width={80}
+                              height={80}
+                              className="rounded-full group-hover:ring-4 ring-primary transition-all duration-300"
+                              data-ai-hint={avatar.imageHint}
+                          />
+                      )}
+                      <div className="flex-grow">
+                          <CardTitle className="font-headline text-lg md:text-xl">{role.name}</CardTitle>
+                          <p className="text-muted-foreground text-xs md:text-sm mt-1 line-clamp-3">{role.description}</p>
+                      </div>
+                  </CardContent>
+              </Card>
+            )
+        })}
     </div>
   );
 
