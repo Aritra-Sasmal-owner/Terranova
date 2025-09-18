@@ -52,61 +52,61 @@
     {
       "id": "story-sunrise-window",
       "description": "Sunrise seen from a window.",
-      "imageUrl": "https://picsum.photos/seed/sunrise-window/600/400",
-      "imageHint": "sunrise window"
+      "imageUrl": "https://images.unsplash.com/photo-1558213637-217275093155?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjBzdW5yaXNlJTIwd2luZG93fGVufDB8fHx8MTc1ODAxMjQwOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian sunrise"
     },
     {
       "id": "story-mirror-reflection",
       "description": "A person's reflection in a mirror.",
-      "imageUrl": "https://picsum.photos/seed/mirror-reflection/600/400",
-      "imageHint": "mirror reflection"
+      "imageUrl": "https://images.unsplash.com/photo-1588693485002-76332107104d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8aW5kaWFuJTIweW91dGglMjBtaXJyb3J8ZW58MHx8fHwxNzU4MDEyNDYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "youth mirror"
     },
     {
       "id": "story-family-breakfast",
       "description": "A simple family breakfast scene.",
-      "imageUrl": "https://picsum.photos/seed/family-breakfast/600/400",
-      "imageHint": "family breakfast"
+      "imageUrl": "https://images.unsplash.com/photo-1619482220194-4340333c8b4b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmRpYW4lMjBicmVha2Zhc3R8ZW58MHx8fHwxNzU4MDEyNDg3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian breakfast"
     },
     {
       "id": "story-packing-bag",
       "description": "Packing a bag for school or a trip.",
-      "imageUrl": "https://picsum.photos/seed/packing-bag/600/400",
-      "imageHint": "packing bag"
+      "imageUrl": "https://images.unsplash.com/photo-1559093512-53a8a5b2e95a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwcGFja2luZyUyMGJhZ3xlbnwwfHx8fDE3NTgwMTI1MTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student bag"
     },
     {
       "id": "story-busy-street",
       "description": "A bustling town street.",
-      "imageUrl": "https://picsum.photos/seed/town-street/600/400",
-      "imageHint": "busy street"
+      "imageUrl": "https://images.unsplash.com/photo-1593122444391-0a416347963d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNXx8aW5kaWFuJTIwYnVzeSUyMHN0cmVldHxlbnwwfHx8fDE3NTgwMTI1NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "indian street"
     },
     {
       "id": "story-college-courtyard",
       "description": "A college courtyard with students.",
-      "imageUrl": "https://picsum.photos/seed/college-courtyard/600/400",
-      "imageHint": "college courtyard"
+      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756ded66d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBjb2xsZWdlfGVufDB8fHx8MTc1ODAxMjU3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "college india"
     },
     {
       "id": "story-polluted-river",
       "description": "A river with visible pollution.",
-      "imageUrl": "https://picsum.photos/seed/polluted-river/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1620932938356-3f3747514b34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBwb2xsdXRlZCUyMHJpdmVyfGVufDB8fHx8MTc1ODAxMjYwNHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "polluted river"
     },
     {
       "id": "story-tense-conversation",
       "description": "A tense family conversation.",
-      "imageUrl": "https://picsum.photos/seed/tense-family/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1569406132029-7c8eda357283?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxpbmRpYW4lMjBmYW1pbHklMjBhcmd1bWVudHxlbnwwfHx8fDE3NTgwMTI2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "tense conversation"
     },
     {
       "id": "story-child-dirty-water",
       "description": "A child near unclean water.",
-      "imageUrl": "https://picsum.photos/seed/child-dirty-water/600/400",
-      "imageHint": "child dirty water"
+      "imageUrl": "https://images.unsplash.com/photo-1620932938356-3f3747514b34?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjBwb2xsdXRlZCUyMHJpdmVyfGVufDB8fHx8MTc1ODAxMjYwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dirty water"
     },
     {
       "id": "story-moonlit-river",
       "description": "A river under the moonlight.",
-      "imageUrl": "https://picsum.photos/seed/moonlit-river/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1534683220022-c4ed32baf06e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxpbmRpYW4lMjByaXZlciUyMGF0JTIwbmlnaHR8ZW58MHx8fHwxNzU4MDEyNjk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "moonlit river"
     }
   ]
