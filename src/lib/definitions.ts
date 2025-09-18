@@ -40,7 +40,6 @@ export type Role = {
   name: RoleName;
   Icon: LucideIcon;
   description: string;
-  avatar: string;
 };
 
 export type CityMetrics = {
@@ -72,8 +71,6 @@ export type Chapter = {
   situation: string;
   story: string;
   choices: Choice[];
-  imageUrl?: string;
-  imageHint?: string;
   nextChapter?: string;
 };
 
@@ -124,16 +121,16 @@ export const BADGES: Badge[] = badgesData.badges;
 
 
 export const ROLES: Role[] = [
-  { name: 'Citizen', Icon: User, avatar: 'citizen-avatar', description: 'The everyday hero whose small actions can ripple into great change.' },
-  { name: 'Student', Icon: GraduationCap, avatar: 'student-avatar', description: 'The voice of tomorrow, bridging old struggles with new ideas and technology.' },
-  { name: 'Mayor', Icon: Building, avatar: 'mayor-avatar', description: 'The burden of leadership, balancing short-term popularity with long-term survival.' },
-  { name: 'Environmentalist', Icon: HandHelping, avatar: 'environmentalist-avatar', description: 'The guardian of nature, fighting battles few dare to fight for the planet.' },
-  { name: 'Industrialist', Icon: Factory, avatar: 'industrialist-avatar', description: 'The titan of industry with the power to build a sustainable future or accelerate collapse.' },
-  { name: 'Farmer', Icon: Tractor, avatar: 'farmer-avatar', description: 'The keeper of the land whose choices determine if millions eat or starve.' },
-  { name: 'Scientist', Icon: FlaskConical, avatar: 'scientist-avatar', description: 'The dreamer of tomorrow, whose innovations can save all, or only a few.' },
+  { name: 'Citizen', Icon: User, description: 'The everyday hero whose small actions can ripple into great change.' },
+  { name: 'Student', Icon: GraduationCap, description: 'The voice of tomorrow, bridging old struggles with new ideas and technology.' },
+  { name: 'Mayor', Icon: Building, description: 'The burden of leadership, balancing short-term popularity with long-term survival.' },
+  { name: 'Environmentalist', Icon: HandHelping, description: 'The guardian of nature, fighting battles few dare to fight for the planet.' },
+  { name: 'Industrialist', Icon: Factory, description: 'The titan of industry with the power to build a sustainable future or accelerate collapse.' },
+  { name: 'Farmer', Icon: Tractor, description: 'The keeper of the land whose choices determine if millions eat or starve.' },
+  { name: 'Scientist', Icon: FlaskConical, description: 'The dreamer of tomorrow, whose innovations can save all, or only a few.' },
 ];
 
-export const ENDGAME_ROLE: Role = { name: 'National / Global Leader', Icon: Globe, avatar: 'leader-avatar', description: 'The shaper of destiny, whose courage or cowardice will write Earth’s final history.' };
+export const ENDGAME_ROLE: Role = { name: 'National / Global Leader', Icon: Globe, description: 'The shaper of destiny, whose courage or cowardice will write Earth’s final history.' };
 
 
 export const INITIAL_METRICS: CityMetrics = {
@@ -222,8 +219,6 @@ export const STORIES: RoleStories = {
         situation: "A new day begins, but something feels different.",
         story: "The alarm buzzed at 6:30. You stare at the ceiling fan, blades squeaking faintly. Outside, the town is waking: horns in the distance, a hawker calling about fresh bread, crows circling over the market roofs. Today feels like any other… but a strange thought whispers: 'What you choose today might matter more than usual.'",
         choices: [],
-        imageUrl: 'story-sunrise-window',
-        imageHint: 'sunrise window',
         nextChapter: 'chapter1',
       },
       'chapter1': {
@@ -237,8 +232,6 @@ export const STORIES: RoleStories = {
           { text: 'A Rebel Spirit — They mutter at the mirror: “Things need to change.”', consequence: 'You gain bold, confrontational options. Faster impact, but you risk backlash and strained relations.', apply: m => ({ ...m, happiness: m.happiness - 1, resources: m.resources +1 }), nextChapter: 'chapter2' },
           { text: 'A Peacemaker — They comb carefully, whisper: “No fights today.”', consequence: 'Dialogue emphasizes compromise. People trust you as a bridge-builder, but change comes slower.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter2' }
         ],
-        imageUrl: 'story-mirror-reflection',
-        imageHint: 'mirror reflection'
       },
       'chapter2': {
         chapter: 2,
@@ -251,8 +244,6 @@ export const STORIES: RoleStories = {
           { text: 'Farmer’s Family', consequence: 'Drought and soil issues are familiar. You have credibility with nature-based solutions.', apply: m => ({ ...m, biodiversity: m.biodiversity - 1 }), nextChapter: 'chapter3' },
           { text: 'Supportive Family', consequence: 'Parents cheer your ideas, but grades still rule the table. Easier support, but less dramatic conflict at home.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter3' }
         ],
-        imageUrl: 'story-family-breakfast',
-        imageHint: 'family breakfast'
       },
       'chapter3': {
         chapter: 3,
@@ -265,8 +256,6 @@ export const STORIES: RoleStories = {
           { text: 'A 📖 Journal — You write poetry, essays, stirring speeches.', consequence: 'Words move friends and teachers. Your voice rallies crowds but lacks “hard proof.”', apply: m => ({ ...m }), nextChapter: 'chapter4' },
           { text: 'A 💻 Laptop — You design, code, or run digital campaigns.', consequence: 'Online reach boosts awareness. Tech skills let you scale faster, but elders dismiss “online noise.”', apply: m => ({ ...m }), nextChapter: 'chapter4' }
         ],
-        imageUrl: 'story-packing-bag',
-        imageHint: 'packing bag'
       },
       'chapter4': {
         chapter: 4,
@@ -279,8 +268,6 @@ export const STORIES: RoleStories = {
           { text: 'The 🚌 Bus Ride', consequence: 'Packed, noisy, full of overheard gossip. You gain insights into town opinions — who cares, who doesn’t.', apply: m => ({ ...m }), nextChapter: 'chapter5' },
           { text: 'The 🚙 Carpool', consequence: 'Comfortable, but guilt creeps in. Neighbors may treat you as privileged, harder to connect with the poor.', apply: m => ({ ...m, resources: m.resources - 1 }), nextChapter: 'chapter5' }
         ],
-        imageUrl: 'story-busy-street',
-        imageHint: 'busy street'
       },
       'chapter5': {
         chapter: 5,
@@ -294,8 +281,6 @@ export const STORIES: RoleStories = {
           { text: 'Hybrid campaign: Blend data + stories (photos, art, tech).', consequence: 'Balanced, versatile start. Requires effort and time, but potentially most impactful.', apply: m => ({ ...m }), nextChapter: 'chapter6' },
           { text: 'Minimal effort: Just enough to pass.', consequence: 'Stress-free. You fade into normal life. Later regret haunts you.', apply: m => ({ ...m }), nextChapter: 'end' }
         ],
-        imageUrl: 'story-college-courtyard',
-        imageHint: 'college courtyard'
       },
       'chapter6': {
         chapter: 6,
@@ -309,8 +294,6 @@ export const STORIES: RoleStories = {
           { text: 'Defuse with humor — Joke about it, ask lightly.', consequence: 'Everyone laughs, tension fades. No strong enemies, but no real change.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter7' },
           { text: 'Call authority — Bring the guard, Raju.', consequence: 'Quick fix. Relies on external power; youth lose chance to self-lead.', apply: m => ({ ...m }), nextChapter: 'chapter7' }
         ],
-        imageUrl: 'story-polluted-river',
-        imageHint: 'polluted river'
       },
       'chapter7': {
         chapter: 7,
@@ -324,8 +307,6 @@ export const STORIES: RoleStories = {
           { text: 'Offer sacrifice: Work extra shifts to avoid tension.', consequence: 'Parents grateful. You burn out, project slows.', apply: m => ({ ...m, resources: m.resources - 2 }), nextChapter: 'chapter8' },
           { text: 'Share your work emotionally: Show them photos/art/stories.', consequence: 'They’re moved; father confesses factory fears. Family becomes conflicted but involved.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter8' }
         ],
-        imageUrl: 'story-tense-conversation',
-        imageHint: 'tense conversation'
       },
       'chapter8': {
         chapter: 8,
@@ -339,8 +320,6 @@ export const STORIES: RoleStories = {
           { text: 'Hold back, gather more.', consequence: 'Safety, patience. Miss early momentum.', apply: m => ({ ...m }), nextChapter: 'end' },
           { text: 'Post openly with your name.', consequence: 'Brave, risky. Family may face heat. Fast mobilization, but enemies form quickly.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'end' }
         ],
-        imageUrl: 'story-child-dirty-water',
-        imageHint: 'child dirty water'
       },
       'end': {
         chapter: 100,
@@ -348,8 +327,7 @@ export const STORIES: RoleStories = {
         situation: "Your initial choices have been made, and the path ahead is beginning to form.",
         story: "That night, the Student stood at their window, river glinting faintly in the moonlight. Their choices so far already shaped the path ahead. Tomorrow, ripples would grow into waves.",
         choices: [],
-        imageUrl: 'story-moonlit-river',
-        imageHint: 'moonlit river'
+        nextChapter: 'end'
       }
     }
   },

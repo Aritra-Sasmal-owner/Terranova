@@ -24,7 +24,6 @@ import {
   BADGES,
   Badge,
   QuizQuestion,
-  PlaceholderImage,
 } from '@/lib/definitions';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
@@ -46,7 +45,6 @@ import BadgeEarnedDialog from './badge-earned-dialog';
 import QuizDialog from './quiz-dialog';
 import quizzes from '@/lib/quizzes.json';
 import { fetchAiCommentary } from '@/app/actions';
-import placeholderData from '@/lib/placeholder-images.json';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -77,7 +75,6 @@ function MainContent() {
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
 
   const sidebar = useSidebar();
-  const placeholderImages: PlaceholderImage[] = placeholderData.placeholderImages;
 
   useEffect(() => {
     const savedState = localStorage.getItem('terranova-save');
@@ -322,7 +319,6 @@ function MainContent() {
           }}
           roles={ROLES}
           onRoleSelect={handleRoleSelect}
-          placeholderImages={placeholderImages}
         />
       </div>
     );
@@ -382,7 +378,6 @@ function MainContent() {
                 }}
                 aiCommentary={aiCommentary}
                 isCommentaryLoading={isCommentaryPending}
-                placeholderImages={placeholderImages}
               />
             </div>
           </div>
@@ -420,7 +415,6 @@ function MainContent() {
         finalMetrics={metrics}
         initialMetrics={initialMetrics}
         currentRole={role}
-        placeholderImages={placeholderImages}
       />}
 
       <AlertDialog open={isCriticalState} onOpenChange={setIsCriticalState}>

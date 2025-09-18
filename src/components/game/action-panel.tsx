@@ -21,50 +21,26 @@ interface ActionPanelProps {
   onResetProgress: () => void;
   aiCommentary: string | null;
   isCommentaryLoading: boolean;
-  placeholderImages: PlaceholderImage[];
 }
 
-export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading, placeholderImages }: ActionPanelProps) {
+export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading }: ActionPanelProps) {
   const { role, playerName } = useGameState();
   
   if (!role) return null;
   
-  const avatar = placeholderImages.find((img) => img.id === role.avatar);
-  const chapterImage = chapter.imageUrl ? placeholderImages.find((img) => img.id === chapter.imageUrl) : null;
-
-
   return (
     <div className="flex flex-col items-center gap-8 w-full">
         <div className="grid grid-cols-1 md:grid-cols-[128px_1fr] items-start gap-8 w-full">
-            {avatar && (
             <div className="relative mx-auto md:mx-0">
-                <Image
-                src={avatar.imageUrl}
-                alt={`${role.name} avatar`}
-                width={128}
-                height={128}
-                className="rounded-full ring-4 ring-primary shadow-lg"
-                data-ai-hint={avatar.imageHint}
-                />
+                <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center ring-4 ring-primary shadow-lg">
+                  <role.Icon className="w-16 h-16 text-primary" />
+                </div>
                 <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-bold shadow-md w-max">
                 {playerName}
                 </div>
             </div>
-            )}
             <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
                 <CardContent className="text-left p-6 space-y-4">
-                    {chapterImage && (
-                      <div className="mb-4 rounded-lg overflow-hidden">
-                        <Image 
-                          src={chapterImage.imageUrl}
-                          alt={chapter.title}
-                          width={600}
-                          height={400}
-                          className="w-full object-cover"
-                          data-ai-hint={chapterImage.imageHint}
-                        />
-                      </div>
-                    )}
                     <p className="text-lg md:text-xl leading-relaxed text-foreground/90 flex-1">
                     {chapter.story}
                     </p>

@@ -1,8 +1,8 @@
 
+
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -15,7 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { Role, PlaceholderImage } from '@/lib/definitions';
+import type { Role } from '@/lib/definitions';
 import { STORIES } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import { X, ArrowLeft } from 'lucide-react';
@@ -25,7 +25,6 @@ interface RoleSelectionDialogProps {
   onClose: () => void;
   roles: Role[];
   onRoleSelect: (role: Role, name: string) => void;
-  placeholderImages: PlaceholderImage[];
 }
 
 export default function RoleSelectionDialog({
@@ -33,15 +32,10 @@ export default function RoleSelectionDialog({
   onClose,
   roles,
   onRoleSelect,
-  placeholderImages
 }: RoleSelectionDialogProps) {
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [playerName, setPlayerName] = useState('');
   const [showIntro, setShowIntro] = useState(false);
-
-  const getAvatar = (role: Role) => {
-    return placeholderImages.find((img) => img.id === role.avatar);
-  };
 
   const handleBack = () => {
     if (showIntro) {
@@ -84,21 +78,14 @@ export default function RoleSelectionDialog({
   }
 
   const renderNameInput = () => {
-    const avatar = getAvatar(selectedRole!);
+    if (!selectedRole) return null;
     return (
       <div className="flex flex-col items-center gap-6 py-8">
-        {avatar && (
-          <Image
-            src={avatar.imageUrl}
-            alt={`${selectedRole!.name} avatar`}
-            width={128}
-            height={128}
-            className="rounded-full ring-4 ring-primary shadow-lg"
-            data-ai-hint={avatar.imageHint}
-          />
-        )}
+          <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center ring-4 ring-primary shadow-lg">
+              <selectedRole.Icon className="w-16 h-16 text-primary" />
+          </div>
         <div className="text-center">
-          <h3 className="font-headline text-3xl">{selectedRole!.name}</h3>
+          <h3 className="font-headline text-3xl">{selectedRole.name}</h3>
         </div>
         <div className="w-full max-w-sm space-y-2 text-center">
           <Label htmlFor="playerName" className="text-lg">What is your name?</Label>
@@ -119,26 +106,19 @@ export default function RoleSelectionDialog({
   };
 
   const renderIntro = () => {
-    const avatar = getAvatar(selectedRole!);
+    if (!selectedRole) return null;
     return (
       <div className="flex flex-col items-center gap-8 py-8">
         <div className="text-center">
           <h3 className="font-headline text-4xl">Welcome, {playerName}</h3>
-          <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole!.name}.</p>
+          <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole.name}.</p>
         </div>
         <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
-          {avatar && (
-            <Image
-              src={avatar.imageUrl}
-              alt={`${selectedRole!.name} avatar`}
-              width={128}
-              height={128}
-              className="rounded-full ring-4 ring-primary shadow-lg flex-shrink-0"
-              data-ai-hint={avatar.imageHint}
-            />
-          )}
+            <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center ring-4 ring-primary shadow-lg flex-shrink-0">
+                <selectedRole.Icon className="w-16 h-16 text-primary" />
+            </div>
           <p className="text-muted-foreground text-xl leading-relaxed border-t-2 md:border-t-0 md:border-l-2 border-border pt-6 md:pt-0 md:pl-8">
-            {getRoleStory(selectedRole!)}
+            {getRoleStory(selectedRole)}
           </p>
         </div>
         <div className="flex gap-4 mt-6">
@@ -152,7 +132,6 @@ export default function RoleSelectionDialog({
   const renderRoleSelection = () => (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-4">
         {roles.map((role) => {
-            const avatar = getAvatar(role);
             return (
               <Card
                   key={role.name}
@@ -160,16 +139,9 @@ export default function RoleSelectionDialog({
                   onClick={() => handleSelectClick(role)}
               >
                   <CardContent className="flex flex-col items-center p-3 md:p-6 gap-3 md:gap-4">
-                      {avatar && (
-                          <Image
-                              src={avatar.imageUrl}
-                              alt={`${role.name} avatar`}
-                              width={80}
-                              height={80}
-                              className="rounded-full group-hover:ring-4 ring-primary transition-all duration-300"
-                              data-ai-hint={avatar.imageHint}
-                          />
-                      )}
+                      <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center group-hover:ring-4 ring-primary transition-all duration-300">
+                          <role.Icon className="w-10 h-10 text-primary" />
+                      </div>
                       <div className="flex-grow">
                           <CardTitle className="font-headline text-lg md:text-xl">{role.name}</CardTitle>
                           <p className="text-muted-foreground text-xs md:text-sm mt-1 line-clamp-3">{role.description}</p>

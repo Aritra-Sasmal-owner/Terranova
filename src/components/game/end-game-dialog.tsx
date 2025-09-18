@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import type { Role, CityMetrics, PlaceholderImage } from '@/lib/definitions';
+import type { Role, CityMetrics } from '@/lib/definitions';
 import SummaryChart from './summary-chart';
 import { ENDGAME_ROLE } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
@@ -26,7 +26,6 @@ interface EndGameDialogProps {
   currentRole: Role;
   initialMetrics: CityMetrics;
   finalMetrics: CityMetrics;
-  placeholderImages: PlaceholderImage[];
 }
 
 export default function EndGameDialog({
@@ -36,12 +35,7 @@ export default function EndGameDialog({
   currentRole,
   initialMetrics,
   finalMetrics,
-  placeholderImages,
 }: EndGameDialogProps) {
-
-  const getAvatar = (role: Role) => {
-    return placeholderImages.find((img) => img.id === role.avatar);
-  };
 
   const title = isWin ? "Congratulations! A New Challenge Awaits." : "The world has collapsed...";
   const description = isWin
@@ -76,16 +70,9 @@ export default function EndGameDialog({
                     className="flex flex-col hover:bg-secondary hover:shadow-lg transition-all"
                     >
                     <CardHeader className="flex flex-row items-center gap-4">
-                        {getAvatar(ENDGAME_ROLE) && (
-                            <Image
-                                src={getAvatar(ENDGAME_ROLE)!.imageUrl}
-                                alt={`${ENDGAME_ROLE.name} avatar`}
-                                width={64}
-                                height={64}
-                                className="rounded-full"
-                                data-ai-hint={getAvatar(ENDGAME_ROLE)!.imageHint}
-                            />
-                        )}
+                        <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
+                            <ENDGAME_ROLE.Icon className="w-8 h-8 text-primary" />
+                        </div>
                         <div>
                         <CardTitle className="font-headline text-xl">{isWin ? `New Role: ${ENDGAME_ROLE.name}` : "Game Over"}</CardTitle>
                         </div>
