@@ -16,10 +16,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Role } from '@/lib/definitions';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { STORIES } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import { X, ArrowLeft } from 'lucide-react';
+import placeholderData from '@/lib/placeholder-images.json';
+
+const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;

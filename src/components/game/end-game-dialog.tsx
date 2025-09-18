@@ -12,13 +12,15 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { Role, CityMetrics } from '@/lib/definitions';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import SummaryChart from './summary-chart';
 import { ENDGAME_ROLE } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import ecoTips from '@/lib/eco-tips.json';
 import { Lightbulb } from 'lucide-react';
 import React from 'react';
+import placeholderData from '@/lib/placeholder-images.json';
+
+const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface EndGameDialogProps {
   isOpen: boolean;

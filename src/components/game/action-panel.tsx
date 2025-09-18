@@ -12,8 +12,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import type { Chapter, Choice } from '@/lib/definitions';
 import { RefreshCw, Trash2, Bot } from 'lucide-react';
 import { useGameState } from './game-state-provider';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Skeleton } from '../ui/skeleton';
+import placeholderData from '@/lib/placeholder-images.json';
+
+const PlaceHolderImages = placeholderData.placeholderImages;
 
 interface ActionPanelProps {
   chapter: Chapter;
