@@ -5,25 +5,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { BADGES, BADGE_ICONS } from '@/lib/definitions';
 import { Award } from 'lucide-react';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface BadgesDisplayProps {
   earnedBadges: string[];
 }
 
 export default function BadgesDisplay({ earnedBadges }: BadgesDisplayProps) {
+  const { t } = useLocalization();
   const allBadges = BADGES;
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline text-lg">Achievements</CardTitle>
+        <CardTitle className="font-headline text-lg">{t('achievements.title')}</CardTitle>
         <CardDescription className="text-xs">
-          Badges earned for your choices.
+          {t('achievements.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
         {allBadges.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No achievements yet.</p>
+          <p className="text-sm text-muted-foreground">{t('achievements.none')}</p>
         ) : (
             <TooltipProvider>
                 <div className="grid grid-cols-5 gap-3">
@@ -42,9 +44,9 @@ export default function BadgesDisplay({ earnedBadges }: BadgesDisplayProps) {
                         </div>
                         </TooltipTrigger>
                         <TooltipContent side="bottom" className="max-w-xs text-center p-3">
-                            <p className="font-bold">{badge.title}</p>
-                            <p className="text-sm">{badge.description}</p>
-                            {!isEarned && <p className="text-xs text-destructive mt-1">(Not yet earned)</p>}
+                            <p className="font-bold">{t(badge.title)}</p>
+                            <p className="text-sm">{t(badge.description)}</p>
+                            {!isEarned && <p className="text-xs text-destructive mt-1">({t('achievements.notEarned')})</p>}
                         </TooltipContent>
                     </Tooltip>
                     );

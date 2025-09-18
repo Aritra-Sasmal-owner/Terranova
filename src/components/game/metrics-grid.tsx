@@ -7,6 +7,7 @@ import { type CityMetrics, METRIC_DETAILS } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
 import { ArrowUp, ArrowDown, Users } from 'lucide-react';
 import { MetricBar } from './metric-bar';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface MetricsGridProps {
   metrics: CityMetrics;
@@ -15,6 +16,7 @@ interface MetricsGridProps {
 
 export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridProps) {
   const [changedMetrics, setChangedMetrics] = useState<Map<string, number>>(new Map());
+  const { t } = useLocalization();
 
   useEffect(() => {
     if (previousMetrics) {
@@ -58,7 +60,7 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">City Metrics</CardTitle>
+        <CardTitle className="font-headline text-2xl">{t('metrics.title')}</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
@@ -66,7 +68,7 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <Users className="w-5 h-5 text-accent" />
-                        <p className="text-sm font-medium text-foreground/90">Population</p>
+                        <p className="text-sm font-medium text-foreground/90">{t('metrics.population.label')}</p>
                     </div>
                     {renderChange('population', metrics.population)}
                 </div>
@@ -84,7 +86,7 @@ export default function MetricsGrid({ metrics, previousMetrics }: MetricsGridPro
                 <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                         <Icon className="w-5 h-5 text-accent" />
-                        <p className="text-sm font-medium text-foreground/90">{label}</p>
+                        <p className="text-sm font-medium text-foreground/90">{t(label)}</p>
                     </div>
                     {renderChange(key, value)}
                 </div>

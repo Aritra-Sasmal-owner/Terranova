@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { GameStateProvider } from '@/components/game/game-state-provider';
+import { LanguageProvider } from '@/hooks/use-localization';
 
 export const metadata: Metadata = {
   title: 'TerraNova',
@@ -34,9 +35,11 @@ export default function RootLayout({
           'min-h-screen bg-background font-body antialiased'
         )}
       >
-        <GameStateProvider>
-          {children}
-        </GameStateProvider>
+        <LanguageProvider>
+          <GameStateProvider>
+            {children}
+          </GameStateProvider>
+        </LanguageProvider>
         <Toaster />
       </body>
     </html>

@@ -1,0 +1,135 @@
+{
+    "appName": "ਟੈਰਾਨੋਵਾ",
+    "vitalsTitle": "ਮਹੱਤਵਪੂਰਨ ਅੰਕੜੇ",
+    "showVitalsButton": "ਅੰਕੜੇ ਵੇਖੋ",
+    "chapter": "ਅਧਿਆਇ",
+    "viewStoryButton": "ਕਹਾਣੀ ਵੇਖੋ",
+    "storyContinues": "ਕਹਾਣੀ ਜਾਰੀ ਹੈ...",
+    "changeRoleButton": "ਭੂਮਿਕਾ ਬਦਲੋ",
+    "resetProgressButton": "ਤਰੱਕੀ ਰੀਸੈਟ ਕਰੋ",
+    "likelyOutcome": "ਸੰਭਾਵित ਨਤੀਜਾ",
+    "backButton": "ਪਿੱਛੇ",
+    "confirmButton": "ਪੁਸ਼టి ਕਰੋ",
+    "closeButton": "ਬੰਦ ਕਰੋ",
+    "continueButton": "ਜਾਰੀ ਰੱਖੋ",
+    "error": "ਗਲਤੀ",
+    "unlockConditions": {
+        "metric": "Requires specific metric conditions. (pa)"
+    },
+    "aiAdvisor": {
+        "title": "AI Advisor Commentary (pa)"
+    },
+    "metrics": {
+        "title": "City Metrics (pa)",
+        "population": { "label": "Population (pa)" },
+        "pollution": { "label": "Pollution (pa)" },
+        "resources": { "label": "Resources (pa)" },
+        "happiness": { "label": "Happiness (pa)" },
+        "biodiversity": { "label": "Biodiversity (pa)" },
+        "waterSupply": { "label": "Water Supply (pa)" },
+        "climateStability": { "label": "Climate Stability (pa)" },
+        "healthcareCost": { "label": "Healthcare Cost (pa)" }
+    },
+    "policyAdvisor": {
+        "title": "Policy Advisor (pa)",
+        "description": "Get an AI-powered policy suggestion. (pa)",
+        "button": "Suggest Policy (pa)",
+        "effects": "Likely Effects (pa)",
+        "goals": "reduce pollution, increase happiness, ensure stability (pa)",
+        "error": "Could not fetch policy suggestion. (pa)"
+    },
+    "achievements": {
+        "title": "Achievements (pa)",
+        "description": "Badges earned for your choices. (pa)",
+        "none": "No achievements yet. (pa)",
+        "notEarned": "Not yet earned (pa)"
+    },
+    "badgeEarned": {
+        "title": "Achievement Unlocked! (pa)",
+        "description": "You have earned the \"{{badgeName}}\" badge. (pa)"
+    },
+    "dailyFact": {
+        "title": "Daily Eco-Fact (pa)",
+        "description": "Here's a thought for your day in TerraNova! (pa)",
+        "button": "Continue Your Journey (pa)"
+    },
+    "endGame": {
+        "win": {
+            "title": "Congratulations! A New Challenge Awaits. (pa)",
+            "description": "Your wise decisions as {{roleName}} have led to a sustainable future. But the world needs more. You must now take on the role of a Global Leader. (pa)"
+        },
+        "loss": {
+            "title": "The world has collapsed... (pa)",
+            "description": "The world couldn't recover from the choices made. You can try again to save it. (pa)"
+        },
+        "newRole": "New Role: {{roleName}} (pa)",
+        "gameOver": "Game Over (pa)",
+        "tryAgainDescription": "Your journey has ended, but the world's story is not over. (pa)",
+        "acceptButton": "Accept New Role (pa)",
+        "tryAgainButton": "Try Again (pa)"
+    },
+    "resourceLibrary": {
+        "title": "Resource Library (pa)",
+        "description": "Take these ideas with you into the real world! (pa)"
+    },
+    "summaryChart": {
+        "title": "Your Impact Summary (pa)",
+        "description": "Changes from start to end of your role (pa)",
+        "noPositiveChanges": "No positive changes (pa)",
+        "change": "Change (pa)"
+    },
+    "timeline": {
+        "title": "The Story of the {{roleName}} (pa)",
+        "description": "This is the path you are walking. Your choices shape the chapters to come. (pa)"
+    },
+    "quiz": {
+        "title": "Pop Quiz! (pa)",
+        "description": "Answer correctly for a small bonus! (pa)",
+        "correct": "Correct! (pa)",
+        "incorrect": "Not Quite... (pa)",
+        "bonus": "Well done! As a bonus, your city's {{metric}} has increased by {{value}}. (pa)",
+        "correctAnswerWas": "The correct answer was: (pa)",
+        "checkAnswer": "Check Answer (pa)"
+    },
+    "roleSelection": {
+        "title": "Your Journey Begins: Who Will You Become? (pa)",
+        "description": "Your choice will determine your perspective and influence on the world. (pa)",
+        "becoming": "Becoming the {{roleName}} (pa)",
+        "namePrompt": "What is your name? (pa)",
+        "namePlaceholder": "E.g., Alex (pa)",
+        "welcome": "Welcome, {{playerName}} (pa)",
+        "pathChosen": "You have chosen the path of the {{roleName}}. (pa)",
+        "startButton": "Start Your Story (pa)"
+    },
+    "criticalState": {
+        "title": "Warning: Critical Condition! (pa)",
+        "description": "The Earth's health is dangerously low. The ecosystem is on the verge of collapse. Your next decisions are crucial to avoid total disaster. (pa)",
+        "confirm": "I Understand (pa)"
+    },
+    "roles": {
+        "Citizen": "Citizen (pa)",
+        "Student": "Student (pa)",
+        "Mayor": "Mayor (pa)",
+        "Environmentalist": "Environmentalist (pa)",
+        "Industrialist": "Industrialist (pa)",
+        "Farmer": "Farmer (pa)",
+        "Scientist": "Scientist (pa)",
+        "National / Global Leader": "National / Global Leader (pa)"
+    },
+    "stories": {
+        "default": { "start": { "title": "The Journey Begins (pa)", "situation": "A new story is about to unfold. Your choices will shape the future. (pa)", "story": "Welcome to TerraNova. The fate of this world is in your hands. Choose your path wisely. (pa)" }},
+        "citizen": {
+            "chapter1": {
+                "title": "A Mother's Resolve (pa)",
+                "situation": "The city air is thick with smog, and your daughter's persistent cough is a constant reminder of the growing pollution. (pa)",
+                "story": "You return from a long day to find your daughter coughing again... (pa)",
+                "choice1": { "text": "Organize a community cleanup drive. (pa)", "consequence": "This fosters community spirit... (pa)" },
+                "choice2": { "text": "Attend local council meetings to voice concerns. (pa)", "consequence": "Engaging with civic processes is slow... (pa)" },
+                "choice3": { "text": "Invest in an expensive home air purifier. (pa)", "consequence": "This addresses the immediate symptom... (pa)" }
+            }
+        }
+    },
+    "badges": {
+        "community-organizer": { "title": "Community Organizer (pa)", "description": "Awarded for successfully organizing a community-led initiative. (pa)" }
+    }
+}

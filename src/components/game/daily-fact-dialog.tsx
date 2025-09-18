@@ -13,6 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Lightbulb } from 'lucide-react';
 import facts from '@/lib/facts.json';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface DailyFactDialogProps {
   isOpen: boolean;
@@ -20,15 +21,17 @@ interface DailyFactDialogProps {
 }
 
 export default function DailyFactDialog({ isOpen, onClose }: DailyFactDialogProps) {
+  const { t, language } = useLocalization();
   const [fact, setFact] = useState({ title: '', description: '' });
 
   useEffect(() => {
     if (isOpen) {
-      // Select a random fact
-      const randomFact = facts[Math.floor(Math.random() * facts.length)];
+      const factsData = facts as any;
+      const langFacts = factsData[language];
+      const randomFact = langFacts[Math.floor(Math.random() * langFacts.length)];
       setFact(randomFact);
     }
-  }, [isOpen]);
+  }, [isOpen, language]);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -36,10 +39,10 @@ export default function DailyFactDialog({ isOpen, onClose }: DailyFactDialogProp
         <DialogHeader className="items-center text-center">
           <Lightbulb className="w-12 h-12 text-primary mb-4" />
           <DialogTitle className="font-headline text-2xl">
-            Daily Eco-Fact
+            {t('dailyFact.title')}
           </DialogTitle>
           <DialogDescription className="text-base pt-2">
-            Here's a thought for your day in TerraNova!
+            {t('dailyFact.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -49,7 +52,7 @@ export default function DailyFactDialog({ isOpen, onClose }: DailyFactDialogProp
         </div>
 
         <DialogFooter>
-          <Button onClick={onClose} className="w-full">Continue Your Journey</Button>
+          <Button onClick={onClose} className="w-full">{t('dailyFact.button')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

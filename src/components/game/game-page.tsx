@@ -45,6 +45,7 @@ import BadgeEarnedDialog from './badge-earned-dialog';
 import QuizDialog from './quiz-dialog';
 import quizzes from '@/lib/quizzes.json';
 import { fetchAiCommentary } from '@/app/actions';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface GameSaveState {
   metrics: CityMetrics;
@@ -75,6 +76,7 @@ function MainContent() {
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
 
   const sidebar = useSidebar();
+  const { t, language } = useLocalization();
 
   useEffect(() => {
     const savedState = localStorage.getItem('terranova-save');
@@ -156,7 +158,7 @@ function MainContent() {
     setMetrics(newMetrics);
 
     startCommentaryTransition(async () => {
-        const result = await fetchAiCommentary({ previousMetrics: currentMetrics, currentMetrics: newMetrics, choiceText: choice.text });
+        const result = await fetchAiCommentary({ previousMetrics: currentMetrics, currentMetrics: newMetrics, choiceText: t(choice.text) });
         if(result.success && result.data) {
             setAiCommentary(result.data.commentary);
         } else {
@@ -174,7 +176,8 @@ function MainContent() {
 
     // Random chance to trigger a quiz
     if (Math.random() < 0.25) { // 25% chance
-      const randomQuiz = quizzes[Math.floor(Math.random() * quizzes.length)];
+      const quizzesData = quizzes as any;
+      const randomQuiz = quizzesData[language][Math.floor(Math.random() * quizzesData[language].length)];
       setActiveQuiz(randomQuiz as QuizQuestion);
     }
     
@@ -244,19 +247,19 @@ function MainContent() {
 
       if(typeof choice.unlockCondition === 'function') {
         isAvailable = choice.unlockCondition(metrics);
-        unlockConditionText = `Requires specific metric conditions.`; 
+        unlockConditionText = t('unlockConditions.metric'); 
       } else if (typeof choice.unlockCondition === 'string') {
         isAvailable = false;
-        unlockConditionText = choice.unlockCondition;
+        unlockConditionText = t(choice.unlockCondition);
       }
       
-      const lockedText = choice.lockedText || choice.text;
+      const lockedText = choice.lockedText ? t(choice.lockedText) : t(choice.text);
 
       return { ...choice, isAvailable, unlockCondition: unlockConditionText, lockedText };
     });
 
     return { ...chapter, choices: processedChoices };
-  }, [role, currentChapterKey, metrics]);
+  }, [role, currentChapterKey, metrics, t]);
 
    // Auto-advance for non-interactive chapters
    useEffect(() => {
@@ -331,7 +334,7 @@ function MainContent() {
           <SidebarHeader>
             <DecoLine className="w-24 text-primary" />
             <div className="flex justify-between items-center">
-              <h2 className="font-headline text-2xl">Vitals</h2>
+              <h2 className="font-headline text-2xl">{t('vitalsTitle')}</h2>
               <SidebarTrigger asChild>
                 <Button variant="ghost" size="icon"><PanelLeft /></Button>
               </SidebarTrigger>
@@ -353,7 +356,7 @@ function MainContent() {
             <div className="flex items-center mb-4">
               <SidebarTrigger asChild>
                  <Button variant="outline" size="sm">
-                  <PanelLeft className="mr-2" /> Show Vitals
+                  <PanelLeft className="mr-2" /> {t('showVitalsButton')}
                 </Button>
               </SidebarTrigger>
             </div>
@@ -424,15 +427,15 @@ function MainContent() {
               <AlertTriangle className="w-12 h-12 text-destructive" />
             </div>
             <AlertDialogTitle className="text-center font-headline text-2xl">
-              Warning: Critical Condition!
+              {t('criticalState.title')}
             </AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-              The Earth's health is dangerously low. The ecosystem is on the verge of collapse. Your next decisions are crucial to avoid total disaster.
+              {t('criticalState.description')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogAction onClick={() => setIsCriticalState(false)}>
-              I Understand
+              {t('criticalState.confirm')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

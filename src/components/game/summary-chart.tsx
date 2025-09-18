@@ -14,6 +14,7 @@ import {
   ChartContainer,
 } from "@/components/ui/chart"
 import { CityMetrics, METRIC_DETAILS } from "@/lib/definitions"
+import { useLocalization } from "@/hooks/use-localization"
 
 interface SummaryChartProps {
     initialMetrics: CityMetrics;
@@ -30,6 +31,8 @@ const COLORS = {
 };
 
 export default function SummaryChart({ initialMetrics, finalMetrics }: SummaryChartProps) {
+  const { t } = useLocalization();
+
   const chartData = React.useMemo(() => {
     const data = (Object.keys(finalMetrics) as Array<keyof CityMetrics>)
       .filter(key => key !== 'population')
@@ -45,19 +48,19 @@ export default function SummaryChart({ initialMetrics, finalMetrics }: SummaryCh
         }
 
         return {
-          name: details.label,
+          name: t(details.label),
           value: change,
           fill: COLORS[key as keyof typeof COLORS] || '#8884d8'
         };
       }).filter(item => item.value !== 0);
     
       if (data.every(d => d.value <= 0)) {
-        return [{ name: "No positive changes", value: 1, fill: '#6b7280' }];
+        return [{ name: t('summaryChart.noPositiveChanges'), value: 1, fill: '#6b7280' }];
       }
 
       return data.filter(d => d.value > 0);
 
-  }, [initialMetrics, finalMetrics]);
+  }, [initialMetrics, finalMetrics, t]);
 
   const chartConfig = Object.fromEntries(
     chartData.map(item => [item.name, { label: item.name, color: item.fill }])
@@ -66,8 +69,8 @@ export default function SummaryChart({ initialMetrics, finalMetrics }: SummaryCh
   return (
     <Card className="flex flex-col">
       <CardHeader className="items-center pb-0">
-        <CardTitle>Your Impact Summary</CardTitle>
-        <CardDescription>Changes from start to end of your role</CardDescription>
+        <CardTitle>{t('summaryChart.title')}</CardTitle>
+        <CardDescription>{t('summaryChart.description')}</CardDescription>
       </CardHeader>
       <CardContent className="flex-1 pb-0">
         <ChartContainer
@@ -84,7 +87,7 @@ export default function SummaryChart({ initialMetrics, finalMetrics }: SummaryCh
                   return (
                     <div className="min-w-[8rem] rounded-lg border bg-background p-2 text-sm shadow-lg">
                       <p className="font-bold" style={{color: data.fill}}>{data.name}</p>
-                      <p>Change: {value > 0 ? '+' : ''}{value}</p>
+                      <p>{t('summaryChart.change')}: {value > 0 ? '+' : ''}{value}</p>
                     </div>
                   );
                 }

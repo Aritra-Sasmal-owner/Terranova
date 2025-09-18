@@ -19,6 +19,7 @@ import type { Role } from '@/lib/definitions';
 import { STORIES } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
 import { X, ArrowLeft } from 'lucide-react';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface RoleSelectionDialogProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ export default function RoleSelectionDialog({
   const [selectedRole, setSelectedRole] = useState<Role | null>(null);
   const [playerName, setPlayerName] = useState('');
   const [showIntro, setShowIntro] = useState(false);
+  const { t } = useLocalization();
 
   const handleBack = () => {
     if (showIntro) {
@@ -69,12 +71,13 @@ export default function RoleSelectionDialog({
   const getRoleStory = (role: Role) => {
     const roleStory = STORIES[role.name];
     if (roleStory) {
-      const initialChapter = roleStory.chapters['chapter1'] || roleStory.chapters['prologue'];
+      const initialChapterKey = role.name === 'Student' ? 'prologue' : 'chapter1';
+      const initialChapter = roleStory.chapters[initialChapterKey];
       if (initialChapter) {
-        return initialChapter.story;
+        return t(initialChapter.story);
       }
     }
-    return 'A new story awaits...';
+    return t('stories.default.start.story');
   }
 
   const renderNameInput = () => {
@@ -85,21 +88,21 @@ export default function RoleSelectionDialog({
               <selectedRole.Icon className="w-16 h-16 text-primary" />
           </div>
         <div className="text-center">
-          <h3 className="font-headline text-3xl">{selectedRole.name}</h3>
+          <h3 className="font-headline text-3xl">{t(selectedRole.name as any)}</h3>
         </div>
         <div className="w-full max-w-sm space-y-2 text-center">
-          <Label htmlFor="playerName" className="text-lg">What is your name?</Label>
+          <Label htmlFor="playerName" className="text-lg">{t('roleSelection.namePrompt')}</Label>
           <Input
             id="playerName"
-            placeholder="E.g., Alex"
+            placeholder={t('roleSelection.namePlaceholder')}
             value={playerName}
             onChange={(e) => setPlayerName(e.target.value)}
             className="text-center text-2xl h-14"
           />
         </div>
         <div className="flex gap-4 mt-4">
-          <Button variant="outline" onClick={() => setSelectedRole(null)}>Back to Roles</Button>
-          <Button size="lg" onClick={handleNameConfirm} disabled={!playerName.trim()}>Confirm Name</Button>
+          <Button variant="outline" onClick={() => setSelectedRole(null)}>{t('backButton')}</Button>
+          <Button size="lg" onClick={handleNameConfirm} disabled={!playerName.trim()}>{t('confirmButton')}</Button>
         </div>
       </div>
     )
@@ -110,8 +113,8 @@ export default function RoleSelectionDialog({
     return (
       <div className="flex flex-col items-center gap-8 py-8">
         <div className="text-center">
-          <h3 className="font-headline text-4xl">Welcome, {playerName}</h3>
-          <p className="text-muted-foreground text-lg">You have chosen the path of the {selectedRole.name}.</p>
+          <h3 className="font-headline text-4xl">{t('roleSelection.welcome', { playerName })}</h3>
+          <p className="text-muted-foreground text-lg">{t('roleSelection.pathChosen', { roleName: t(selectedRole.name as any) })}</p>
         </div>
         <div className="flex flex-col md:flex-row items-center gap-8 max-w-4xl text-center md:text-left">
             <div className="w-32 h-32 rounded-full bg-muted flex items-center justify-center ring-4 ring-primary shadow-lg flex-shrink-0">
@@ -122,8 +125,8 @@ export default function RoleSelectionDialog({
           </p>
         </div>
         <div className="flex gap-4 mt-6">
-          <Button variant="outline" onClick={() => setShowIntro(false)}>Back</Button>
-          <Button size="lg" onClick={handleStartGame}>Start Your Story</Button>
+          <Button variant="outline" onClick={() => setShowIntro(false)}>{t('backButton')}</Button>
+          <Button size="lg" onClick={handleStartGame}>{t('roleSelection.startButton')}</Button>
         </div>
       </div>
     )
@@ -143,8 +146,8 @@ export default function RoleSelectionDialog({
                           <role.Icon className="w-10 h-10 text-primary" />
                       </div>
                       <div className="flex-grow">
-                          <CardTitle className="font-headline text-lg md:text-xl">{role.name}</CardTitle>
-                          <p className="text-muted-foreground text-xs md:text-sm mt-1 line-clamp-3">{role.description}</p>
+                          <CardTitle className="font-headline text-lg md:text-xl">{t(role.name as any)}</CardTitle>
+                          <p className="text-muted-foreground text-xs md:text-sm mt-1 line-clamp-3">{t(role.description)}</p>
                       </div>
                   </CardContent>
               </Card>
@@ -158,23 +161,23 @@ export default function RoleSelectionDialog({
       <DialogContent className="max-w-7xl w-full h-[95vh] flex flex-col">
         <DialogHeader className="p-4 md:p-6 flex-shrink-0 relative">
           <DialogTitle className="font-headline text-2xl md:text-4xl text-center">
-            {!selectedRole ? 'Your Journey Begins: Who Will You Become?' : `Becoming the ${selectedRole.name}`}
+            {!selectedRole ? t('roleSelection.title') : t('roleSelection.becoming', { roleName: t(selectedRole.name as any) })}
           </DialogTitle>
           {!selectedRole && <DialogDescription className="text-center text-sm md:text-base">
-            Your choice will determine your perspective and influence on the world.
+            {t('roleSelection.description')}
           </DialogDescription>}
           
           <div className="absolute top-4 right-4">
             {selectedRole ? (
                 <Button variant="ghost" size="icon" onClick={handleBack}>
                     <ArrowLeft className="h-6 w-6" />
-                    <span className="sr-only">Back</span>
+                    <span className="sr-only">{t('backButton')}</span>
                 </Button>
             ) : (
                 <DialogClose asChild>
                     <Button variant="ghost" size="icon">
                         <X className="h-6 w-6" />
-                        <span className="sr-only">Close</span>
+                        <span className="sr-only">{t('closeButton')}</span>
                     </Button>
                 </DialogClose>
             )}

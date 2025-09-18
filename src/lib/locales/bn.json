@@ -1,0 +1,135 @@
+{
+    "appName": "টেরানোভা",
+    "vitalsTitle": "গুরুত্বপূর্ণ পরিসংখ্যান",
+    "showVitalsButton": "পরিসংখ্যান দেখুন",
+    "chapter": "অধ্যায়",
+    "viewStoryButton": "গল্প দেখুন",
+    "storyContinues": "গল্প ادامه دارد...",
+    "changeRoleButton": "ভূমিকা পরিবর্তন করুন",
+    "resetProgressButton": " অগ্রগতি পুনরায় সেট করুন",
+    "likelyOutcome": "সম্ভাব্য ফলাফল",
+    "backButton": "뒤ছনে",
+    "confirmButton": "নিশ্চित করুন",
+    "closeButton": "বন্ধ করুন",
+    "continueButton": "চালিয়ে যান",
+    "error": "ত্রুটি",
+    "unlockConditions": {
+        "metric": "Requires specific metric conditions. (bn)"
+    },
+    "aiAdvisor": {
+        "title": "AI Advisor Commentary (bn)"
+    },
+    "metrics": {
+        "title": "City Metrics (bn)",
+        "population": { "label": "Population (bn)" },
+        "pollution": { "label": "Pollution (bn)" },
+        "resources": { "label": "Resources (bn)" },
+        "happiness": { "label": "Happiness (bn)" },
+        "biodiversity": { "label": "Biodiversity (bn)" },
+        "waterSupply": { "label": "Water Supply (bn)" },
+        "climateStability": { "label": "Climate Stability (bn)" },
+        "healthcareCost": { "label": "Healthcare Cost (bn)" }
+    },
+    "policyAdvisor": {
+        "title": "Policy Advisor (bn)",
+        "description": "Get an AI-powered policy suggestion. (bn)",
+        "button": "Suggest Policy (bn)",
+        "effects": "Likely Effects (bn)",
+        "goals": "reduce pollution, increase happiness, ensure stability (bn)",
+        "error": "Could not fetch policy suggestion. (bn)"
+    },
+    "achievements": {
+        "title": "Achievements (bn)",
+        "description": "Badges earned for your choices. (bn)",
+        "none": "No achievements yet. (bn)",
+        "notEarned": "Not yet earned (bn)"
+    },
+    "badgeEarned": {
+        "title": "Achievement Unlocked! (bn)",
+        "description": "You have earned the \"{{badgeName}}\" badge. (bn)"
+    },
+    "dailyFact": {
+        "title": "Daily Eco-Fact (bn)",
+        "description": "Here's a thought for your day in TerraNova! (bn)",
+        "button": "Continue Your Journey (bn)"
+    },
+    "endGame": {
+        "win": {
+            "title": "Congratulations! A New Challenge Awaits. (bn)",
+            "description": "Your wise decisions as {{roleName}} have led to a sustainable future. But the world needs more. You must now take on the role of a Global Leader. (bn)"
+        },
+        "loss": {
+            "title": "The world has collapsed... (bn)",
+            "description": "The world couldn't recover from the choices made. You can try again to save it. (bn)"
+        },
+        "newRole": "New Role: {{roleName}} (bn)",
+        "gameOver": "Game Over (bn)",
+        "tryAgainDescription": "Your journey has ended, but the world's story is not over. (bn)",
+        "acceptButton": "Accept New Role (bn)",
+        "tryAgainButton": "Try Again (bn)"
+    },
+    "resourceLibrary": {
+        "title": "Resource Library (bn)",
+        "description": "Take these ideas with you into the real world! (bn)"
+    },
+    "summaryChart": {
+        "title": "Your Impact Summary (bn)",
+        "description": "Changes from start to end of your role (bn)",
+        "noPositiveChanges": "No positive changes (bn)",
+        "change": "Change (bn)"
+    },
+    "timeline": {
+        "title": "The Story of the {{roleName}} (bn)",
+        "description": "This is the path you are walking. Your choices shape the chapters to come. (bn)"
+    },
+    "quiz": {
+        "title": "Pop Quiz! (bn)",
+        "description": "Answer correctly for a small bonus! (bn)",
+        "correct": "Correct! (bn)",
+        "incorrect": "Not Quite... (bn)",
+        "bonus": "Well done! As a bonus, your city's {{metric}} has increased by {{value}}. (bn)",
+        "correctAnswerWas": "The correct answer was: (bn)",
+        "checkAnswer": "Check Answer (bn)"
+    },
+    "roleSelection": {
+        "title": "Your Journey Begins: Who Will You Become? (bn)",
+        "description": "Your choice will determine your perspective and influence on the world. (bn)",
+        "becoming": "Becoming the {{roleName}} (bn)",
+        "namePrompt": "What is your name? (bn)",
+        "namePlaceholder": "E.g., Alex (bn)",
+        "welcome": "Welcome, {{playerName}} (bn)",
+        "pathChosen": "You have chosen the path of the {{roleName}}. (bn)",
+        "startButton": "Start Your Story (bn)"
+    },
+    "criticalState": {
+        "title": "Warning: Critical Condition! (bn)",
+        "description": "The Earth's health is dangerously low. The ecosystem is on the verge of collapse. Your next decisions are crucial to avoid total disaster. (bn)",
+        "confirm": "I Understand (bn)"
+    },
+    "roles": {
+        "Citizen": "Citizen (bn)",
+        "Student": "Student (bn)",
+        "Mayor": "Mayor (bn)",
+        "Environmentalist": "Environmentalist (bn)",
+        "Industrialist": "Industrialist (bn)",
+        "Farmer": "Farmer (bn)",
+        "Scientist": "Scientist (bn)",
+        "National / Global Leader": "National / Global Leader (bn)"
+    },
+    "stories": {
+        "default": { "start": { "title": "The Journey Begins (bn)", "situation": "A new story is about to unfold. Your choices will shape the future. (bn)", "story": "Welcome to TerraNova. The fate of this world is in your hands. Choose your path wisely. (bn)" }},
+        "citizen": {
+            "chapter1": {
+                "title": "A Mother's Resolve (bn)",
+                "situation": "The city air is thick with smog, and your daughter's persistent cough is a constant reminder of the growing pollution. (bn)",
+                "story": "You return from a long day to find your daughter coughing again... (bn)",
+                "choice1": { "text": "Organize a community cleanup drive. (bn)", "consequence": "This fosters community spirit... (bn)" },
+                "choice2": { "text": "Attend local council meetings to voice concerns. (bn)", "consequence": "Engaging with civic processes is slow... (bn)" },
+                "choice3": { "text": "Invest in an expensive home air purifier. (bn)", "consequence": "This addresses the immediate symptom... (bn)" }
+            }
+        }
+    },
+    "badges": {
+        "community-organizer": { "title": "Community Organizer (bn)", "description": "Awarded for successfully organizing a community-led initiative. (bn)" }
+    }
+}

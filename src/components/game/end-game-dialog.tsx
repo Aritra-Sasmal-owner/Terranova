@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from 'next/image';
 import {
   Dialog,
   DialogContent,
@@ -18,6 +17,7 @@ import { ScrollArea } from '../ui/scroll-area';
 import ecoTips from '@/lib/eco-tips.json';
 import { Lightbulb } from 'lucide-react';
 import React from 'react';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface EndGameDialogProps {
   isOpen: boolean;
@@ -36,18 +36,20 @@ export default function EndGameDialog({
   initialMetrics,
   finalMetrics,
 }: EndGameDialogProps) {
+  const { t, language } = useLocalization();
 
-  const title = isWin ? "Congratulations! A New Challenge Awaits." : "The world has collapsed...";
+  const title = isWin ? t('endGame.win.title') : t('endGame.loss.title');
   const description = isWin
-    ? `Your wise decisions as ${currentRole.name} have led to a sustainable future. But the world needs more. You must now take on the role of a Global Leader.`
-    : "The world couldn't recover from the choices made. You can try again to save it.";
+    ? t('endGame.win.description', { roleName: t(currentRole.name as any) })
+    : t('endGame.loss.description');
 
   const shuffledTips = React.useMemo(() => {
     if(isOpen) {
-        return ecoTips.sort(() => 0.5 - Math.random()).slice(0, 3);
+        const tips = (ecoTips as any)[language];
+        return tips.sort(() => 0.5 - Math.random()).slice(0, 3);
     }
     return [];
-  }, [isOpen]);
+  }, [isOpen, language]);
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -74,13 +76,13 @@ export default function EndGameDialog({
                             <ENDGAME_ROLE.Icon className="w-8 h-8 text-primary" />
                         </div>
                         <div>
-                        <CardTitle className="font-headline text-xl">{isWin ? `New Role: ${ENDGAME_ROLE.name}` : "Game Over"}</CardTitle>
+                        <CardTitle className="font-headline text-xl">{isWin ? t('endGame.newRole', { roleName: t(ENDGAME_ROLE.name) }) : t('endGame.gameOver')}</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent className="flex-grow flex flex-col justify-between">
-                        <p className="text-muted-foreground text-sm mb-4">{isWin ? ENDGAME_ROLE.description : "Your journey has ended, but the world's story is not over."}</p>
+                        <p className="text-muted-foreground text-sm mb-4">{isWin ? t(ENDGAME_ROLE.description) : t('endGame.tryAgainDescription')}</p>
                         <Button onClick={onClose} className="w-full mt-auto">
-                        {isWin ? "Accept New Role" : "Try Again"}
+                        {isWin ? t('endGame.acceptButton') : t('endGame.tryAgainButton')}
                         </Button>
                     </CardContent>
                     </Card>
@@ -90,12 +92,12 @@ export default function EndGameDialog({
                     <CardHeader>
                         <CardTitle className="font-headline text-2xl flex items-center gap-2">
                            <Lightbulb className="text-primary"/>
-                           Resource Library
+                           {t('resourceLibrary.title')}
                         </CardTitle>
-                        <DialogDescription>Take these ideas with you into the real world!</DialogDescription>
+                        <DialogDescription>{t('resourceLibrary.description')}</DialogDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        {shuffledTips.map((tip, index) => (
+                        {shuffledTips.map((tip: any, index: number) => (
                             <div key={index} className="p-4 bg-background rounded-lg border">
                                 <h4 className="font-bold text-accent">{tip.title}</h4>
                                 <p className="text-sm text-muted-foreground mt-1">{tip.description}</p>

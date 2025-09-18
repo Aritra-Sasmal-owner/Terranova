@@ -16,6 +16,7 @@ import { getPolicySuggestion } from '@/app/actions';
 import type { CityMetrics } from '@/lib/definitions';
 import type { SuggestPolicyOutput } from '@/ai/flows/policy-suggestion-tool';
 import { Skeleton } from '../ui/skeleton';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface PolicySuggestionToolProps {
   metrics: CityMetrics;
@@ -25,13 +26,14 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
   const [isPending, startTransition] = useTransition();
   const [suggestion, setSuggestion] = useState<SuggestPolicyOutput | null>(null);
   const { toast } = useToast();
+  const { t } = useLocalization();
 
   const handleSuggestPolicy = () => {
     startTransition(async () => {
       setSuggestion(null); // Clear previous suggestion
       const input = {
         cityMetrics: metrics,
-        playerGoals: 'reduce pollution, increase happiness, ensure stability',
+        playerGoals: t('policyAdvisor.goals'),
       };
       const result = await getPolicySuggestion(input);
 
@@ -40,8 +42,8 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
       } else {
         toast({
           variant: 'destructive',
-          title: 'Error',
-          description: result.error || 'Could not fetch policy suggestion.',
+          title: t('error'),
+          description: result.error || t('policyAdvisor.error'),
         });
       }
     });
@@ -50,9 +52,9 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline text-lg">Policy Advisor</CardTitle>
+        <CardTitle className="font-headline text-lg">{t('policyAdvisor.title')}</CardTitle>
         <CardDescription className="text-xs">
-          Get an AI-powered policy suggestion.
+          {t('policyAdvisor.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -62,7 +64,7 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
           ) : (
             <Lightbulb className="mr-2 h-4 w-4" />
           )}
-          Suggest Policy
+          {t('policyAdvisor.button')}
         </Button>
 
         <div className="mt-4">
@@ -78,7 +80,7 @@ export default function PolicySuggestionTool({ metrics }: PolicySuggestionToolPr
               <Lightbulb className="h-4 w-4" />
               <AlertTitle className="font-headline text-base">{suggestion.policySuggestion}</AlertTitle>
               <AlertDescription className="mt-1 text-xs">
-                <strong>Likely Effects:</strong> {suggestion.likelyEffects}
+                <strong>{t('policyAdvisor.effects')}:</strong> {suggestion.likelyEffects}
               </AlertDescription>
             </Alert>
           )}

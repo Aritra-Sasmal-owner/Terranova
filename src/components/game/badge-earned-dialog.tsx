@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Award } from 'lucide-react';
 import type { Badge } from '@/lib/definitions';
 import { BADGE_ICONS } from '@/lib/definitions';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface BadgeEarnedDialogProps {
   badge: Badge | null;
@@ -20,6 +21,7 @@ interface BadgeEarnedDialogProps {
 }
 
 export default function BadgeEarnedDialog({ badge, isOpen, onClose }: BadgeEarnedDialogProps) {
+  const { t } = useLocalization();
   if (!badge) return null;
 
   const Icon = BADGE_ICONS[badge.icon] || Award;
@@ -32,19 +34,19 @@ export default function BadgeEarnedDialog({ badge, isOpen, onClose }: BadgeEarne
             <Icon className="w-16 h-16" />
           </div>
           <DialogTitle className="font-headline text-2xl pt-4">
-            Achievement Unlocked!
+            {t('badgeEarned.title')}
           </DialogTitle>
           <DialogDescription className="text-base pt-2">
-            You have earned the "{badge.title}" badge.
+            {t('badgeEarned.description', { badgeName: t(badge.title) })}
           </DialogDescription>
         </DialogHeader>
 
         <div className="py-4 text-center">
-          <p className="text-muted-foreground">{badge.description}</p>
+          <p className="text-muted-foreground">{t(badge.description)}</p>
         </div>
 
         <DialogFooter>
-          <Button onClick={onClose} className="w-full">Continue</Button>
+          <Button onClick={onClose} className="w-full">{t('continueButton')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

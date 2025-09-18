@@ -1,35 +1,69 @@
 
-[
+{
+  "en": [
     {
-        "title": "Reduce, Reuse, Recycle",
-        "description": "Focus on reducing consumption first. Reuse items whenever possible before recycling. Proper recycling reduces landfill waste and saves energy."
+      "title": "Reduce, Reuse, Recycle",
+      "description": "Follow the three 'R's to conserve natural resources and landfill space."
     },
     {
-        "title": "Conserve Water",
-        "description": "Take shorter showers, fix leaks, and only run full loads of laundry or dishes. Water is a finite resource, and simple habits can save hundreds of gallons."
+      "title": "Conserve Water",
+      "description": "The less water you use, the less runoff and wastewater that eventually end up in the ocean."
     },
     {
-        "title": "Switch to Energy-Efficient Appliances",
-        "description": "Use LED light bulbs and look for the Energy Star label when buying new appliances. This reduces your carbon footprint and your electricity bill."
+      "title": "Shop Wisely",
+      "description": "Buy less plastic and bring a reusable shopping bag. Choose products with minimal packaging."
     },
     {
-        "title": "Support Sustainable Food Systems",
-        "description": "Eat local, seasonal produce to reduce food miles. Reduce meat consumption, as livestock farming has a high environmental impact. Compost food scraps to reduce methane emissions from landfills."
+      "title": "Plant a Tree",
+      "description": "Trees provide food and oxygen. They help save energy, clean the air, and help combat climate change."
     },
     {
-        "title": "Rethink Your Transportation",
-        "description": "Walk, bike, or use public transport when possible. If you need a car, consider electric or hybrid options. Reducing car use cuts down on air pollution and greenhouse gas emissions."
-    },
-    {
-        "title": "Advocate for Change",
-        "description": "Use your voice. Contact your local representatives, support businesses with sustainable practices, and talk to your friends and family about environmental issues. Collective action drives systemic change."
-    },
-    {
-        "title": "Plant Native Species",
-        "description": "Planting native trees, flowers, and shrubs in your yard or community provides food and shelter for local wildlife, supporting biodiversity."
-    },
-    {
-        "title": "Avoid Single-Use Plastics",
-        "description": "Use reusable bags, water bottles, and coffee cups. Opt for products with minimal or no plastic packaging. Plastic pollution is a major threat to our oceans and wildlife."
+      "title": "Use Long-Lasting Light Bulbs",
+      "description": "Energy-efficient light bulbs like LEDs reduce greenhouse gas emissions. Also, turn off the light when you leave the room!"
     }
-]
+  ],
+  "bn": [
+    {
+      "title": "কমানো, পুনরায় ব্যবহার, পুনর্ব্যবহার",
+      "description": "প্রাকৃতিক সম্পদ এবং ল্যান্ডফিলের স্থান সংরক্ষণ করতে তিনটি 'R' অনুসরণ করুন।"
+    },
+    {
+      "title": "জল সংরক্ষণ করুন",
+      "description": "আপনি যত কম জল ব্যবহার করবেন, তত কম রানঅফ এবং বর্জ্য জল অবশেষে সমুদ্রে গিয়ে মিশবে।"
+    },
+    {
+      "title": "বুদ্ধিমানের মতো কেনাকাটা করুন",
+      "description": "কম প্লাস্টিক কিনুন এবং একটি পুনর্ব্যবহারযোগ্য শপিং ব্যাগ আনুন। ন্যূনতম প্যাকেজিং সহ পণ্য চয়ন করুন।"
+    },
+    {
+      "title": "একটি গাছ লাগান",
+      "description": "গাছ খাদ্য এবং অক্সিজেন সরবরাহ করে। তারা শক্তি সঞ্চয় করতে, বায়ু পরিষ্কার করতে এবং জলবায়ু পরিবর্তনের বিরুদ্ধে লড়াই করতে সহায়তা করে।"
+    },
+    {
+      "title": "দীর্ঘস্থায়ী আলোর বাল্ব ব্যবহার করুন",
+      "description": "এলইডি-এর মতো শক্তি-সাশ্রয়ী আলোর বাল্ব গ্রিনহাউস গ্যাস নির্গমন হ্রাস করে। এছাড়াও, ঘর থেকে বেরোনোর সময় আলো নিভিয়ে দিন!"
+    }
+  ],
+  "pa": [
+    {
+      "title": "ਘਟਾਓ, ਮੁੜ ਵਰਤੋਂ, ਰੀਸਾਈਕਲ ਕਰੋ",
+      "description": "ਕੁਦਰਤੀ ਸਰੋਤਾਂ ਅਤੇ ਲੈਂਡਫਿਲ ਸਪੇਸ ਨੂੰ ਬਚਾਉਣ ਲਈ ਤਿੰਨ 'R' ਦੀ ਪਾਲਣਾ ਕਰੋ।"
+    },
+    {
+      "title": "ਪਾਣੀ ਦੀ ਸੰਭਾਲ ਕਰੋ",
+      "description": "ਤੁਸੀਂ ਜਿੰਨਾ ਘੱਟ ਪਾਣੀ ਵਰਤੋਗੇ, ਓਨਾ ਹੀ ਘੱਟ ਰਨਆਫ ਅਤੇ ਗੰਦਾ ਪਾਣੀ ਸਮੁੰਦਰ ਵਿੱਚ ਜਾਵੇਗਾ।"
+    },
+    {
+      "title": "ਸਮਝਦਾਰੀ ਨਾਲ ਖਰੀਦਦਾਰੀ ਕਰੋ",
+      "description": "ਘੱਟ ਪਲਾਸਟਿਕ ਖਰੀਦੋ ਅਤੇ ਮੁੜ ਵਰਤੋਂ ਯੋਗ ਸ਼ਾਪਿੰਗ ਬੈਗ ਲਿਆਓ। ਘੱਟ ਤੋਂ ਘੱਟ ਪੈਕੇਜਿੰਗ ਵਾਲੇ ਉਤਪਾਦ ਚੁਣੋ।"
+    },
+    {
+      "title": "ਇੱਕ ਰੁੱਖ ਲਗਾਓ",
+      "description": "ਰੁੱਖ ਭੋਜਨ ਅਤੇ ਆਕਸੀਜਨ ਪ੍ਰਦਾਨ ਕਰਦੇ ਹਨ। ਉਹ ਊਰਜਾ ਬਚਾਉਣ, ਹਵਾ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਅਤੇ ਜਲਵਾਯੂ ਪਰਿਵਰਤਨ ਦਾ ਮੁਕਾਬਲਾ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।"
+    },
+    {
+      "title": "ਲੰਬੇ ਸਮੇਂ ਤੱਕ ਚੱਲਣ ਵਾਲੇ ਲਾਈਟ ਬਲਬਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ",
+      "description": "ਊਰਜਾ-ਕੁਸ਼ਲ ਲਾਈਟ ਬਲਬ ਜਿਵੇਂ ਕਿ LEDs ਗ੍ਰੀਨਹਾਉਸ ਗੈਸਾਂ ਦੇ ਨਿਕਾਸ ਨੂੰ ਘਟਾਉਂਦੇ ਹਨ। ਨਾਲ ਹੀ, ਜਦੋਂ ਤੁਸੀਂ ਕਮਰੇ ਤੋਂ ਬਾਹਰ ਜਾਂਦੇ ਹੋ ਤਾਂ ਲਾਈਟ ਬੰਦ ਕਰ ਦਿਓ!"
+    }
+  ]
+}

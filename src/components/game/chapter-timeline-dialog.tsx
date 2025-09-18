@@ -12,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Chapter, RoleName } from '@/lib/definitions';
 import { cn } from '@/lib/utils';
 import { CheckCircle, Circle, Lock } from 'lucide-react';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface ChapterTimelineDialogProps {
   isOpen: boolean;
@@ -22,13 +23,15 @@ interface ChapterTimelineDialogProps {
 }
 
 export default function ChapterTimelineDialog({ isOpen, onClose, chapters, currentChapter, roleName }: ChapterTimelineDialogProps) {
+  const { t } = useLocalization();
+  
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-2xl h-[80vh] flex flex-col">
         <DialogHeader>
-          <DialogTitle className="font-headline text-3xl">The Story of the {roleName}</DialogTitle>
+          <DialogTitle className="font-headline text-3xl">{t('timeline.title', { roleName: t(roleName as any) })}</DialogTitle>
           <DialogDescription>
-            This is the path you are walking. Your choices shape the chapters to come.
+            {t('timeline.description')}
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="flex-1 -mx-6 px-6">
@@ -55,9 +58,9 @@ export default function ChapterTimelineDialog({ isOpen, onClose, chapters, curre
                                      <Lock className="w-5 h-5" />}
                                 </div>
                                 <div className={cn("flex-1", isLocked && "opacity-50")}>
-                                    <p className="text-sm text-muted-foreground">Chapter {chapter.chapter}</p>
-                                    <h4 className="font-headline text-xl text-foreground">{chapter.title}</h4>
-                                    <p className="text-sm text-muted-foreground mt-1">{chapter.situation}</p>
+                                    <p className="text-sm text-muted-foreground">{t('chapter')} {chapter.chapter}</p>
+                                    <h4 className="font-headline text-xl text-foreground">{t(chapter.title)}</h4>
+                                    <p className="text-sm text-muted-foreground mt-1">{t(chapter.situation)}</p>
                                 </div>
                             </div>
                         )

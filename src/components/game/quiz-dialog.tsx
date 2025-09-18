@@ -15,7 +15,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { HelpCircle, CheckCircle, XCircle } from 'lucide-react';
 import type { QuizQuestion, CityMetrics } from '@/lib/definitions';
-import { cn } from '@/lib/utils';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface QuizDialogProps {
   quiz: QuizQuestion | null;
@@ -26,6 +26,7 @@ interface QuizDialogProps {
 export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
+  const { t } = useLocalization();
   
   useEffect(() => {
     if (isOpen) {
@@ -53,17 +54,17 @@ export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
           {isCorrect ? (
               <div className="flex flex-col items-center gap-2">
                   <CheckCircle className="w-12 h-12 text-green-500" />
-                  <h3 className="font-bold text-lg">Correct!</h3>
+                  <h3 className="font-bold text-lg">{t('quiz.correct')}</h3>
                   <p className="text-sm text-muted-foreground">
-                      Well done! As a bonus, your city's {quiz.bonus.metric} has increased by {quiz.bonus.value}.
+                      {t('quiz.bonus', { metric: t(`metrics.${quiz.bonus.metric}.label`), value: quiz.bonus.value })}
                   </p>
               </div>
           ) : (
               <div className="flex flex-col items-center gap-2">
                   <XCircle className="w-12 h-12 text-destructive" />
-                  <h3 className="font-bold text-lg">Not Quite...</h3>
+                  <h3 className="font-bold text-lg">{t('quiz.incorrect')}</h3>
                   <p className="text-sm text-muted-foreground">
-                      The correct answer was: "{quiz.answers.find(a => a.id === quiz.correctAnswer)?.text}"
+                      {t('quiz.correctAnswerWas')} "{quiz.answers.find(a => a.id === quiz.correctAnswer)?.text}"
                   </p>
               </div>
           )}
@@ -76,10 +77,10 @@ export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
         <DialogHeader className="items-center text-center">
           <HelpCircle className="w-12 h-12 text-primary mb-4" />
           <DialogTitle className="font-headline text-2xl">
-            Pop Quiz!
+            {t('quiz.title')}
           </DialogTitle>
           <DialogDescription className="text-base pt-2">
-            Answer correctly for a small bonus!
+            {t('quiz.description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -104,9 +105,9 @@ export default function QuizDialog({ quiz, isOpen, onClose }: QuizDialogProps) {
 
         <DialogFooter>
             {isAnswered ? (
-                <Button onClick={handleContinue} className="w-full">Continue</Button>
+                <Button onClick={handleContinue} className="w-full">{t('continueButton')}</Button>
             ) : (
-                <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full">Check Answer</Button>
+                <Button onClick={handleCheckAnswer} disabled={!selectedAnswer} className="w-full">{t('quiz.checkAnswer')}</Button>
             )}
         </DialogFooter>
       </DialogContent>

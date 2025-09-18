@@ -1,18 +1,17 @@
 
-
 "use client";
 
-import Image from 'next/image';
 import {
   Card,
   CardContent,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import type { Chapter, Choice, PlaceholderImage } from '@/lib/definitions';
+import type { Chapter, Choice } from '@/lib/definitions';
 import { RefreshCw, Trash2, Bot } from 'lucide-react';
 import { useGameState } from './game-state-provider';
 import { Skeleton } from '../ui/skeleton';
+import { useLocalization } from '@/hooks/use-localization';
 
 interface ActionPanelProps {
   chapter: Chapter;
@@ -25,6 +24,7 @@ interface ActionPanelProps {
 
 export default function ActionPanel({ chapter, onAction, onChangeRole, onResetProgress, aiCommentary, isCommentaryLoading }: ActionPanelProps) {
   const { role, playerName } = useGameState();
+  const { t } = useLocalization();
   
   if (!role) return null;
   
@@ -42,13 +42,13 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
             <Card className="w-full bg-card/80 border-primary/20 shadow-lg">
                 <CardContent className="text-left p-6 space-y-4">
                     <p className="text-lg md:text-xl leading-relaxed text-foreground/90 flex-1">
-                    {chapter.story}
+                    {t(chapter.story)}
                     </p>
                     {(aiCommentary || isCommentaryLoading) && (
                         <div className="border-t border-dashed border-primary/50 pt-4">
                              <div className="flex items-center gap-2 text-sm font-bold text-primary mb-2">
                                 <Bot size={18} />
-                                <span>AI Advisor Commentary</span>
+                                <span>{t('aiAdvisor.title')}</span>
                             </div>
                             {isCommentaryLoading ? (
                                 <div className="space-y-2">
@@ -77,13 +77,13 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
                   onClick={() => onAction(choice)}
                   disabled={!choice.isAvailable}
                 >
-                  {choice.isAvailable ? choice.text : choice.lockedText}
+                  {choice.isAvailable ? t(choice.text) : choice.lockedText}
                 </Button>
               </TooltipTrigger>
               {choice.isAvailable ? (
                 <TooltipContent side="bottom" className="max-w-xs text-center p-3">
-                    <p className="font-bold text-accent">Likely Outcome:</p>
-                    <p>{choice.consequence}</p>
+                    <p className="font-bold text-accent">{t('likelyOutcome')}:</p>
+                    <p>{t(choice.consequence)}</p>
                 </TooltipContent>
               ) : (
                 <TooltipContent side="bottom" className="max-w-xs text-center bg-destructive text-destructive-foreground">
@@ -95,7 +95,7 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
         ))}
          {chapter.choices.length === 0 && (
             <p className="text-sm text-muted-foreground text-center py-4">
-                The story continues...
+                {t('storyContinues')}
             </p>
          )}
       </div>
@@ -103,11 +103,11 @@ export default function ActionPanel({ chapter, onAction, onChangeRole, onResetPr
       <div className="mt-4 flex gap-4">
         <Button variant="ghost" className="text-muted-foreground" onClick={onChangeRole}>
           <RefreshCw className="mr-2 h-4 w-4" />
-          Change Role
+          {t('changeRoleButton')}
         </Button>
         <Button variant="ghost" className="text-destructive/80 hover:text-destructive" onClick={onResetProgress}>
             <Trash2 className="mr-2 h-4 w-4" />
-            Reset Progress
+            {t('resetProgressButton')}
         </Button>
       </div>
     </div>
