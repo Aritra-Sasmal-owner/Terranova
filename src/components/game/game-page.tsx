@@ -63,7 +63,7 @@ function MainContent() {
   const { role, setRole, playerName, setPlayerName } = useGameState();
   const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
   const [isEndGame, setIsEndGame] = useState(false);
-  const [currentChapterKey, setCurrentChapterKey] = useState<string>('start');
+  const [currentChapterKey, setCurrentChapterKey] = useState<string>('chapter1');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
   const [isChapterTimelineOpen, setChapterTimelineOpen] = useState(false);
   const [isCriticalState, setIsCriticalState] = useState(false);
@@ -135,7 +135,8 @@ function MainContent() {
     setMetrics(INITIAL_METRICS);
     setPreviousMetrics(INITIAL_METRICS);
     setInitialMetrics(INITIAL_METRICS);
-    setCurrentChapterKey('chapter1');
+    const startChapter = newRole?.name === 'Student' ? 'prologue' : 'chapter1';
+    setCurrentChapterKey(startChapter);
     setIsEndGame(false);
     setIsCriticalState(false);
     setAiCommentary(null);
@@ -210,16 +211,16 @@ function MainContent() {
     setRoleDialogOpen(true);
   };
   
- const earthHealth = useMemo(() => {
+  const earthHealth = useMemo(() => {
     const { pollution, happiness, biodiversity, climateStability, healthcareCost } = metrics;
-    // Positive factors are weighted to give them more influence
     const positiveScore = happiness + biodiversity + climateStability;
-    
-    // Calculate the current score. Negative scores are inverted (100 - value) because lower is better.
-    const currentScore = positiveScore + (100 - pollution) + (100 - healthcareCost);
+    const negativeScore = pollution + healthcareCost;
+    const currentScore = positiveScore - negativeScore;
+    const maxScore = 300; // Sum of max positive scores
+    const minScore = -200; // Sum of max negative scores
 
-    const healthPercentage = (currentScore / 500) * 100;
-    
+    const healthPercentage = ((currentScore - minScore) / (maxScore - minScore)) * 100;
+
     return Math.max(0, Math.min(100, healthPercentage));
 }, [metrics]);
 
@@ -230,8 +231,22 @@ function MainContent() {
     if (!roleStory) return STORIES['default'].chapters['start'];
     
     let chapter = roleStory.chapters[currentChapterKey];
+
+    // If a chapter has no choices, but the next chapter in sequence exists, auto-advance.
+    if(chapter && chapter.choices.length === 0) {
+      const currentNum = parseInt(currentChapterKey.replace('chapter', ''));
+      if(!isNaN(currentNum) && role.name === 'Student') {
+        const nextChapterKey = `chapter${currentNum + 1}`;
+        if(roleStory.chapters[nextChapterKey]) {
+          // Non-interactive chapter, show for a moment then advance
+          setTimeout(() => setCurrentChapterKey(nextChapterKey), 3000);
+        }
+      }
+    }
+
     if(!chapter) {
-        chapter = STORIES['default'].chapters['start'];
+        const startChapter = role.name === 'Student' ? 'prologue' : 'chapter1';
+        chapter = roleStory.chapters[startChapter];
     }
 
     // Check unlock conditions for choices
@@ -241,11 +256,9 @@ function MainContent() {
 
       if(typeof choice.unlockCondition === 'function') {
         isAvailable = choice.unlockCondition(metrics);
-        // We can try to reconstruct a string for display, but it's imperfect
         unlockConditionText = `Requires specific metric conditions.`; 
       } else if (typeof choice.unlockCondition === 'string') {
-        // This path is kept for backward compatibility or simple string conditions
-        isAvailable = false; // By default, if it's just a string, we assume it's locked and just for display
+        isAvailable = false;
         unlockConditionText = choice.unlockCondition;
       }
       

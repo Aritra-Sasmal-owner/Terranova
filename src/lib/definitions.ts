@@ -206,55 +206,118 @@ export const STORIES: RoleStories = {
   },
   'Student': {
     chapters: {
+      'prologue': {
+        chapter: 0,
+        title: "The Beginning",
+        situation: "A new day begins, but something feels different.",
+        story: "The alarm buzzed at 6:30. You stare at the ceiling fan, blades squeaking faintly. Outside, the town is waking: horns in the distance, a hawker calling about fresh bread, crows circling over the market roofs. Today feels like any other… but a strange thought whispers: 'What you choose today might matter more than usual.'",
+        choices: []
+      },
       'chapter1': {
         chapter: 1,
-        title: "The Awakening",
-        situation: "The world's problems feel distant until a conversation in the library makes you realize your generation must act.",
-        story: "You spend your days in lectures and your evenings online, while the world outside is changing fast. One night, you overhear professors discussing a water crisis: 'If the youth don’t step up, who will?' For the first time, the world’s problems feel like your own.",
+        title: "Mirror, Mirror",
+        situation: "How do you see yourself this morning?",
+        story: "You look at yourself in the mirror before leaving for college. Who is staring back at you today?",
         choices: [
-          { text: 'Launch a campus campaign against food waste.', consequence: 'Your campaign goes viral, reducing waste but slowing down cafeteria service.', apply: m => ({ ...m, resources: m.resources + 2, happiness: m.happiness + 1 }), nextChapter: 'chapter2', badge: 'waste-warrior' },
-          { text: 'Join a local tree-planting group.', consequence: 'You spend weekends planting saplings. It’s tiring, but a quiet pride grows in you.', apply: m => ({ ...m, biodiversity: m.biodiversity + 3, happiness: m.happiness + 2 }), nextChapter: 'chapter2' },
-          { text: 'Organize a campus debate on climate change.', consequence: 'The debate is fiery, sparking conversation but also revealing deep divisions.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter2' },
+          { text: 'An Optimistic Dreamer with tired but hopeful eyes.', consequence: 'You decide to face the day with hope. Townsfolk may follow your positivity, but cynics may dismiss you.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter2' },
+          { text: 'A Practical Thinker, list-making and efficient.', consequence: 'You feel prepared and organized. Officials may trust you more, but some will find your passion lacking.', apply: m => ({ ...m, resources: m.resources + 1 }), nextChapter: 'chapter2' },
+          { text: 'A Rebel Spirit, muttering that things need to change.', consequence: 'You feel a fire inside. You\'ll gain bold options, but risk backlash.', apply: m => ({ ...m, happiness: m.happiness - 1, resources: m.resources +1 }), nextChapter: 'chapter2' },
+          { text: 'A Peacemaker, careful and conflict-averse.', consequence: 'You resolve to avoid fights. People may trust you as a bridge-builder, but change will come slower.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter2' }
         ]
       },
-       'chapter2': {
+      'chapter2': {
         chapter: 2,
-        title: "Knowledge into Action",
-        situation: "A visit home reveals the real-world consequences of environmental issues, pushing you to use your knowledge for larger change.",
-        story: "A drought hits the city, and news of farmer suicides is rampant. You visit your parents and find your father's farm failing. 'Books won’t save us, son. What will you do with your knowledge?' he asks. You return to the city determined to do more.",
+        title: "Family Ties",
+        situation: "Breakfast is simple. The conversation circles back to money. What are your family's roots?",
+        story: "Breakfast is simple: fried bread, spiced tea. One parent buttons their faded factory shirt; another stacks goods at the shop counter. Money is never far from conversation. Your family's situation will shape your perspective.",
         choices: [
-          { text: 'Create an app to donate leftover food.', consequence: 'Your app is a success, but it drains your savings.', apply: m => ({ ...m, resources: m.resources + 5, happiness: m.happiness + 4 }), nextChapter: 'chapter3' },
-          { text: 'Organize climate-awareness workshops in schools.', consequence: 'You inspire kids, but your grades drop as you struggle to balance everything.', apply: m => ({ ...m, happiness: m.happiness + 3, climateStability: m.climateStability + 2 }), nextChapter: 'chapter3' },
-          { text: 'Join a nationwide student protest for renewable energy.', lockedText: "Protest", unlockCondition: (metrics) => metrics.happiness > 55, apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 4), happiness: m.happiness - 2 }), nextChapter: 'chapter3' },
+          { text: 'Factory Worker’s Family', consequence: 'There is tension: the very place providing your bread pollutes your river. Speaking against it will risk family conflict.', apply: m => ({ ...m, pollution: m.pollution + 2 }), nextChapter: 'chapter3' },
+          { text: 'Shopkeeper’s Family', consequence: 'Plastic packaging piles high in the shop corner. Your future awareness campaigns may clash with your family\'s livelihood.', apply: m => ({ ...m, resources: m.resources - 1 }), nextChapter: 'chapter3' },
+          { text: 'Farmer’s Family', consequence: 'Drought and soil issues are familiar dinner-table topics. You\'ll have credibility with nature-based solutions.', apply: m => ({ ...m, biodiversity: m.biodiversity - 1 }), nextChapter: 'chapter3' },
+          { text: 'Supportive (but practical) Family', consequence: 'Your parents cheer on your ideas, but good grades still rule the dinner table. You have support, but less dramatic conflict at home.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter3' }
         ]
       },
-       'chapter3': {
+      'chapter3': {
         chapter: 3,
-        title: "The Generational Divide",
-        situation: "You've become a voice for the youth, but now you must face an industrialist on a national stage who believes you should stick to studying.",
-        story: "Your reputation has grown, but so has the resistance. You are invited to a TV debate against an industrialist who argues, 'Students should study, not interfere in national policy.'",
+        title: "Your Passion",
+        situation: "You pack your bag for college. What is the one personal item you always carry?",
+        story: "Packing your bag is routine: notebook, pen… and one item that feels like an extension of yourself. This is your tool, your passion, what you carry everywhere.",
         choices: [
-          { text: 'Confront him with data and emotion.', consequence: 'The debate goes viral. The youth rally behind you.', apply: m => ({ ...m, happiness: m.happiness + 5 }), nextChapter: 'chapter4' },
-          { text: 'Push for green innovation and common ground.', consequence: 'You surprise everyone, and investors take notice of your pragmatic approach.', apply: m => ({ ...m, resources: m.resources + 4, climateStability: m.climateStability + 4 }), nextChapter: 'chapter4' },
-          { text: 'Rally the audience with personal stories.', consequence: 'Your story about your father’s farm moves the audience, but critics call you “too emotional.”', apply: m => ({ ...m, happiness: m.happiness + 6 }), nextChapter: 'chapter4' },
+          { text: 'A 🎨 Sketchbook to draw posters and concepts.', consequence: 'Your art can inspire hearts, but may struggle for authority.', apply: m => ({ ...m }), nextChapter: 'chapter4' },
+          { text: 'A 📷 Camera/Phone to document what others ignore.', consequence: 'Your photos can drive campaigns, but may anger powerful people.', apply: m => ({ ...m }), nextChapter: 'chapter4' },
+          { text: 'A 📖 Journal to write poetry, essays, and speeches.', consequence: 'Your words can move friends and teachers, but lack "hard proof."', apply: m => ({ ...m }), nextChapter: 'chapter4' },
+          { text: 'A 💻 Laptop to design, code, or run digital campaigns.', consequence: 'Your tech skills let you scale faster, but elders may dismiss "online noise."', apply: m => ({ ...m }), nextChapter: 'chapter4' }
         ]
       },
-       'chapter4': {
+      'chapter4': {
         chapter: 4,
-        title: "A Future to Build",
-        situation: "You are a leader of your generation. You must now choose the path that will define your life's work.",
-        story: "You are no longer just a student; you are a leader. Staring at the smoggy skyline, you must decide what kind of future you will dedicate your life to building.",
+        title: "The Daily Route",
+        situation: "Shoes tied, you head out. The town buzzes with life. Which route will you take to college today?",
+        story: "The town buzzes: kids chasing a deflated ball, a bus honking, a vendor selling cut mango with spice. You pause — which route to college today?",
         choices: [
-          { text: 'Become a community leader at the grassroots.', newRole: 'Environmentalist', consequence: 'Build a network of deeply human, local eco-villages.', apply: m => ({ ...m, biodiversity: m.biodiversity + 5, climateStability: m.climateStability + 5 }), nextChapter: 'end' },
-          { text: 'Pursue science to invent breakthrough green tech.', newRole: 'Scientist', consequence: 'Your invention of affordable solar tiles transforms cities, but you face corporate battles.', apply: m => ({ ...m, climateStability: m.climateStability + 15, pollution: Math.max(0, m.pollution - 10) }), nextChapter: 'end' },
-          { text: 'Enter politics to push for national reforms.', newRole: 'National / Global Leader', consequence: 'You become a minister. Progress is slow, but the world slowly shifts under your guidance.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 7), climateStability: m.climateStability + 7 }), nextChapter: 'end' },
+          { text: 'The 🚶‍♂️ River Path, where you see trash and oil slicks.', consequence: 'Daily exposure keeps the environmental urgency alive in your heart.', apply: m => ({ ...m, pollution: m.pollution + 1 }), nextChapter: 'chapter5' },
+          { text: 'The 🚲 Bicycle Shortcut, where your lungs sting from traffic.', consequence: 'It\'s faster, but it reduces your early encounters with the town\'s pollution problems.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter5' },
+          { text: 'The 🚌 Bus Ride, packed and noisy with gossip.', consequence: 'You gain insights into what the townspeople truly care about, and what they don\'t.', apply: m => ({ ...m }), nextChapter: 'chapter5' },
+          { text: 'The 🚙 Carpool, comfortable but with a twinge of guilt.', consequence: 'Neighbors may see you as privileged, making it harder to connect with the less fortunate.', apply: m => ({ ...m, resources: m.resources - 1 }), nextChapter: 'chapter5' }
+        ]
+      },
+      'chapter5': {
+        chapter: 5,
+        title: "The Assignment",
+        situation: "Professor Mehra announces the semester project. It's not just for a grade; it will be presented to the town council.",
+        story: "At college, Professor Mehra stands at the courtyard, eyes sharp. 'Your semester project,' she says, 'is not just academic. You will present to the council. Your work can shape the future of this community.' The class buzzes. Some laugh nervously. But you freeze. The river flashes in your memory. The smell of smoke at dawn. This is no ordinary assignment. What is your first instinct?",
+        choices: [
+          { text: 'Data-first: Focus on numbers, surveys, and water tests.', consequence: 'The council will respect you. It\'s powerful in formal settings, but may not inspire passion.', apply: m => ({ ...m }), nextChapter: 'chapter6' },
+          { text: 'Human-stories: Collect testimonies and personal accounts.', consequence: 'People will open up to you. It moves hearts, but skeptics will demand "proof."', apply: m => ({ ...m }), nextChapter: 'chapter6' },
+          { text: 'Direct action: Organize a cleanup drive right away.', consequence: 'You create quick visibility and students join, but you may burn goodwill with factory owners.', apply: m => ({ ...m }), nextChapter: 'chapter6' },
+          { text: 'Hybrid campaign: Blend data with stories, photos, or art.', consequence: 'A balanced, versatile start. It requires more effort but is potentially the most impactful.', apply: m => ({ ...m }), nextChapter: 'chapter6' },
+          { text: 'Minimal effort: Just do enough to pass.', consequence: 'A stress-free semester. But the regret of a missed opportunity may haunt you later.', apply: m => ({ ...m }), nextChapter: 'end' }
+        ]
+      },
+      'chapter6': {
+        chapter: 6,
+        title: "First Ripples",
+        situation: "By the dull gray river, you see a boy toss a wrapper into the water. His friend scolds him. They both turn to you.",
+        story: "The afternoon sun beats down as you wander by the riverside. The water is a dull gray, catching scraps of wrappers. A boy, Sandeep, kicks a ball; it bounces into the sludge. He then tosses a wrapper into the river. His friend Rina snaps, 'Stop that! Don’t you see what you’re doing?' Both turn to you.",
+        choices: [
+          { text: 'Scold loudly — “Stop polluting!”', consequence: 'Rina respects you; Sandeep feels attacked. You gain activist allies, but enemies among peers.', apply: m => ({ ...m, happiness: m.happiness - 1 }), nextChapter: 'chapter7' },
+          { text: 'Lead by example — Pick up the trash and invite them to help.', consequence: 'They hesitate, then join reluctantly. This builds quiet, lasting respect.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 1), happiness: m.happiness + 1 }), nextChapter: 'chapter7' },
+          { text: 'Document silently — Take a photo or note.', consequence: 'You collect evidence for your project, but risk angering people later if they feel spied on.', apply: m => ({ ...m }), nextChapter: 'chapter7' },
+          { text: 'Defuse with humor — Joke about feeding the river monsters.', consequence: 'Everyone laughs, tension fades. You make no strong enemies, but also no real change.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter7' },
+          { text: 'Call the local guard, Raju, to handle it.', consequence: 'A quick fix, but the youth lose a chance to learn and lead themselves.', apply: m => ({ ...m }), nextChapter: 'chapter7' }
+        ]
+      },
+      'chapter7': {
+        chapter: 7,
+        title: "The Family Conversation",
+        situation: "At home, your parents see your project work spread out on the table. 'Why are you spending so much time on this?' they ask.",
+        story: "That night, you lay out your day’s work. Photos. Notes. Sketches. Your parents lean closer. 'Why are you spending so much time on this?' your father asks, weary from the factory. Your mother bites her lip, torn between pride and worry.",
+        choices: [
+          { text: 'Confront harshly: “This factory is destroying us.”', consequence: 'Voices are raised. Trust breaks, and you may face open family conflict.', apply: m => ({ ...m, happiness: m.happiness - 3 }), nextChapter: 'chapter8' },
+          { text: 'Gentle approach: Suggest small changes at home first.', consequence: 'Your parents listen and nod slowly, building a foundation of quiet support.', apply: m => ({ ...m, happiness: m.happiness + 1 }), nextChapter: 'chapter8' },
+          { text: 'Keep silent: Hide your project work from them.', consequence: 'Peace at the dinner table, but you have no allies at home.', apply: m => ({ ...m }), nextChapter: 'chapter8' },
+          { text: 'Offer sacrifice: Work extra shifts to avoid tension.', consequence: 'Your parents are grateful, but you burn out and the project slows down.', apply: m => ({ ...m, resources: m.resources - 2 }), nextChapter: 'chapter8' },
+          { text: 'Share emotionally: Show them your photos, art, or stories.', consequence: 'They’re moved. Your father confesses his own fears about the factory. Your family becomes conflicted, but involved.', apply: m => ({ ...m, happiness: m.happiness + 2 }), nextChapter: 'chapter8' }
+        ]
+      },
+      'chapter8': {
+        chapter: 8,
+        title: "The First Public Step",
+        situation: "Later, you scroll through your phone. The urge to act is overwhelming. One photo—a child sipping cloudy water—burns in your mind.",
+        story: "Later, in bed, you scroll through your phone. The urge to act grows stronger. One photo — a child sipping cloudy water — burns in your mind. Should you go public now, or wait?",
+        choices: [
+          { text: 'Post the photo anonymously online.', consequence: 'It sparks attention without personal risk, but you lose control of the narrative as rumors spread.', apply: m => ({ ...m, pollution: Math.max(0, m.pollution-1)}), nextChapter: 'end' },
+          { text: 'Send it to Professor Mehra for guidance.', consequence: 'She helps you structure your campaign, but the momentum is slower and more controlled.', apply: m => ({ ...m }), nextChapter: 'end' },
+          { text: 'Share it with a local health worker.', consequence: 'You gain grassroots credibility and health data, but the worker may fear repercussions.', apply: m => ({ ...m }), nextChapter: 'end' },
+          { text: 'Hold back and gather more evidence.', consequence: 'You stay safe and build a stronger case, but risk missing the crucial moment of public interest.', apply:m => ({ ...m }), nextChapter: 'end' },
+          { text: 'Post it openly with your name.', consequence: 'A brave but risky move. You achieve fast mobilization, but enemies form quickly and your family may face pressure.', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'end' }
         ]
       },
       'end': {
-        chapter: 5,
-        title: "The First Step",
-        situation: "Your student days are over, but your journey to change the world has just begun.",
-        story: "You look back at the world your generation helped shape. Your choices mattered because you started something bigger than yourself. A new challenge awaits.",
+        chapter: 100,
+        title: "The First of Many Steps",
+        situation: "Your initial choices have been made, and the path ahead is beginning to form.",
+        story: "You stand at your window, the river glinting faintly in the moonlight. Your choices so far have already shaped the path ahead. Tomorrow, the ripples you've started will begin to grow into waves. The journey has just begun.",
         choices: []
       }
     }
