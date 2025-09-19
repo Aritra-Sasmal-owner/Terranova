@@ -116,19 +116,22 @@ export default function EndGameDialog({
                         </CardTitle>
                         <DialogDescription>{t('resourceLibrary.description')}</DialogDescription>
                     </CardHeader>
-                    <CardContent className="space-y-4">
+                    <CardContent>
                         {isLoading && (
-                            <div className="p-4 bg-background rounded-lg border space-y-3">
-                                <Skeleton className="h-5 w-2/3" />
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-full" />
-                                <Skeleton className="h-4 w-5/6" />
+                            <div className="flex items-center justify-center h-full flex-col gap-4 text-center">
+                                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                                <p className="text-muted-foreground">Generating your personalized advice...</p>
                             </div>
                         )}
-                        {advice && (
-                             <div className="p-4 bg-background rounded-lg border">
-                                <h4 className="font-bold text-accent">{advice.title}</h4>
-                                <p className="text-sm text-muted-foreground mt-1">{advice.advice}</p>
+                        {!isLoading && advice && (
+                             <div className="p-4 bg-background rounded-lg border animate-in fade-in">
+                                <h4 className="font-bold text-accent text-lg">{advice.title}</h4>
+                                <p className="text-sm text-muted-foreground mt-2">{advice.advice}</p>
+                            </div>
+                        )}
+                        {!isLoading && !advice && (
+                            <div className="text-center text-muted-foreground">
+                                <p>Could not generate advice at this time.</p>
                             </div>
                         )}
                     </CardContent>
