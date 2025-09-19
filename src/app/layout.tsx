@@ -37,7 +37,7 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <GameStateProvider>
-            {children}
+            <main>{children}</main>
           </GameStateProvider>
         </LanguageProvider>
         <Toaster />

@@ -1,5 +1,6 @@
 
 
+
 "use client";
 
 import { useState, useMemo, useEffect, useCallback, useTransition } from 'react';
@@ -450,9 +451,9 @@ export default function GamePage() {
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
-        <main className="flex-1">
+        <div className="flex-1">
           <MainContent />
-        </main>
+        </div>
       </div>
     </SidebarProvider>
   );

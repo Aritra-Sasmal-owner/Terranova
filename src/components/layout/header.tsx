@@ -16,7 +16,7 @@ export default function Header() {
   const { t, setLanguage, language } = useLocalization();
 
   return (
-    <header className="p-4 border-b">
+    <header className="p-4 border-b bg-background/80 backdrop-blur-sm sticky top-0 z-20">
       <div className="container mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Globe className="w-8 h-8 text-primary" />
