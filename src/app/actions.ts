@@ -27,7 +27,7 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
     }
 }
 
-// The component sends `PersonalizedAdviceInput` which is `{ choiceHistory: string[] }`
+// The component sends `{ choiceHistory: string[] }`
 export async function fetchPersonalizedAdvice(input: { choiceHistory: string[] }) {
     try {
         // The AI flow now expects a single string. We'll format it here.

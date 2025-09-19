@@ -65,7 +65,7 @@ export default function EndGameDialog({
                 // Set a default error state if needed
                  setAdvice({
                     title: t('resourceLibrary.title'),
-                    advice: t('error.generic'),
+                    advice: t('advice.error'),
                 });
             }
             setIsLoading(false);
