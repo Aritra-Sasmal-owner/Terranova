@@ -52,6 +52,15 @@ const personalizedAdviceFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    
+    // Add a fallback in case the AI model returns nothing.
+    if (!output || !output.title || !output.advice) {
+        return {
+            title: "The Reflective Path",
+            advice: "Your journey was filled with difficult choices. Each one shaped the world in its own way. Reflect on the path you took, the challenges you overcame, and the future you built. Every decision carries a lesson."
+        };
+    }
+
+    return output;
   }
 );
