@@ -70,8 +70,8 @@
         "tryAgainButton": "আবার চেষ্টা করুন"
     },
     "resourceLibrary": {
-        "title": "রিসোর্স লাইব্রেরি",
-        "description": "বাস্তব জগতে এই ধারণাগুলি আপনার সাথে নিয়ে যান!"
+        "title": "উপদেশের একটি শেষ কথা",
+        "description": "টেরানোভাতে আপনার যাত্রার একটি ব্যক্তিগতকৃত প্রতিফলন।"
     },
     "summaryChart": {
         "title": "আপনার প্রভাবের সারসংক্ষেপ",
@@ -507,5 +507,3 @@
         "waste-warrior": { "title": "Waste Warrior", "description": "Awarded for making a significant impact on reducing waste." }
     }
 }
-
-    
