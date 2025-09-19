@@ -27,9 +27,12 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
     }
 }
 
-export async function fetchPersonalizedAdvice(input: PersonalizedAdviceInput) {
+// The component sends `PersonalizedAdviceInput` which is `{ choiceHistory: string[] }`
+export async function fetchPersonalizedAdvice(input: { choiceHistory: string[] }) {
     try {
-        const result = await getPersonalizedAdvice(input);
+        // The AI flow now expects a single string. We'll format it here.
+        const choiceHistoryAsString = input.choiceHistory.map(choice => `- ${choice}`).join("\n");
+        const result = await getPersonalizedAdvice({ choiceHistory: choiceHistoryAsString });
         return { success: true, data: result };
     } catch (error) {
         console.error("Error getting personalized advice:", error);

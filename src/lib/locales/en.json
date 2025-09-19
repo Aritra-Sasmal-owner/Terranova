@@ -13,12 +13,18 @@
     "confirmButton": "Confirm",
     "closeButton": "Close",
     "continueButton": "Continue",
-    "error": "Error",
+    "error": {
+        "generic": "An unexpected error occurred. Please try again."
+    },
     "unlockConditions": {
         "metric": "Requires specific metric conditions."
     },
     "aiAdvisor": {
         "title": "AI Advisor Commentary"
+    },
+     "advice": {
+        "loading": "Generating your personalized advice...",
+        "error": "Could not generate advice at this time."
     },
     "metrics": {
         "title": "City Metrics",

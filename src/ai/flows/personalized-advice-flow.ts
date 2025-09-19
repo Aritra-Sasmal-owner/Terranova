@@ -12,7 +12,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const PersonalizedAdviceInputSchema = z.object({
-  choiceHistory: z.array(z.string()).describe("An ordered list of the choices the player has made throughout the game."),
+  choiceHistory: z.string().describe("A newline-separated string of the choices the player has made throughout the game."),
 });
 export type PersonalizedAdviceInput = z.infer<typeof PersonalizedAdviceInputSchema>;
 
@@ -38,9 +38,7 @@ Analyze the player's choice history to identify a core theme or pattern. Are the
 Based on this pattern, generate a fitting title for their journey and a paragraph of reflective advice. This should not be generic; it should feel like a direct comment on their specific path.
 
 Player's Choices (in order):
-{{#each choiceHistory}}
-- {{{this}}}
-{{/each}}
+{{{choiceHistory}}}
 `,
 });
 

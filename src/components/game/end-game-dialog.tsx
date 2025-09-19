@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -63,6 +62,11 @@ export default function EndGameDialog({
                 setAdvice(result.data);
             } else {
                 console.error("Failed to get personalized advice:", result.error);
+                // Set a default error state if needed
+                 setAdvice({
+                    title: t('resourceLibrary.title'),
+                    advice: t('error.generic'),
+                });
             }
             setIsLoading(false);
         }
@@ -116,11 +120,11 @@ export default function EndGameDialog({
                         </CardTitle>
                         <DialogDescription>{t('resourceLibrary.description')}</DialogDescription>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="flex flex-col justify-center flex-1">
                         {isLoading && (
                             <div className="flex items-center justify-center h-full flex-col gap-4 text-center">
                                 <Loader2 className="w-8 h-8 animate-spin text-primary" />
-                                <p className="text-muted-foreground">Generating your personalized advice...</p>
+                                <p className="text-muted-foreground">{t('advice.loading')}</p>
                             </div>
                         )}
                         {!isLoading && advice && (
@@ -130,8 +134,8 @@ export default function EndGameDialog({
                             </div>
                         )}
                         {!isLoading && !advice && (
-                            <div className="text-center text-muted-foreground">
-                                <p>Could not generate advice at this time.</p>
+                            <div className="text-center text-muted-foreground p-4">
+                                <p>{t('advice.error')}</p>
                             </div>
                         )}
                     </CardContent>
