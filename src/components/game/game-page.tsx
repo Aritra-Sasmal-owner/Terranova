@@ -1,6 +1,7 @@
 
 
 
+
 "use client";
 
 import { useState, useMemo, useEffect, useCallback, useTransition } from 'react';
@@ -56,6 +57,7 @@ interface GameSaveState {
   roleName: string;
   playerName: string;
   earnedBadges: string[];
+  choiceHistory: string[];
 }
 
 function MainContent() {
@@ -75,6 +77,7 @@ function MainContent() {
   const [activeQuiz, setActiveQuiz] = useState<QuizQuestion | null>(null);
   const [aiCommentary, setAiCommentary] = useState<string | null>(null);
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
+  const [choiceHistory, setChoiceHistory] = useState<string[]>([]);
 
   const sidebar = useSidebar();
   const { t, language } = useLocalization();
@@ -94,6 +97,7 @@ function MainContent() {
             setRole(savedRole);
             setPlayerName(data.playerName);
             setEarnedBadges(data.earnedBadges || []);
+            setChoiceHistory(data.choiceHistory || []);
             setRoleDialogOpen(false);
         }
       } catch (error) {
@@ -121,10 +125,11 @@ function MainContent() {
         roleName: role.name,
         playerName,
         earnedBadges,
+        choiceHistory,
       };
       localStorage.setItem('terranova-save', JSON.stringify(saveState));
     }
-  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded, earnedBadges]);
+  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded, earnedBadges, choiceHistory]);
 
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
@@ -143,6 +148,7 @@ function MainContent() {
     setIsEndGame(false);
     setIsCriticalState(false);
     setAiCommentary(null);
+    setChoiceHistory([]);
     if (fullReset) {
       setEarnedBadges([]);
     }
@@ -157,6 +163,7 @@ function MainContent() {
     
     const newMetrics = choice.apply(metrics);
     setMetrics(newMetrics);
+    setChoiceHistory(prev => [...prev, t(choice.text)]);
 
     startCommentaryTransition(async () => {
         const result = await fetchAiCommentary({ previousMetrics: currentMetrics, currentMetrics: newMetrics, choiceText: t(choice.text) });
@@ -419,6 +426,7 @@ function MainContent() {
         finalMetrics={metrics}
         initialMetrics={initialMetrics}
         currentRole={role}
+        choiceHistory={choiceHistory}
       />}
 
       <AlertDialog open={isCriticalState} onOpenChange={setIsCriticalState}>

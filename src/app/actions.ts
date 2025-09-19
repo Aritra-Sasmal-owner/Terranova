@@ -4,6 +4,8 @@ import { suggestPolicy } from "@/ai/flows/policy-suggestion-tool";
 import type { SuggestPolicyInput } from "@/ai/flows/policy-suggestion-tool";
 import { getAiCommentary } from "@/ai/flows/commentary-flow";
 import type { AiCommentaryInput } from "@/ai/flows/commentary-flow";
+import { getPersonalizedAdvice } from "@/ai/flows/personalized-advice-flow";
+import type { PersonalizedAdviceInput } from "@/ai/flows/personalized-advice-flow";
 
 export async function getPolicySuggestion(input: SuggestPolicyInput) {
   try {
@@ -22,5 +24,15 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
     } catch (error) {
         console.error("Error getting AI commentary:", error);
         return { success: false, error: "Failed to get AI commentary." };
+    }
+}
+
+export async function fetchPersonalizedAdvice(input: PersonalizedAdviceInput) {
+    try {
+        const result = await getPersonalizedAdvice(input);
+        return { success: true, data: result };
+    } catch (error) {
+        console.error("Error getting personalized advice:", error);
+        return { success: false, error: "Failed to get personalized advice." };
     }
 }

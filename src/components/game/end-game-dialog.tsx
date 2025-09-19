@@ -14,10 +14,11 @@ import type { Role, CityMetrics } from '@/lib/definitions';
 import SummaryChart from './summary-chart';
 import { ENDGAME_ROLE } from '@/lib/definitions';
 import { ScrollArea } from '../ui/scroll-area';
-import ecoTips from '@/lib/eco-tips.json';
-import { Lightbulb } from 'lucide-react';
-import React from 'react';
+import { Lightbulb, Loader2 } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { useLocalization } from '@/hooks/use-localization';
+import { fetchPersonalizedAdvice } from '@/app/actions';
+import { Skeleton } from '../ui/skeleton';
 
 interface EndGameDialogProps {
   isOpen: boolean;
@@ -26,6 +27,12 @@ interface EndGameDialogProps {
   currentRole: Role;
   initialMetrics: CityMetrics;
   finalMetrics: CityMetrics;
+  choiceHistory: string[];
+}
+
+interface PersonalizedAdvice {
+    title: string;
+    advice: string;
 }
 
 export default function EndGameDialog({
@@ -35,21 +42,31 @@ export default function EndGameDialog({
   currentRole,
   initialMetrics,
   finalMetrics,
+  choiceHistory,
 }: EndGameDialogProps) {
-  const { t, language } = useLocalization();
+  const { t } = useLocalization();
+  const [advice, setAdvice] = useState<PersonalizedAdvice | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
   const title = isWin ? t('endGame.win.title') : t('endGame.loss.title');
   const description = isWin
     ? t('endGame.win.description', { roleName: t(currentRole.name as any) })
     : t('endGame.loss.description');
 
-  const shuffledTips = React.useMemo(() => {
-    if(isOpen) {
-        const tips = (ecoTips as any)[language];
-        return tips.sort(() => 0.5 - Math.random()).slice(0, 3);
+  useEffect(() => {
+    if (isOpen && choiceHistory.length > 0) {
+        const getAdvice = async () => {
+            setIsLoading(true);
+            const result = await fetchPersonalizedAdvice({ choiceHistory });
+            if(result.success && result.data) {
+                setAdvice(result.data);
+            }
+            setIsLoading(false);
+        }
+        getAdvice();
     }
-    return [];
-  }, [isOpen, language]);
+  }, [isOpen, choiceHistory]);
+
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -97,12 +114,20 @@ export default function EndGameDialog({
                         <DialogDescription>{t('resourceLibrary.description')}</DialogDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
-                        {shuffledTips.map((tip: any, index: number) => (
-                            <div key={index} className="p-4 bg-background rounded-lg border">
-                                <h4 className="font-bold text-accent">{tip.title}</h4>
-                                <p className="text-sm text-muted-foreground mt-1">{tip.description}</p>
+                        {isLoading && (
+                            <div className="p-4 bg-background rounded-lg border space-y-3">
+                                <Skeleton className="h-5 w-2/3" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-full" />
+                                <Skeleton className="h-4 w-5/6" />
                             </div>
-                        ))}
+                        )}
+                        {advice && (
+                             <div className="p-4 bg-background rounded-lg border">
+                                <h4 className="font-bold text-accent">{advice.title}</h4>
+                                <p className="text-sm text-muted-foreground mt-1">{advice.advice}</p>
+                            </div>
+                        )}
                     </CardContent>
                 </Card>
             </div>
