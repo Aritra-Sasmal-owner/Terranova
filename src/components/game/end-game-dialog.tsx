@@ -57,15 +57,18 @@ export default function EndGameDialog({
     if (isOpen && choiceHistory.length > 0) {
         const getAdvice = async () => {
             setIsLoading(true);
+            setAdvice(null);
             const result = await fetchPersonalizedAdvice({ choiceHistory });
             if(result.success && result.data) {
                 setAdvice(result.data);
+            } else {
+                console.error("Failed to get personalized advice:", result.error);
             }
             setIsLoading(false);
         }
         getAdvice();
     }
-  }, [isOpen, choiceHistory]);
+  }, [isOpen, choiceHistory, t]);
 
 
   return (
