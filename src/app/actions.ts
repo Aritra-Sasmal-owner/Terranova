@@ -4,8 +4,7 @@ import { suggestPolicy } from "@/ai/flows/policy-suggestion-tool";
 import type { SuggestPolicyInput } from "@/ai/flows/policy-suggestion-tool";
 import { getAiCommentary } from "@/ai/flows/commentary-flow";
 import type { AiCommentaryInput } from "@/ai/flows/commentary-flow";
-import { getPersonalizedAdvice } from "@/ai/flows/personalized-advice-flow";
-import type { PersonalizedAdviceInput } from "@/ai/flows/personalized-advice-flow";
+import { getPersonalizedAdvice, PersonalizedAdviceInput } from "@/ai/flows/personalized-advice-flow";
 
 export async function getPolicySuggestion(input: SuggestPolicyInput) {
   try {
@@ -30,9 +29,11 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
 // The component sends `{ choiceHistory: string[] }`
 export async function fetchPersonalizedAdvice(input: { choiceHistory: string[] }) {
     try {
-        // The AI flow now expects a single string. We'll format it here.
-        const choiceHistoryAsString = input.choiceHistory.map(choice => `- ${choice}`).join("\n");
-        const result = await getPersonalizedAdvice({ choiceHistory: choiceHistoryAsString });
+        // The AI flow expects an object with a single string property.
+        const flowInput: PersonalizedAdviceInput = {
+            choiceHistory: input.choiceHistory.map(choice => `- ${choice}`).join("\n")
+        };
+        const result = await getPersonalizedAdvice(flowInput);
         return { success: true, data: result };
     } catch (error) {
         console.error("Error getting personalized advice:", error);
