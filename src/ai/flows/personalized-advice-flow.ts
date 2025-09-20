@@ -31,11 +31,16 @@ const prompt = ai.definePrompt({
   name: 'personalizedAdvicePrompt',
   input: {schema: PersonalizedAdviceInputSchema},
   output: {schema: PersonalizedAdviceOutputSchema},
-  prompt: `You are an AI life coach and storyteller in the game TerraNova. The player has just finished the game. Your task is to provide a short, insightful, and personalized piece of advice based on the series of choices they made.
+  prompt: `You are an AI advisor in the game TerraNova, providing a final reflection for the player. Your task is to give personalized advice that directly reflects the specific choices they made.
 
-Analyze the player's choice history to identify a core theme or pattern. Are they a risk-taker? A consensus-builder? A pragmatist? A staunch idealist?
+Analyze the following list of choices the player made. Identify 2-3 key decisions that reveal a pattern in their approach (e.g., were they consistently prioritizing people over policy, technology over nature, or taking risky but high-reward paths?).
 
-Based on this pattern, generate a fitting title for their journey and a paragraph of reflective advice. This should not be generic; it should feel like a direct comment on their specific path.
+Based on this pattern, generate a fitting title for their journey.
+
+Then, write a paragraph of reflective advice that:
+1.  Directly mentions at least one or two of their specific choices.
+2.  Explains what these choices say about their decision-making style.
+3.  Offers a concluding thought that feels earned and specific to their path, not generic.
 
 Player's Choices (in order):
 {{{choiceHistory}}}
