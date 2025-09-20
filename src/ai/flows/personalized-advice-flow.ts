@@ -49,16 +49,24 @@ const personalizedAdviceFlow = ai.defineFlow(
     outputSchema: PersonalizedAdviceOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    
-    // Add a fallback in case the AI model returns nothing.
-    if (!output || !output.title || !output.advice) {
-        return {
-            title: "The Reflective Path",
-            advice: "Your journey was filled with difficult choices. Each one shaped the world in its own way. Reflect on the path you took, the challenges you overcame, and the future you built. Every decision carries a lesson."
+    try {
+      const {output} = await prompt(input);
+      
+      // Add a fallback in case the AI model returns nothing.
+      if (!output || !output.title || !output.advice) {
+          return {
+              title: "The Reflective Path",
+              advice: "Your journey was filled with difficult choices. Each one shaped the world in its own way. Reflect on the path you took, the challenges you overcame, and the future you built. Every decision carries a lesson."
+          };
+      }
+      return output;
+    } catch (error) {
+       console.error("Error in personalizedAdviceFlow:", error);
+       // If any part of the prompt execution fails, return a safe default.
+       return {
+            title: "The Unwritten Future",
+            advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
         };
     }
-
-    return output;
   }
 );
