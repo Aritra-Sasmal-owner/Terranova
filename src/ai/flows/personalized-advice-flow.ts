@@ -31,7 +31,6 @@ export async function getPersonalizedAdvice(input: PersonalizedAdviceInput): Pro
 const prompt = ai.definePrompt({
   name: 'personalizedAdvicePrompt',
   input: {schema: PersonalizedAdviceInputSchema},
-  output: {schema: PersonalizedAdviceOutputSchema},
   prompt: `You are an AI advisor in the game TerraNova, providing a final reflection for the player. Your task is to give personalized advice that directly reflects the specific choices they made.
 
 Analyze the following list of choices the player made. Identify a pattern in their approach (e.g., were they consistently prioritizing people over policy, technology over nature, or taking risky but high-reward paths?).
@@ -45,6 +44,8 @@ Then, write a paragraph of reflective advice that:
 
 Player's Choices (in order):
 {{{choiceHistory}}}
+
+Return your response as a JSON object with the keys "title" and "advice".
 `,
 });
 
@@ -56,19 +57,21 @@ const personalizedAdviceFlow = ai.defineFlow(
   },
   async input => {
     try {
-      const {output} = await prompt(input);
-      
-      // Add a fallback in case the AI model returns nothing or an incomplete response.
-      if (!output || !output.title || !output.advice) {
-          return {
-              title: "The Unwritten Future",
-              advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
-          };
-      }
-      return output;
+        const {text} = await prompt(input);
+        const parsed = JSON.parse(text);
+
+        if (parsed.title && parsed.advice) {
+            return parsed;
+        }
+
+        // Fallback if parsing is successful but fields are missing
+        return {
+            title: "The Unwritten Future",
+            advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
+        };
     } catch (error) {
-       console.error("Error in personalizedAdviceFlow:", error);
-       // If any part of the prompt execution fails, return a safe default.
+       console.error("Error in personalizedAdviceFlow (parsing or execution):", error);
+       // If any part of the prompt execution or parsing fails, return a safe default.
        return {
             title: "The Unwritten Future",
             advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
@@ -76,3 +79,4 @@ const personalizedAdviceFlow = ai.defineFlow(
     }
   }
 );
+
