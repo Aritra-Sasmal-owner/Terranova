@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -59,8 +60,9 @@ export default function EndGameDialog({
             setAdvice(null);
             
             const translatedHistory = choiceHistory.map(choice => t(choice));
+            const historyString = translatedHistory.map(choice => `- ${choice}`).join("\n");
 
-            const result = await fetchPersonalizedAdvice(translatedHistory);
+            const result = await fetchPersonalizedAdvice({ choiceHistory: historyString });
             
             if(result.success && result.data) {
                 setAdvice(result.data);

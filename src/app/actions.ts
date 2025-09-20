@@ -1,3 +1,4 @@
+
 "use server";
 
 import { suggestPolicy } from "@/ai/flows/policy-suggestion-tool";
@@ -26,10 +27,9 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
     }
 }
 
-export async function fetchPersonalizedAdvice(choiceHistory: string[]) {
+export async function fetchPersonalizedAdvice(input: PersonalizedAdviceInput) {
     try {
-        const historyString = choiceHistory.map(choice => `- ${choice}`).join("\n");
-        const result = await getPersonalizedAdvice({ choiceHistory: historyString });
+        const result = await getPersonalizedAdvice(input);
         return { success: true, data: result };
     } catch (error) {
         console.error("Error getting personalized advice:", error);
