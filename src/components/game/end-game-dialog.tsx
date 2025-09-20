@@ -58,15 +58,14 @@ export default function EndGameDialog({
             setIsLoading(true);
             setAdvice(null);
             
-            // Format the history into a single string before sending.
-            const historyString = choiceHistory.map(choice => `- ${choice}`).join("\n");
+            const historyString = choiceHistory.map(choice => `- ${t(choice)}`).join("\n");
 
             const result = await fetchPersonalizedAdvice({ choiceHistory: historyString });
+            
             if(result.success && result.data) {
                 setAdvice(result.data);
             } else {
                 console.error("Failed to get personalized advice:", result.error);
-                // Set a default error state if needed
                  setAdvice({
                     title: t('resourceLibrary.title'),
                     advice: t('advice.error'),
@@ -137,8 +136,8 @@ export default function EndGameDialog({
                                 <p className="text-sm text-muted-foreground mt-2">{advice.advice}</p>
                             </div>
                         )}
-                        {!isLoading && !advice && (
-                            <div className="text-center text-muted-foreground p-4">
+                         {!isLoading && !advice && (
+                            <div className="text-center text-muted-foreground p-4 border rounded-lg">
                                 <p>{t('advice.error')}</p>
                             </div>
                         )}

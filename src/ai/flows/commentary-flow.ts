@@ -40,10 +40,10 @@ Player's Choice: "{{choiceText}}"
 Analyze the changes between the previous and current city metrics to understand the impact.
 
 Previous Metrics:
-{{JSON.stringify previousMetrics}}
+{{{JSON.stringify previousMetrics}}}
 
 Current Metrics:
-{{JSON.stringify currentMetrics}}
+{{{JSON.stringify currentMetrics}}}
 
 Provide a 1-2 sentence commentary. Be neutral and analytical. If there are both positive and negative effects, mention the trade-off.`,
 });
