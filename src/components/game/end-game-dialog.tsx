@@ -57,7 +57,11 @@ export default function EndGameDialog({
         const getAdvice = async () => {
             setIsLoading(true);
             setAdvice(null);
-            const result = await fetchPersonalizedAdvice({ choiceHistory });
+            
+            // Format the history into a single string before sending.
+            const historyString = choiceHistory.map(choice => `- ${choice}`).join("\n");
+
+            const result = await fetchPersonalizedAdvice({ choiceHistory: historyString });
             if(result.success && result.data) {
                 setAdvice(result.data);
             } else {
