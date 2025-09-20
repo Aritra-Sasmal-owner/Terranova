@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -52,16 +53,9 @@ const getEnvironmentalAlert = ai.defineTool(
     }),
   },
   async () => {
-    // Simulate fetching data. Here, we'll randomly generate an alert.
-    const alerts = [
-      "SEVERE: Unprecedented heatwave detected. Water reserves are critically low.",
-      "HIGH: Industrial chemical spill detected in the main river. Water supply is contaminated.",
-      "HIGH: Major deforestation event detected near the city, biodiversity is threatened.",
-      "MEDIUM: Air quality index has spiked to hazardous levels in industrial zones.",
-    ];
-    if (Math.random() > 0.66) { // 33% chance of an alert
-        return { alert: alerts[Math.floor(Math.random() * alerts.length)] };
-    }
+    // NOTE: Math.random() causes hydration errors and instability in AI flows.
+    // In a real app, this would be a deterministic API call.
+    // For now, we return 'None' to ensure stability.
     return { alert: 'None' };
   }
 );
@@ -109,3 +103,4 @@ const suggestPolicyFlow = ai.defineFlow(
     return output!;
   }
 );
+
