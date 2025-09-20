@@ -58,9 +58,9 @@ export default function EndGameDialog({
             setIsLoading(true);
             setAdvice(null);
             
-            const historyString = choiceHistory.map(choice => `- ${t(choice)}`).join("\n");
+            const translatedHistory = choiceHistory.map(choice => t(choice));
 
-            const result = await fetchPersonalizedAdvice({ choiceHistory: historyString });
+            const result = await fetchPersonalizedAdvice(translatedHistory);
             
             if(result.success && result.data) {
                 setAdvice(result.data);

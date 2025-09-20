@@ -26,9 +26,10 @@ export async function fetchAiCommentary(input: AiCommentaryInput) {
     }
 }
 
-export async function fetchPersonalizedAdvice(input: PersonalizedAdviceInput) {
+export async function fetchPersonalizedAdvice(choiceHistory: string[]) {
     try {
-        const result = await getPersonalizedAdvice(input);
+        const historyString = choiceHistory.map(choice => `- ${choice}`).join("\n");
+        const result = await getPersonalizedAdvice({ choiceHistory: historyString });
         return { success: true, data: result };
     } catch (error) {
         console.error("Error getting personalized advice:", error);
