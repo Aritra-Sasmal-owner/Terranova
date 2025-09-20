@@ -34,7 +34,7 @@ const prompt = ai.definePrompt({
   output: {schema: PersonalizedAdviceOutputSchema},
   prompt: `You are an AI advisor in the game TerraNova, providing a final reflection for the player. Your task is to give personalized advice that directly reflects the specific choices they made.
 
-Analyze the following list of choices the player made. Identify 2-3 key decisions that reveal a pattern in their approach (e.g., were they consistently prioritizing people over policy, technology over nature, or taking risky but high-reward paths?).
+Analyze the following list of choices the player made. Identify a pattern in their approach (e.g., were they consistently prioritizing people over policy, technology over nature, or taking risky but high-reward paths?).
 
 Based on this pattern, generate a fitting title for their journey.
 
@@ -58,11 +58,11 @@ const personalizedAdviceFlow = ai.defineFlow(
     try {
       const {output} = await prompt(input);
       
-      // Add a fallback in case the AI model returns nothing.
+      // Add a fallback in case the AI model returns nothing or an incomplete response.
       if (!output || !output.title || !output.advice) {
           return {
-              title: "The Reflective Path",
-              advice: "Your journey was filled with difficult choices. Each one shaped the world in its own way. Reflect on the path you took, the challenges you overcame, and the future you built. Every decision carries a lesson."
+              title: "The Unwritten Future",
+              advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
           };
       }
       return output;
