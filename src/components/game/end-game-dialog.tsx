@@ -60,17 +60,16 @@ export default function EndGameDialog({
             setAdvice(null);
             
             const translatedHistory = choiceHistory.map(choice => t(choice));
-            const historyString = translatedHistory.map(choice => `- ${choice}`).join("\n");
-
-            const result = await fetchPersonalizedAdvice({ choiceHistory: historyString });
+            
+            const result = await fetchPersonalizedAdvice({ choiceHistory: translatedHistory });
             
             if(result.success && result.data) {
                 setAdvice(result.data);
             } else {
                 console.error("Failed to get personalized advice:", result.error);
                  setAdvice({
-                    title: t('resourceLibrary.title'),
-                    advice: t('advice.error'),
+                    title: t('resourceLibrary.fallback.title'),
+                    advice: t('resourceLibrary.fallback.advice'),
                 });
             }
             setIsLoading(false);

@@ -77,7 +77,11 @@
     },
     "resourceLibrary": {
         "title": "A Final Word of Advice",
-        "description": "A personalized reflection on your journey through TerraNova."
+        "description": "A personalized reflection on your journey through TerraNova.",
+        "fallback": {
+            "title": "The Unwritten Future",
+            "advice": "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
+        }
     },
     "summaryChart": {
         "title": "Your Impact Summary",
