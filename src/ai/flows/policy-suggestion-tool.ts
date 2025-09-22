@@ -53,9 +53,9 @@ const getEnvironmentalAlert = ai.defineTool(
     }),
   },
   async () => {
-    // NOTE: Math.random() causes hydration errors and instability in AI flows.
+    // NOTE: Math.random() can cause hydration errors and instability in AI flows.
     // In a real app, this would be a deterministic API call.
-    // For now, we return 'None' to ensure stability.
+    // For now, we return a stable value to ensure predictable behavior.
     return { alert: 'None' };
   }
 );
@@ -103,4 +103,3 @@ const suggestPolicyFlow = ai.defineFlow(
     return output!;
   }
 );
-
