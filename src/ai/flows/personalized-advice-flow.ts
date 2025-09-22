@@ -60,18 +60,20 @@ const personalizedAdviceFlow = ai.defineFlow(
         const {text} = await prompt(input);
         const parsed = JSON.parse(text);
 
-        if (parsed.title && parsed.advice) {
+        // Check if the parsed object has the required fields.
+        if (parsed && parsed.title && parsed.advice) {
             return parsed;
         }
-
-        // Fallback if parsing is successful but fields are missing
+        
+        // This will be reached if parsing is successful but fields are missing.
+        console.error("Parsed advice object is missing fields:", parsed);
         return {
             title: "The Unwritten Future",
             advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
         };
     } catch (error) {
        console.error("Error in personalizedAdviceFlow (parsing or execution):", error);
-       // If any part of the prompt execution or parsing fails, return a safe default.
+       // This will be reached if the AI response is not valid JSON or another error occurs.
        return {
             title: "The Unwritten Future",
             advice: "Your journey was unique, marked by challenges and triumphs. Though the path ahead is unclear, the lessons from the past will be your guide. Reflect on what you've learned and carry it forward."
