@@ -45,7 +45,7 @@ Then, write a paragraph of reflective advice that:
 Player's Choices (in order):
 {{{choiceHistory}}}
 
-Return your response as a JSON object with the keys "title" and "advice".
+Return your response as a valid JSON object with the keys "title" and "advice". Do not include any other text or formatting.
 `,
 });
 
@@ -79,4 +79,3 @@ const personalizedAdviceFlow = ai.defineFlow(
     }
   }
 );
-
