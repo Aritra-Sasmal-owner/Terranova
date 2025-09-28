@@ -60,6 +60,9 @@
         "description": "ਟੈਰਾਨੋਵਾ ਵਿੱਚ ਤੁਹਾਡੇ ਦਿਨ ਲਈ ਇੱਕ ਵਿਚਾਰ!",
         "button": "ਆਪਣੀ ਯਾਤਰਾ ਜਾਰੀ ਰੱਖੋ"
     },
+    "ecoTip": {
+        "title": "ਇੱਕ ਸਲਾਹ"
+    },
     "endGame": {
         "win": {
             "title": "ਵਧਾਈਆਂ! ਇੱਕ ਨਵੀਂ ਚੁਣੌਤੀ ਉਡੀਕ ਰਹੀ ਹੈ।",
@@ -513,3 +516,5 @@
         "waste-warrior": { "title": "Waste Warrior", "description": "Awarded for making a significant impact on reducing waste." }
     }
 }
+
+    

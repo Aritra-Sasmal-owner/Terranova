@@ -62,6 +62,7 @@ export type Choice = {
   isAvailable?: boolean; // Processed in component
   lockedText?: string; // translation key
   badge?: string;
+  ecoTipId?: string;
 };
 
 export type Chapter = {
@@ -164,7 +165,7 @@ export const STORIES: RoleStories = {
         choices: [
           { text: 'stories.citizen.chapter1.choice1.text', consequence: 'stories.citizen.chapter1.choice1.consequence', apply: m => ({ ...m, pollution: Math.max(0, m.pollution - 5), happiness: m.happiness + 3, resources: m.resources - 1 }), nextChapter: 'chapter2', badge: 'community-organizer' },
           { text: 'stories.citizen.chapter1.choice2.text', consequence: 'stories.citizen.chapter1.choice2.consequence', apply: m => ({ ...m, happiness: m.happiness + 1, pollution: Math.max(0, m.pollution - 2) }), nextChapter: 'chapter2' },
-          { text: 'stories.citizen.chapter1.choice3.text', consequence: 'stories.citizen.chapter1.choice3.consequence', apply: m => ({ ...m, pollution: m.pollution + 3, happiness: m.happiness - 2, resources: m.resources - 2 }), nextChapter: 'chapter2' },
+          { text: 'stories.citizen.chapter1.choice3.text', consequence: 'stories.citizen.chapter1.choice3.consequence', apply: m => ({ ...m, pollution: m.pollution + 3, happiness: m.happiness - 2, resources: m.resources - 2 }), nextChapter: 'chapter2', ecoTipId: 'shop-wisely' },
         ]
       },
       'chapter2': {
@@ -690,3 +691,5 @@ export const BADGES: Badge[] = [
         "icon": "Recycle"
     }
 ]
+
+    

@@ -24,6 +24,7 @@ import {
   Badge,
   QuizQuestion,
 } from '@/lib/definitions';
+import ecoTips from '@/lib/eco-tips.json';
 import Header from '@/components/layout/header';
 import RoleSelectionDialog from '@/components/game/role-selection-dialog';
 import MetricsGrid from '@/components/game/metrics-grid';
@@ -42,6 +43,7 @@ import { DecoLine } from './deco-line';
 import BadgesDisplay from './badges-display';
 import BadgeEarnedDialog from './badge-earned-dialog';
 import QuizDialog from './quiz-dialog';
+import EcoTipDialog from './eco-tip-dialog';
 import quizzes from '@/lib/quizzes.json';
 import { fetchAiCommentary } from '@/app/actions';
 import { useLocalization } from '@/hooks/use-localization';
@@ -73,6 +75,7 @@ function MainContent() {
   const [earnedBadges, setEarnedBadges] = useState<string[]>([]);
   const [earnedBadgeInfo, setEarnedBadgeInfo] = useState<Badge | null>(null);
   const [activeQuiz, setActiveQuiz] = useState<QuizQuestion | null>(null);
+  const [activeEcoTip, setActiveEcoTip] = useState<{ title: string; description: string } | null>(null);
   const [aiCommentary, setAiCommentary] = useState<string | null>(null);
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
   const [choiceHistory, setChoiceHistory] = useState<string[]>([]);
@@ -183,6 +186,15 @@ function MainContent() {
         setEarnedBadges(prev => [...prev, badge.id]);
         setEarnedBadgeInfo(badge);
       }
+    }
+    
+    if (choice.ecoTipId) {
+        const tipsData = ecoTips as Record<string, { title: string; description: string }[]>;
+        const langTips = tipsData[language] || tipsData['en'];
+        const tip = langTips.find(t => t.title.toLowerCase().replace(/ /g, '-') === choice.ecoTipId);
+        if (tip) {
+            setActiveEcoTip(tip);
+        }
     }
 
     // Random chance to trigger a quiz, ensuring no repeats in a session.
@@ -426,6 +438,12 @@ function MainContent() {
         onClose={handleQuizComplete}
       />
 
+      <EcoTipDialog 
+        tip={activeEcoTip}
+        isOpen={!!activeEcoTip}
+        onClose={() => setActiveEcoTip(null)}
+      />
+
       <BadgeEarnedDialog 
         badge={earnedBadgeInfo}
         isOpen={!!earnedBadgeInfo}
@@ -479,18 +497,5 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
 
     

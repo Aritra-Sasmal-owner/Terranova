@@ -60,6 +60,9 @@
         "description": "Here's a thought for your day in TerraNova!",
         "button": "Continue Your Journey"
     },
+    "ecoTip": {
+        "title": "A Word of Advice"
+    },
     "endGame": {
         "win": {
             "title": "Congratulations! A New Challenge Awaits.",
@@ -517,3 +520,5 @@
         "waste-warrior": { "title": "Waste Warrior", "description": "Awarded for making a significant impact on reducing waste." }
     }
 }
+
+    

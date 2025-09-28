@@ -60,6 +60,9 @@
         "description": "টেরানোভাতে আপনার দিনের জন্য একটি ভাবনা!",
         "button": "আপনার যাত্রা চালিয়ে যান"
     },
+    "ecoTip": {
+        "title": "একটি পরামর্শ"
+    },
     "endGame": {
         "win": {
             "title": "অভিনন্দন! একটি নতুন চ্যালেঞ্জ অপেক্ষা করছে।",
@@ -513,3 +516,5 @@
         "waste-warrior": { "title": "Waste Warrior", "description": "Awarded for making a significant impact on reducing waste." }
     }
 }
+
+    
