@@ -35,7 +35,7 @@ import EarthGlobe from './earth-globe';
 import DailyFactDialog from './daily-fact-dialog';
 import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar, SidebarRail, SidebarSeparator } from '@/components/ui/sidebar';
 import { Button } from '../ui/button';
-import { PanelLeft, AlertTriangle, Globe as GlobeIcon } from 'lucide-react';
+import { PanelLeft, AlertTriangle } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
@@ -75,13 +75,11 @@ function MainContent() {
   const [aiCommentary, setAiCommentary] = useState<string | null>(null);
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
   const [choiceHistory, setChoiceHistory] = useState<string[]>([]);
-  const [isGameStarted, setIsGameStarted] = useState(false);
 
   const sidebar = useSidebar();
   const { t, language } = useLocalization();
   
-  const handleStartGame = () => {
-    setIsGameStarted(true);
+  useEffect(() => {
     const savedState = localStorage.getItem('terranova-save');
     if (savedState) {
       try {
@@ -117,7 +115,7 @@ function MainContent() {
       setFactDialogOpen(true);
       localStorage.setItem('lastTerraNovaVisit', today);
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (isLoaded && role) {
@@ -297,10 +295,10 @@ function MainContent() {
   }, [earthHealth, currentChapterKey, role?.name, isCriticalState]);
   
   useEffect(() => {
-    if (isLoaded && !role && isGameStarted) {
+    if (isLoaded && !role) {
       setRoleDialogOpen(true);
     }
-  }, [isLoaded, role, isGameStarted]);
+  }, [isLoaded, role]);
 
   const handleEndGameClose = () => {
     const win = earthHealth >= 80;
@@ -323,19 +321,6 @@ function MainContent() {
       .filter(c => c.chapter > 0 && c.chapter < 100) // Filter out special chapters
       .sort((a, b) => a.chapter - b.chapter);
   }, [role]);
-
-  if (!isGameStarted) {
-    return (
-        <div className="flex flex-col items-center justify-center flex-grow text-center p-4">
-            <GlobeIcon className="w-24 h-24 text-primary animate-pulse" />
-            <h1 className="font-headline text-6xl md:text-7xl mt-4">{t('appName')}</h1>
-            <p className="text-muted-foreground text-lg md:text-xl mt-2 max-w-2xl">{t('roleSelection.description')}</p>
-            <Button size="lg" onClick={handleStartGame} className="mt-8">
-                Start Game
-            </Button>
-        </div>
-    )
-  }
 
   if (!isLoaded || (!role || !currentChapter)) {
     return (
@@ -476,13 +461,15 @@ export default function GamePage() {
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
-        <div className="flex-1 flex flex-col flex-grow">
+        <div className="flex flex-1 flex-col flex-grow">
           <MainContent />
         </div>
       </div>
     </SidebarProvider>
   );
 }
+    
+
     
 
     
