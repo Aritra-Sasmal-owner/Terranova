@@ -326,7 +326,7 @@ function MainContent() {
 
   if (!isGameStarted) {
     return (
-        <div className="flex flex-col items-center justify-center h-full text-center p-4">
+        <div className="flex flex-col items-center justify-center flex-grow text-center p-4">
             <GlobeIcon className="w-24 h-24 text-primary animate-pulse" />
             <h1 className="font-headline text-6xl md:text-7xl mt-4">{t('appName')}</h1>
             <p className="text-muted-foreground text-lg md:text-xl mt-2 max-w-2xl">{t('roleSelection.description')}</p>
@@ -476,13 +476,15 @@ export default function GamePage() {
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
-        <div className="flex-1 flex flex-col h-full">
+        <div className="flex-1 flex flex-col flex-grow">
           <MainContent />
         </div>
       </div>
     </SidebarProvider>
   );
 }
+    
+
     
 
     
