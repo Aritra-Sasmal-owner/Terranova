@@ -354,7 +354,7 @@ function MainContent() {
 
   return (
     <>
-      <div className="flex h-[calc(100vh-65px)]">
+      <div className="flex h-full">
         <Sidebar>
           <SidebarHeader>
             <DecoLine className="w-24 text-primary" />
@@ -476,12 +476,14 @@ export default function GamePage() {
     <SidebarProvider>
       <div className="flex flex-col min-h-screen">
         <Header />
-        <div className="flex-1">
+        <div className="flex-1 flex flex-col">
           <MainContent />
         </div>
       </div>
     </SidebarProvider>
   );
 }
+
+    
 
     
