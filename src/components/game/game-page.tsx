@@ -55,6 +55,7 @@ interface GameSaveState {
   playerName: string;
   earnedBadges: string[];
   choiceHistory: string[];
+  askedQuizIds: string[];
 }
 
 function MainContent() {
@@ -75,6 +76,7 @@ function MainContent() {
   const [aiCommentary, setAiCommentary] = useState<string | null>(null);
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
   const [choiceHistory, setChoiceHistory] = useState<string[]>([]);
+  const [askedQuizIds, setAskedQuizIds] = useState<string[]>([]);
 
   const sidebar = useSidebar();
   const { t, language } = useLocalization();
@@ -95,6 +97,7 @@ function MainContent() {
             setPlayerName(data.playerName);
             setEarnedBadges(data.earnedBadges || []);
             setChoiceHistory(data.choiceHistory || []);
+            setAskedQuizIds(data.askedQuizIds || []);
             setRoleDialogOpen(false);
         } else {
              setRoleDialogOpen(true);
@@ -124,10 +127,11 @@ function MainContent() {
         playerName,
         earnedBadges,
         choiceHistory,
+        askedQuizIds,
       };
       localStorage.setItem('terranova-save', JSON.stringify(saveState));
     }
-  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded, earnedBadges, choiceHistory]);
+  }, [metrics, previousMetrics, initialMetrics, currentChapterKey, role, playerName, isLoaded, earnedBadges, choiceHistory, askedQuizIds]);
 
   const handleRoleSelect = (selectedRole: Role, name: string) => {
     setRole(selectedRole);
@@ -149,6 +153,7 @@ function MainContent() {
     setChoiceHistory([]);
     if (fullReset) {
       setEarnedBadges([]);
+      setAskedQuizIds([]);
     }
     if(newRole) {
       setRole(newRole);
@@ -180,11 +185,18 @@ function MainContent() {
       }
     }
 
-    // Random chance to trigger a quiz
+    // Random chance to trigger a quiz, ensuring no repeats in a session.
     if (Math.random() < 0.25) { // 25% chance
       const quizzesData = quizzes as any;
-      const randomQuiz = quizzesData[language][Math.floor(Math.random() * quizzesData[language].length)];
-      setActiveQuiz(randomQuiz as QuizQuestion);
+      const availableQuizzes = (quizzesData[language] as QuizQuestion[]).filter(
+        q => !askedQuizIds.includes(q.id)
+      );
+
+      if (availableQuizzes.length > 0) {
+        const randomQuiz = availableQuizzes[Math.floor(Math.random() * availableQuizzes.length)];
+        setActiveQuiz(randomQuiz);
+        setAskedQuizIds(prev => [...prev, randomQuiz.id]);
+      }
     }
     
     if (choice.newRole) {
@@ -216,6 +228,7 @@ function MainContent() {
     setRole(null);
     setPlayerName('');
     setEarnedBadges([]);
+    setAskedQuizIds([]);
     localStorage.removeItem('terranova-save');
     setRoleDialogOpen(true);
   };
@@ -464,6 +477,8 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+    
+
     
 
     
