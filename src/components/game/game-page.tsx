@@ -109,12 +109,8 @@ function MainContent() {
     }
     setIsLoaded(true);
 
-    const lastVisit = localStorage.getItem('lastTerraNovaVisit');
-    const today = new Date().toDateString();
-    if (lastVisit !== today) {
-      setFactDialogOpen(true);
-      localStorage.setItem('lastTerraNovaVisit', today);
-    }
+    // Show fact dialog on every visit
+    setFactDialogOpen(true);
   }, []);
 
   useEffect(() => {
@@ -468,6 +464,8 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+    
+
     
 
     
