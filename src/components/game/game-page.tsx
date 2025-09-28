@@ -35,7 +35,7 @@ import EarthGlobe from './earth-globe';
 import DailyFactDialog from './daily-fact-dialog';
 import { Sidebar, SidebarContent, SidebarTrigger, SidebarProvider, SidebarInset, SidebarHeader, useSidebar, SidebarRail, SidebarSeparator } from '@/components/ui/sidebar';
 import { Button } from '../ui/button';
-import { PanelLeft, AlertTriangle } from 'lucide-react';
+import { PanelLeft, AlertTriangle, Globe as GlobeIcon } from 'lucide-react';
 import ChapterDisplay from './chapter-display';
 import ChapterTimelineDialog from './chapter-timeline-dialog';
 import { DecoLine } from './deco-line';
@@ -62,7 +62,7 @@ function MainContent() {
   const [previousMetrics, setPreviousMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const [initialMetrics, setInitialMetrics] = useState<CityMetrics>(INITIAL_METRICS);
   const { role, setRole, playerName, setPlayerName } = useGameState();
-  const [isRoleDialogOpen, setRoleDialogOpen] = useState(true);
+  const [isRoleDialogOpen, setRoleDialogOpen] = useState(false);
   const [isEndGame, setIsEndGame] = useState(false);
   const [currentChapterKey, setCurrentChapterKey] = useState<string>('prologue');
   const [isFactDialogOpen, setFactDialogOpen] = useState(false);
@@ -75,11 +75,13 @@ function MainContent() {
   const [aiCommentary, setAiCommentary] = useState<string | null>(null);
   const [isCommentaryPending, startCommentaryTransition] = useTransition();
   const [choiceHistory, setChoiceHistory] = useState<string[]>([]);
+  const [isGameStarted, setIsGameStarted] = useState(false);
 
   const sidebar = useSidebar();
   const { t, language } = useLocalization();
-
-  useEffect(() => {
+  
+  const handleStartGame = () => {
+    setIsGameStarted(true);
     const savedState = localStorage.getItem('terranova-save');
     if (savedState) {
       try {
@@ -96,11 +98,16 @@ function MainContent() {
             setEarnedBadges(data.earnedBadges || []);
             setChoiceHistory(data.choiceHistory || []);
             setRoleDialogOpen(false);
+        } else {
+             setRoleDialogOpen(true);
         }
       } catch (error) {
         console.error("Failed to parse saved state:", error);
         localStorage.removeItem('terranova-save');
+        setRoleDialogOpen(true);
       }
+    } else {
+        setRoleDialogOpen(true);
     }
     setIsLoaded(true);
 
@@ -110,7 +117,7 @@ function MainContent() {
       setFactDialogOpen(true);
       localStorage.setItem('lastTerraNovaVisit', today);
     }
-  }, [setPlayerName, setRole]);
+  };
 
   useEffect(() => {
     if (isLoaded && role) {
@@ -290,10 +297,10 @@ function MainContent() {
   }, [earthHealth, currentChapterKey, role?.name, isCriticalState]);
   
   useEffect(() => {
-    if (isLoaded && !role) {
+    if (isLoaded && !role && isGameStarted) {
       setRoleDialogOpen(true);
     }
-  }, [isLoaded, role]);
+  }, [isLoaded, role, isGameStarted]);
 
   const handleEndGameClose = () => {
     const win = earthHealth >= 80;
@@ -316,6 +323,19 @@ function MainContent() {
       .filter(c => c.chapter > 0 && c.chapter < 100) // Filter out special chapters
       .sort((a, b) => a.chapter - b.chapter);
   }, [role]);
+
+  if (!isGameStarted) {
+    return (
+        <div className="flex flex-col items-center justify-center h-full text-center p-4">
+            <GlobeIcon className="w-24 h-24 text-primary animate-pulse" />
+            <h1 className="font-headline text-6xl md:text-7xl mt-4">{t('appName')}</h1>
+            <p className="text-muted-foreground text-lg md:text-xl mt-2 max-w-2xl">{t('roleSelection.description')}</p>
+            <Button size="lg" onClick={handleStartGame} className="mt-8">
+                Start Game
+            </Button>
+        </div>
+    )
+  }
 
   if (!isLoaded || (!role || !currentChapter)) {
     return (
@@ -463,3 +483,5 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+
+    
