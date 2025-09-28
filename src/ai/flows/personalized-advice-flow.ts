@@ -14,6 +14,7 @@ import {z} from 'genkit';
 
 const PersonalizedAdviceInputSchema = z.object({
   choiceHistory: z.string().describe("A newline-separated string of the choices the player has made throughout the game."),
+  roleName: z.string().describe("The name of the role the player was playing, e.g., 'Citizen', 'Mayor'."),
 });
 export type PersonalizedAdviceInput = z.infer<typeof PersonalizedAdviceInputSchema>;
 
@@ -31,15 +32,19 @@ export async function getPersonalizedAdvice(input: PersonalizedAdviceInput): Pro
 const prompt = ai.definePrompt({
   name: 'personalizedAdvicePrompt',
   input: {schema: PersonalizedAdviceInputSchema},
-  prompt: `You are an AI advisor in the game TerraNova, providing a final reflection for the player. Your task is to give personalized advice that directly reflects the specific choices they made.
+  prompt: `You are an AI advisor in the game TerraNova, providing a final reflection for the player. Your task is to give personalized advice that directly reflects the specific choices they made during their playthrough as the {{roleName}}.
 
 Analyze the following list of choices the player made. Identify a pattern in their approach (e.g., were they consistently prioritizing people over policy, technology over nature, or taking risky but high-reward paths?).
+
+{{#if (eq roleName "Citizen")}}
+The player started as an ordinary citizen concerned about their environment and family. Their choices reflect a journey from individual concern to broader community action. Analyze whether they preferred grassroots organizing, direct confrontation, or working within the system.
+{{/if}}
 
 Based on this pattern, generate a fitting title for their journey.
 
 Then, write a paragraph of reflective advice that:
 1.  Directly mentions at least one or two of their specific choices.
-2.  Explains what these choices say about their decision-making style.
+2.  Explains what these choices say about their decision-making style as a {{roleName}}.
 3.  Offers a concluding thought that feels earned and specific to their path, not generic.
 
 Player's Choices (in order):
@@ -81,3 +86,4 @@ const personalizedAdviceFlow = ai.defineFlow(
     }
   }
 );
+

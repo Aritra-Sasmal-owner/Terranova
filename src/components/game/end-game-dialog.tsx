@@ -61,7 +61,7 @@ export default function EndGameDialog({
             
             const translatedHistory = choiceHistory.map(choice => t(choice));
             
-            const result = await fetchPersonalizedAdvice({ choiceHistory: translatedHistory });
+            const result = await fetchPersonalizedAdvice({ choiceHistory: translatedHistory, roleName: currentRole.name });
             
             if(result.success && result.data) {
                 setAdvice(result.data);
@@ -76,7 +76,7 @@ export default function EndGameDialog({
         }
         getAdvice();
     }
-  }, [isOpen, choiceHistory, t]);
+  }, [isOpen, choiceHistory, t, currentRole.name]);
 
 
   return (
