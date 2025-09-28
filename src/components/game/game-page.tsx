@@ -187,8 +187,10 @@ function MainContent() {
 
     // Random chance to trigger a quiz, ensuring no repeats in a session.
     if (Math.random() < 0.25) { // 25% chance
-      const quizzesData = quizzes as any;
-      const availableQuizzes = (quizzesData[language] as QuizQuestion[]).filter(
+      const quizzesData = quizzes as Record<string, QuizQuestion[]>;
+      const langQuizzes = quizzesData[language] || quizzesData['en'];
+      
+      const availableQuizzes = langQuizzes.filter(
         q => !askedQuizIds.includes(q.id)
       );
 
@@ -333,7 +335,7 @@ function MainContent() {
 
   if (!isLoaded || (!role || !currentChapter)) {
     return (
-      <div className="w-full h-full flex items-center justify-center">
+      <div className="flex flex-col flex-grow items-center justify-center">
         <RoleSelectionDialog
           isOpen={isRoleDialogOpen}
           onClose={() => {
@@ -477,6 +479,8 @@ export default function GamePage() {
     </SidebarProvider>
   );
 }
+    
+
     
 
     
